@@ -1,1 +1,23 @@
+name: Tennis2025 Google Indexing
 
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  indexing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Google authentication
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/631822838800/locations/global/workloadIdentityPools/github-pool/providers/github-provider
+          service_account: tennis2025-indexing@tennis2025-indexing.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/indexing
+
+      - name: Authentication successful
+        run: echo "Google authentication successful"
