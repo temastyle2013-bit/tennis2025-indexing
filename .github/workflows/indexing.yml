@@ -5,22 +5,56 @@ on:
   schedule:
     - cron: '*/5 * * * *'
 
-
 permissions:
-  contents: read
+  contents: write
   id-token: write
+
+concurrency:
+  group: tennis2025-indexing
+  cancel-in-progress: false
 
 jobs:
   indexing:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+
       - name: Google authentication
+        id: auth
         uses: google-github-actions/auth@v3
         with:
           workload_identity_provider: projects/631822838800/locations/global/workloadIdentityPools/github-pool/providers/github-provider
           service_account: tennis2025-indexing@tennis2025-indexing.iam.gserviceaccount.com
           token_format: access_token
           access_token_scopes: https://www.googleapis.com/auth/indexing
+          create_credentials_file: false
 
-      - name: Authentication successful
-        run: echo "Google authentication successful"
+      - name: Send live streams to Google
+        env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: python indexing.py
+
+      - name: Save indexing history
+        if: always()
+        run: |
+          if [ -f indexing_state.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add indexing_state.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Update indexing history"
+              git push
+            fi
+          fi
+
