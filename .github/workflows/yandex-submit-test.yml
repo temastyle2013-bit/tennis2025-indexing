@@ -1,0 +1,67 @@
+name: Tennis2025 Yandex Submit Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Submit page to Yandex
+        env:
+          YANDEX_OAUTH_TOKEN: ${{ secrets.YANDEX_OAUTH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          import requests
+
+          api = "https://api.webmaster.yandex.net/v4"
+
+          headers = {
+              "Authorization": "OAuth " + os.environ["YANDEX_OAUTH_TOKEN"],
+              "Accept": "application/json"
+          }
+
+          user = requests.get(
+              api + "/user",
+              headers=headers,
+              timeout=30
+          )
+          user.raise_for_status()
+          uid = user.json()["user_id"]
+
+          host = "https:tennis2025.ru:443"
+
+          endpoint = (
+              f"{api}/user/{uid}/hosts/{host}/recrawl/queue"
+          )
+
+          url = "https://tennis2025.ru/"
+
+          result = requests.post(
+              endpoint,
+              headers=headers,
+              json={"url": url},
+              timeout=30
+          )
+
+          print("URL:", url)
+          print("HTTP status:", result.status_code)
+          print(result.text)
+
+          if result.status_code == 202:
+              print("YANDEX SUBMISSION: OK")
+          elif result.status_code == 409:
+              print("URL already queued")
+          else:
+              result.raise_for_status()
+          PY
