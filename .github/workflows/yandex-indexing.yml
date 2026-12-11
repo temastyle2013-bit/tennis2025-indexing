@@ -1,0 +1,230 @@
+name: Tennis2025 Yandex Indexing
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yandex-indexing
+  cancel-in-progress: false
+
+jobs:
+  indexing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Send pages to Yandex
+        env:
+          YANDEX_OAUTH_TOKEN: ${{ secrets.YANDEX_OAUTH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          import json
+          import hashlib
+          import requests
+
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin, urlparse
+
+          BASE = "https://tennis2025.ru"
+          API = "https://api.webmaster.yandex.net/v4"
+          STATE = "yandex_indexing_state.json"
+          HOST = "https:tennis2025.ru:443"
+
+          headers = {
+              "Authorization": "OAuth " + os.environ["YANDEX_OAUTH_TOKEN"],
+              "Accept": "application/json"
+          }
+
+          session = requests.Session()
+          session.headers["User-Agent"] = "Tennis2025-Indexing/3.0"
+
+          try:
+              with open(STATE, encoding="utf-8") as f:
+                  state = json.load(f)
+          except FileNotFoundError:
+              state = {}
+
+          def save():
+              with open(STATE + ".tmp", "w", encoding="utf-8") as f:
+                  json.dump(state, f, indent=2, ensure_ascii=False)
+              os.replace(STATE + ".tmp", STATE)
+
+          def get(path):
+              r = requests.get(
+                  API + path,
+                  headers=headers,
+                  timeout=30
+              )
+              r.raise_for_status()
+              return r.json()
+
+          uid = get("/user")["user_id"]
+          path = f"/user/{uid}/hosts/{HOST}/recrawl"
+          quota = get(path + "/quota")
+          remaining = int(quota["quota_remainder"])
+
+          print("YANDEX API: OK")
+          print("Remaining quota:", remaining)
+
+          home = session.get(BASE, timeout=30)
+          home.raise_for_status()
+
+          soup = BeautifulSoup(home.text, "html.parser")
+          urls = {BASE + "/"}
+
+          for a in soup.find_all("a", href=True):
+              p = urlparse(urljoin(BASE, a["href"]))
+              if p.scheme == "https" and p.netloc == "tennis2025.ru":
+                  if p.path.strip("/"):
+                      urls.add(BASE + p.path)
+
+          print("Discovered URLs:", len(urls))
+
+          sent = 0
+          skipped = 0
+          errors = 0
+
+          for url in sorted(urls):
+              if remaining <= 0:
+                  print("Daily quota exhausted")
+                  break
+
+              try:
+                  r = session.get(url, timeout=20)
+
+                  if r.status_code in (404, 410):
+                      print("Missing page:", url)
+                      skipped += 1
+                      continue
+
+                  if r.status_code != 200:
+                      print("HTTP", r.status_code, url)
+                      errors += 1
+                      continue
+
+                  if r.url.rstrip("/") != url.rstrip("/"):
+                      skipped += 1
+                      continue
+
+                  page = BeautifulSoup(r.text, "html.parser")
+
+                  if "noindex" in r.headers.get("X-Robots-Tag", "").lower():
+                      skipped += 1
+                      continue
+
+                  blocked = any(
+                      "noindex" in m.get("content", "").lower()
+                      for m in page.find_all("meta")
+                      if m.get("name", "").lower() in ("robots", "yandex")
+                  )
+
+                  if blocked:
+                      skipped += 1
+                      continue
+
+                  data = []
+
+                  for script in page.find_all("script", type="application/ld+json"):
+                      try:
+                          data.append(json.loads(script.get_text()))
+                      except ValueError:
+                          continue
+
+                  if url != BASE + "/" and "SportsEvent" not in json.dumps(data):
+                      skipped += 1
+                      continue
+
+                  content = {
+                      "title": page.title.get_text(strip=True) if page.title else "",
+                      "structured_data": data,
+                      "headings": [h.get_text(strip=True) for h in page.find_all(["h1", "h2"])],
+                      "videos": [i.get("src", "") for i in page.find_all("iframe")],
+                      "links": sorted(urls) if url == BASE + "/" else []
+                  }
+
+                  fingerprint = hashlib.sha256(
+                      json.dumps(content, sort_keys=True, ensure_ascii=False).encode()
+                  ).hexdigest()
+
+                  if state.get(url) == fingerprint:
+                      skipped += 1
+                      continue
+
+                  result = requests.post(
+                      API + path + "/queue",
+                      headers=headers,
+                      json={"url": url},
+                      timeout=30
+                  )
+
+                  print(result.status_code, url)
+
+                  if result.status_code == 202:
+                      response = result.json()
+                      remaining = min(
+                          remaining - 1,
+                          int(response.get("quota_remainder", remaining - 1))
+                      )
+                      state[url] = fingerprint
+                      save()
+                      sent += 1
+                      print("Task ID:", response.get("task_id"))
+
+                  elif result.status_code == 409:
+                      skipped += 1
+
+                  elif result.status_code in (401, 403, 429):
+                      print("Authorization or quota error:", result.text[:500])
+                      errors += 1
+                      break
+
+                  else:
+                      errors += 1
+                      print(result.text[:500])
+
+              except requests.RequestException as e:
+                  print("Request error:", url, str(e))
+                  errors += 1
+
+          save()
+
+          print("----------------------------")
+          print("New submissions:", sent)
+          print("Skipped URLs:", skipped)
+          print("Errors:", errors)
+          print("Remaining quota:", remaining)
+
+          raise SystemExit(1 if errors else 0)
+          PY
+
+      - name: Save Yandex indexing history
+        if: always()
+        run: |
+          git config user.name "Tennis2025 Bot"
+          git config user.email "actions@users.noreply.github.com"
+
+          if [ -f yandex_indexing_state.json ]; then
+            git add yandex_indexing_state.json
+            if ! git diff --cached --quiet; then
+              git commit -m "Update Yandex indexing history"
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
