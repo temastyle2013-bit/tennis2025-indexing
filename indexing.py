@@ -21,7 +21,7 @@ LIMIT = 150
 MAX_PAGES = 60
 
 session = requests.Session()
-session.headers["User-Agent"] = "Tennis2025-Indexing/2.0"
+session.headers["User-Agent"] = "Tennis2025-Indexing/3.0"
 
 retry = Retry(
     total=2,
@@ -105,11 +105,12 @@ def normalize(url):
 
 def fetch(url):
     try:
-        response = session.get(url, timeout=(5, 15))
+        response = session.get(
+            url, timeout=(5, 15)
+        )
 
         if response.status_code != 200:
             print("HTTP", response.status_code, url)
-            return None
 
         return response
 
@@ -123,7 +124,7 @@ def discover_sitemap():
 
     response = fetch(BASE + "/sitemap.xml")
 
-    if response is None:
+    if response is None or response.status_code != 200:
         return []
 
     try:
@@ -156,18 +157,25 @@ def discover_sitemap():
 def discover_urls():
     home = fetch(BASE)
 
-    if home is not None:
+    if home is not None and home.status_code == 200:
         soup = BeautifulSoup(home.text, "html.parser")
-        urls = set()
+        urls = []
 
-        for a in soup.find_all("a", href=True):
+        # Prioritize match links in the schedule.
+        for a in soup.select("a.ts-link[href]"):
             url = normalize(a["href"])
             if url:
-                urls.add(url)
+                urls.append(url)
+
+        if not urls:
+            for a in soup.find_all("a", href=True):
+                url = normalize(a["href"])
+                if url:
+                    urls.append(url)
 
         if urls:
             print("Source: homepage")
-            return sorted(urls)[:MAX_PAGES]
+            return list(dict.fromkeys(urls))[:MAX_PAGES]
 
     print("Homepage unavailable; trying sitemap")
 
@@ -180,17 +188,22 @@ def discover_urls():
 
 
 def is_noindex(response, page):
-    if "noindex" in response.headers.get(
+    robots = response.headers.get(
         "X-Robots-Tag", ""
-    ).lower():
+    ).lower()
+
+    if "noindex" in robots or "none" in robots:
         return True
 
     for meta in page.find_all("meta"):
         name = meta.get("name", "").lower()
         content = meta.get("content", "").lower()
+        directives = [
+            x.strip() for x in content.split(",")
+        ]
 
         if name in ("robots", "googlebot"):
-            if "noindex" in content or "none" in content.split(","):
+            if "noindex" in content or "none" in directives:
                 return True
 
     return False
@@ -238,6 +251,11 @@ def find_videos(page):
                 if end and end <= start:
                     continue
 
+                # Avoid resubmitting old broadcasts
+                # without a specified end time.
+                if not end and (now - start).total_seconds() > 86400:
+                    continue
+
                 videos.append(video)
                 break
 
@@ -245,6 +263,8 @@ def find_videos(page):
 
 
 def main():
+    print("Tennis2025 Google Indexing v3.0")
+
     urls = discover_urls()
 
     print("Discovered URLs:", len(urls))
@@ -255,7 +275,11 @@ def main():
 
     sent = 0
     skipped = 0
+    missing = 0
+    blocked = 0
+    temporary = 0
     errors = 0
+    accessible = 0
 
     for url in urls:
 
@@ -266,8 +290,32 @@ def main():
         response = fetch(url)
 
         if response is None:
+            temporary += 1
+            continue
+
+        status = response.status_code
+
+        if status in (404, 410):
+            missing += 1
+            skipped += 1
+            print("Skipped missing page:", url)
+            continue
+
+        if status == 403:
+            blocked += 1
+            print("Access blocked:", url)
+            continue
+
+        if status in (429, 500, 502, 503, 504):
+            temporary += 1
+            print("Deferred until next run:", url)
+            continue
+
+        if status != 200:
             errors += 1
             continue
+
+        accessible += 1
 
         if response.url != url:
             skipped += 1
@@ -317,7 +365,7 @@ def main():
                 timeout=30
             )
 
-            print(result.status_code, url)
+            print("Google API:", result.status_code, url)
 
             if result.status_code == 200:
                 state["pages"][url] = fingerprint
@@ -329,19 +377,33 @@ def main():
                 print(result.text[:500])
                 return 1
 
+            elif result.status_code in (500, 502, 503, 504):
+                temporary += 1
+                print("API temporarily unavailable")
+                break
+
             else:
                 errors += 1
                 print("API error:", result.text[:500])
 
         except requests.RequestException as e:
-            errors += 1
+            temporary += 1
             print("API request error:", str(e))
 
     print("----------------------------")
     print("New submissions:", sent)
+    print("Accessible URLs:", accessible)
     print("Skipped URLs:", skipped)
+    print("Missing pages (404/410):", missing)
+    print("Blocked pages (403):", blocked)
+    print("Temporary failures:", temporary)
     print("Errors:", errors)
     print("Daily requests:", state["count"])
+    print("Remaining daily limit:", LIMIT - state["count"])
+
+    if accessible == 0 and (blocked or temporary):
+        print("ERROR: No match pages accessible")
+        return 1
 
     return 1 if errors else 0
 
