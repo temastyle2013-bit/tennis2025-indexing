@@ -2,6 +2,9 @@ name: Tennis2025 Google Indexing
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+
 
 permissions:
   contents: read
