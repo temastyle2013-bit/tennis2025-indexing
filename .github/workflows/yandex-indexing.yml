@@ -35,10 +35,13 @@ jobs:
 
       - name: Send pages to Yandex
         env:
+          INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
           YANDEX_OAUTH_TOKEN: ${{ secrets.YANDEX_OAUTH_TOKEN }}
         run: |
           python - <<'PY'
           import os
+          import re
+          from datetime import datetime, timezone
           import json
           import hashlib
           import requests
@@ -123,7 +126,7 @@ jobs:
                   if url:
                       home_links.add(url)
               matches = list(dict.fromkeys(
-                  url for a in soup.select("a.ts-link[href]")
+                  url for a in soup.select(".ts-match a.ts-link[href]")
                   if (url := normalize(a["href"]))
               ))
           except requests.RequestException as e:
@@ -143,7 +146,34 @@ jobs:
 
           # A new URL has priority over already known URLs; stable order within each group.
           matches = sorted(matches, key=lambda u: u in state)[:MAX_PAGES]
-          urls = ([BASE + "/"] if home is not None else []) + matches
+          sections = {BASE + "/" + key for key in (
+              "live", "tomorrow", "russian-tennis", "tennis-results",
+              "calendar-2027", "tennis-draws", "schedule-archive"
+          )}
+          urls = list(dict.fromkeys(matches + ([BASE + "/"] if home is not None else [])
+                                    + sorted(sections & home_links)))
+          pending = []
+
+          def events(obj):
+              if isinstance(obj, dict):
+                  if "BroadcastEvent" in (obj.get("@type") or []):
+                      yield obj
+                  for value in obj.values():
+                      yield from events(value)
+              elif isinstance(obj, list):
+                  for item in obj:
+                      yield from events(item)
+
+          def phase(event):
+              now = datetime.now(timezone.utc)
+              try:
+                  if event.get("endDate") and datetime.fromisoformat(event["endDate"]) <= now:
+                      return "ended"
+                  if datetime.fromisoformat(event["startDate"]) <= now:
+                      return "live"
+              except (TypeError, ValueError, KeyError):
+                  return "unknown"
+              return "upcoming"
           if not urls:
               raise SystemExit("No accessible URL source")
           print("Discovered URLs:", len(urls))
@@ -151,8 +181,10 @@ jobs:
 
           sent = skipped = errors = missing = blocked_count = temporary = 0
 
+          key = os.environ.get("INDEXNOW_KEY", "").strip()
+          enable_indexnow = bool(re.fullmatch(r"[A-Za-z0-9-]{8,128}", key))
           for url in urls:
-              if remaining <= 0:
+              if remaining <= 0 and not enable_indexnow:
                   print("Daily quota exhausted")
                   break
               try:
@@ -204,7 +236,7 @@ jobs:
                           data.append(json.loads(script.get_text()))
                       except ValueError:
                           continue
-                  if url != BASE + "/" and "SportsEvent" not in json.dumps(data):
+                  if url not in sections and url != BASE + "/" and "SportsEvent" not in json.dumps(data):
                       skipped += 1
                       continue
                   content = {
@@ -217,14 +249,63 @@ jobs:
                   fingerprint = hashlib.sha256(
                       json.dumps(content, sort_keys=True, ensure_ascii=False).encode()
                   ).hexdigest()
+                  phases = {phase(e) for e in events(data)}
+                  if "live" in phases:
+                      rank = 0
+                  elif url in sections or url == BASE + "/":
+                      rank = 5 if url in sections else 4
+                      node = page.select_one("[data-tennis-guide]")
+                      if node:
+                          fingerprint = hashlib.sha256((fingerprint + node.get_text(" ", strip=True)).encode()).hexdigest()
+                  elif "ended" in phases and "upcoming" not in phases:
+                      rank = 3
+                      fingerprint = "ended:" + fingerprint
+                  else:
+                      rank = 1 if url not in state else 2
+                      if "upcoming" in phases:
+                          fingerprint = "upcoming:" + fingerprint
                   if state.get(url) == fingerprint:
                       skipped += 1
                       continue
-                  # Diagnostics without sensitive data: compare component hashes across runs.
-                  print("Changed fingerprint:", url, "old:", state.get(url, "new"), "new:", fingerprint)
-                  print("Component hashes:", json.dumps({k: hashlib.sha256(
-                      json.dumps(v, sort_keys=True, ensure_ascii=False).encode()
-                  ).hexdigest()[:16] for k, v in content.items()}, sort_keys=True))
+                  pending.append((rank, url, fingerprint))
+              except requests.RequestException as e:
+                  print("Request error:", url, str(e))
+                  errors += 1
+                  temporary += 1
+
+          pending.sort(key=lambda item: item[0])
+          # IndexNow is optional and only handles changes outside the recrawl quota.
+          overflow = pending[max(0, remaining):]
+          batch = [(u, fp) for _, u, fp in overflow if state.get("indexnow:" + u) != fp]
+          if enable_indexnow and batch:
+              key_url = BASE + "/" + key + ".txt"
+              try:
+                  check = session.get(key_url, timeout=(5, 10), allow_redirects=False)
+                  if check.status_code == 200 and check.content.strip() == key.encode():
+                      answer = requests.post("https://yandex.com/indexnow", timeout=20, json={
+                          "host": "tennis2025.ru", "key": key, "keyLocation": key_url,
+                          "urlList": [u for u, _ in batch]})
+                      print("IndexNow:", answer.status_code, "URLs:", len(batch))
+                      if answer.status_code == 200:
+                          for u, fp in batch:
+                              state["indexnow:" + u] = fp
+                          save()
+                      elif answer.status_code == 202:
+                          print("IndexNow awaiting key verification")
+                      else:
+                          errors += 1
+                  else:
+                      print("IndexNow key file not verified")
+                      errors += 1
+              except requests.RequestException:
+                  print("IndexNow unavailable")
+                  errors += 1
+
+          for rank, url, fingerprint in pending:
+              if remaining <= 0:
+                  break
+              print("Priority:", rank, url)
+              try:
                   result = requests.post(API + path + "/queue", headers=headers,
                                          json={"url": url}, timeout=30)
                   print(result.status_code, url)
