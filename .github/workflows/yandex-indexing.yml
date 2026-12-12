@@ -9,7 +9,6 @@ on:
     types: [completed]
     branches: [main]
 
-
 permissions:
   contents: write
 
@@ -43,14 +42,18 @@ jobs:
           import json
           import hashlib
           import requests
+          import xml.etree.ElementTree as ET
 
           from bs4 import BeautifulSoup
           from urllib.parse import urljoin, urlparse
+          from requests.adapters import HTTPAdapter
+          from urllib3.util.retry import Retry
 
           BASE = "https://tennis2025.ru"
           API = "https://api.webmaster.yandex.net/v4"
           STATE = "yandex_indexing_state.json"
           HOST = "https:tennis2025.ru:443"
+          MAX_PAGES = 60
 
           headers = {
               "Authorization": "OAuth " + os.environ["YANDEX_OAUTH_TOKEN"],
@@ -59,6 +62,12 @@ jobs:
 
           session = requests.Session()
           session.headers["User-Agent"] = "Tennis2025-Indexing/3.0"
+          session.mount("https://", HTTPAdapter(max_retries=Retry(
+              total=2, connect=2, read=2, backoff_factor=1,
+              status_forcelist=[429, 500, 502, 503, 504],
+              allowed_methods=["GET"], respect_retry_after_header=True,
+              raise_on_status=False
+          )))
 
           try:
               with open(STATE, encoding="utf-8") as f:
@@ -72,150 +81,183 @@ jobs:
               os.replace(STATE + ".tmp", STATE)
 
           def get(path):
-              r = requests.get(
-                  API + path,
-                  headers=headers,
-                  timeout=30
-              )
+              r = requests.get(API + path, headers=headers, timeout=30)
               r.raise_for_status()
               return r.json()
+
+          def normalize(href):
+              p = urlparse(urljoin(BASE, href))
+              if p.scheme == "https" and p.netloc == "tennis2025.ru" and p.path.strip("/"):
+                  return BASE + p.path
+              return None
+
+          def sitemap_urls():
+              response = session.get(BASE + "/sitemap.xml", timeout=(5, 15))
+              response.raise_for_status()
+              root = ET.fromstring(response.content)
+              rows = []
+              for item in root.findall("{*}url"):
+                  loc = item.findtext("{*}loc")
+                  url = normalize(loc) if loc else None
+                  if url:
+                      rows.append((item.findtext("{*}lastmod", ""), url))
+              rows.sort(reverse=True)
+              return list(dict.fromkeys(url for _, url in rows))[:MAX_PAGES]
 
           uid = get("/user")["user_id"]
           path = f"/user/{uid}/hosts/{HOST}/recrawl"
           quota = get(path + "/quota")
           remaining = int(quota["quota_remainder"])
-
           print("YANDEX API: OK")
           print("Remaining quota:", remaining)
 
-          home = session.get(BASE, timeout=30)
-          home.raise_for_status()
+          # Preserve the old homepage fingerprint input to avoid a mass resend.
+          home_links = {BASE + "/"}
+          home = None
+          try:
+              home = session.get(BASE, timeout=(5, 15))
+              home.raise_for_status()
+              soup = BeautifulSoup(home.text, "html.parser")
+              for a in soup.find_all("a", href=True):
+                  url = normalize(a["href"])
+                  if url:
+                      home_links.add(url)
+              matches = list(dict.fromkeys(
+                  url for a in soup.select("a.ts-link[href]")
+                  if (url := normalize(a["href"]))
+              ))
+          except requests.RequestException as e:
+              print("Homepage unavailable:", str(e))
+              home = None
+              matches = []
 
-          soup = BeautifulSoup(home.text, "html.parser")
-          urls = {BASE + "/"}
+          if matches:
+              print("Source: homepage schedule")
+          else:
+              try:
+                  matches = sitemap_urls()
+                  print("Source: sitemap.xml fallback")
+              except (requests.RequestException, ET.ParseError) as e:
+                  print("Sitemap unavailable:", str(e))
+                  matches = []
 
-          for a in soup.find_all("a", href=True):
-              p = urlparse(urljoin(BASE, a["href"]))
-              if p.scheme == "https" and p.netloc == "tennis2025.ru":
-                  if p.path.strip("/"):
-                      urls.add(BASE + p.path)
-
+          # A new URL has priority over already known URLs; stable order within each group.
+          matches = sorted(matches, key=lambda u: u in state)[:MAX_PAGES]
+          urls = ([BASE + "/"] if home is not None else []) + matches
+          if not urls:
+              raise SystemExit("No accessible URL source")
           print("Discovered URLs:", len(urls))
+          print("Legacy homepage links not selected:", len(home_links - set(urls)))
 
-          sent = 0
-          skipped = 0
-          errors = 0
+          sent = skipped = errors = missing = blocked_count = temporary = 0
 
-          for url in sorted(urls):
+          for url in urls:
               if remaining <= 0:
                   print("Daily quota exhausted")
                   break
-
               try:
-                  r = session.get(url, timeout=20)
-
+                  r = home if url == BASE + "/" and home is not None else session.get(url, timeout=(5, 15))
                   if r.status_code in (404, 410):
                       print("Missing page:", url)
+                      missing += 1
                       skipped += 1
                       continue
-
+                  if r.status_code in (403, 456):
+                      print("HTTP", r.status_code, url)
+                      blocked_count += 1
+                      errors += 1
+                      continue
+                  if r.status_code in (429, 500, 502, 503, 504):
+                      print("HTTP", r.status_code, url, "deferred after retry")
+                      temporary += 1
+                      errors += 1
+                      continue
                   if r.status_code != 200:
                       print("HTTP", r.status_code, url)
                       errors += 1
                       continue
-
                   if r.url.rstrip("/") != url.rstrip("/"):
                       skipped += 1
                       continue
-
                   page = BeautifulSoup(r.text, "html.parser")
-
-                  if "noindex" in r.headers.get("X-Robots-Tag", "").lower():
+                  robots = r.headers.get("X-Robots-Tag", "").lower()
+                  if "noindex" in robots or "none" in [v.strip() for v in robots.split(",")]:
                       skipped += 1
                       continue
-
-                  blocked = any(
-                      "noindex" in m.get("content", "").lower()
+                  noindex = any(
+                      ("noindex" in m.get("content", "").lower() or
+                       "none" in [v.strip() for v in m.get("content", "").lower().split(",")])
                       for m in page.find_all("meta")
                       if m.get("name", "").lower() in ("robots", "yandex")
                   )
-
-                  if blocked:
+                  if noindex:
                       skipped += 1
                       continue
-
+                  canonical = page.find("link", rel="canonical", href=True)
+                  if canonical and urljoin(url, canonical["href"]).rstrip("/") != url.rstrip("/"):
+                      print("Skipped noncanonical:", url)
+                      skipped += 1
+                      continue
                   data = []
-
                   for script in page.find_all("script", type="application/ld+json"):
                       try:
                           data.append(json.loads(script.get_text()))
                       except ValueError:
                           continue
-
                   if url != BASE + "/" and "SportsEvent" not in json.dumps(data):
                       skipped += 1
                       continue
-
                   content = {
                       "title": page.title.get_text(strip=True) if page.title else "",
                       "structured_data": data,
                       "headings": [h.get_text(strip=True) for h in page.find_all(["h1", "h2"])],
                       "videos": [i.get("src", "") for i in page.find_all("iframe")],
-                      "links": sorted(urls) if url == BASE + "/" else []
+                      "links": sorted(home_links) if url == BASE + "/" else []
                   }
-
                   fingerprint = hashlib.sha256(
                       json.dumps(content, sort_keys=True, ensure_ascii=False).encode()
                   ).hexdigest()
-
                   if state.get(url) == fingerprint:
                       skipped += 1
                       continue
-
-                  result = requests.post(
-                      API + path + "/queue",
-                      headers=headers,
-                      json={"url": url},
-                      timeout=30
-                  )
-
+                  # Diagnostics without sensitive data: compare component hashes across runs.
+                  print("Changed fingerprint:", url, "old:", state.get(url, "new"), "new:", fingerprint)
+                  print("Component hashes:", json.dumps({k: hashlib.sha256(
+                      json.dumps(v, sort_keys=True, ensure_ascii=False).encode()
+                  ).hexdigest()[:16] for k, v in content.items()}, sort_keys=True))
+                  result = requests.post(API + path + "/queue", headers=headers,
+                                         json={"url": url}, timeout=30)
                   print(result.status_code, url)
-
                   if result.status_code == 202:
                       response = result.json()
-                      remaining = min(
-                          remaining - 1,
-                          int(response.get("quota_remainder", remaining - 1))
-                      )
+                      remaining = min(remaining - 1, int(response.get("quota_remainder", remaining - 1)))
                       state[url] = fingerprint
                       save()
                       sent += 1
                       print("Task ID:", response.get("task_id"))
-
                   elif result.status_code == 409:
                       skipped += 1
-
                   elif result.status_code in (401, 403, 429):
                       print("Authorization or quota error:", result.text[:500])
                       errors += 1
                       break
-
                   else:
                       errors += 1
                       print(result.text[:500])
-
               except requests.RequestException as e:
                   print("Request error:", url, str(e))
                   errors += 1
+                  temporary += 1
 
           save()
-
           print("----------------------------")
           print("New submissions:", sent)
           print("Skipped URLs:", skipped)
+          print("Missing pages (404/410):", missing)
+          print("Blocked pages (403/456):", blocked_count)
+          print("Temporary failures:", temporary)
           print("Errors:", errors)
           print("Remaining quota:", remaining)
-
           raise SystemExit(1 if errors else 0)
           PY
 
@@ -224,7 +266,6 @@ jobs:
         run: |
           git config user.name "Tennis2025 Bot"
           git config user.email "actions@users.noreply.github.com"
-
           if [ -f yandex_indexing_state.json ]; then
             git add yandex_indexing_state.json
             if ! git diff --cached --quiet; then
