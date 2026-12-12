@@ -162,7 +162,7 @@ def discover_urls():
         urls = []
 
         # Prioritize match links in the schedule.
-        for a in soup.select("a.ts-link[href]"):
+        for a in soup.select(".ts-match a.ts-link[href]"):
             url = normalize(a["href"])
             if url:
                 urls.append(url)
@@ -209,7 +209,7 @@ def is_noindex(response, page):
     return False
 
 
-def find_videos(page):
+def find_videos(page, known=False):
     videos = []
     now = datetime.now(timezone.utc)
 
@@ -245,7 +245,7 @@ def find_videos(page):
                 if event.get("endDate") and end is None:
                     continue
 
-                if end and end <= now:
+                if end and end <= now and (not known or (now - end).total_seconds() > 86400):
                     continue
 
                 if end and end <= start:
@@ -281,6 +281,7 @@ def main():
     errors = 0
     accessible = 0
 
+    pending = []
     for url in urls:
 
         if state["count"] >= LIMIT:
@@ -329,7 +330,12 @@ def main():
             skipped += 1
             continue
 
-        videos = find_videos(page)
+        canonical = page.find("link", rel="canonical", href=True)
+        if canonical and urljoin(url, canonical["href"]).rstrip("/") != url.rstrip("/"):
+            skipped += 1
+            continue
+        known = url in state["pages"]
+        videos = find_videos(page, known)
 
         if not videos:
             skipped += 1
@@ -343,11 +349,32 @@ def main():
             ).encode("utf-8")
         ).hexdigest()
 
+        now = datetime.now(timezone.utc)
+        def phase(event):
+            start = parse_date(event.get("startDate"))
+            end = parse_date(event.get("endDate"))
+            if end and end <= now:
+                return "ended"
+            return "upcoming" if start and start > now else "live"
+
+        phases = {phase(e) for v in videos for e in nodes(v.get("publication", []))
+                  if has_type(e, "BroadcastEvent")}
+        status = next(s for s in ("live", "upcoming", "ended") if s in phases)
+        if status != "live":
+            fingerprint = status + ":" + fingerprint
         if state["pages"].get(url) == fingerprint:
             print("Already submitted:", url)
             skipped += 1
             continue
 
+        priority = {"live": 0, "upcoming": 1, "ended": 2}[status]
+        pending.append((priority, known, url, fingerprint))
+
+    for priority, _, url, fingerprint in sorted(pending, key=lambda x: x[:2]):
+        if state["count"] >= LIMIT:
+            print("Daily limit reached")
+            break
+        print("Priority:", priority, url)
         state["count"] += 1
         save()
 
