@@ -4,10 +4,6 @@ on:
   schedule:
     - cron: '1-56/5 * * * *'
   workflow_dispatch:
-  workflow_run:
-    workflows: ['Tennis2025 Google Indexing']
-    types: [completed]
-    branches: [main]
 
 permissions:
   contents: write
@@ -23,10 +19,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -134,24 +130,28 @@ jobs:
               home = None
               matches = []
 
+          try:
+              sitemap = sitemap_urls()
+              print("Sitemap parsed; recent URL candidates:", len(sitemap))
+          except (requests.RequestException, ET.ParseError) as e:
+              print("Sitemap unavailable:", str(e))
+              sitemap = []
           if matches:
-              print("Source: homepage schedule")
+              print("Source: homepage schedule + recent sitemap")
+              matches = list(dict.fromkeys(matches + sitemap[:max(0, MAX_PAGES - len(matches))]))
           else:
-              try:
-                  matches = sitemap_urls()
-                  print("Source: sitemap.xml fallback")
-              except (requests.RequestException, ET.ParseError) as e:
-                  print("Sitemap unavailable:", str(e))
-                  matches = []
+              matches = sitemap
+              print("Source: sitemap.xml fallback")
 
           # A new URL has priority over already known URLs; stable order within each group.
           matches = sorted(matches, key=lambda u: u in state)[:MAX_PAGES]
           sections = {BASE + "/" + key for key in (
               "live", "tomorrow", "russian-tennis", "tennis-results",
-              "calendar-2027", "tennis-draws", "schedule-archive"
+              "calendar-2027", "tennis-draws", "schedule-archive",
+              "atp", "wta", "challenger", "itf", "exhibition", "archive", "grand-slam"
           )}
           urls = list(dict.fromkeys(matches + ([BASE + "/"] if home is not None else [])
-                                    + sorted(sections & home_links)))
+                                    + sorted(sections & (home_links | set(sitemap)))))
           pending = []
 
           def events(obj):
