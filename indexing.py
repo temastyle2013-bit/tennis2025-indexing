@@ -302,9 +302,9 @@ def main():
             print("Skipped missing page:", url)
             continue
 
-        if status == 403:
+        if status in (403, 456):
             blocked += 1
-            print("Access blocked:", url)
+            print("Access blocked:", status, url)
             continue
 
         if status in (429, 500, 502, 503, 504):
@@ -422,7 +422,7 @@ def main():
     print("Accessible URLs:", accessible)
     print("Skipped URLs:", skipped)
     print("Missing pages (404/410):", missing)
-    print("Blocked pages (403):", blocked)
+    print("Blocked pages (403/456):", blocked)
     print("Temporary failures:", temporary)
     print("Errors:", errors)
     print("Daily requests:", state["count"])
