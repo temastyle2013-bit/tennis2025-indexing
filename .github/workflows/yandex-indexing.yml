@@ -2,7 +2,7 @@ name: Tennis2025 Yandex Indexing
 
 on:
   schedule:
-    - cron: '3-58/5 * * * *'
+    - cron: '1-56/5 * * * *'
   workflow_dispatch:
   workflow_run:
     workflows: ['Tennis2025 Google Indexing']
