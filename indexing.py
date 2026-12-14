@@ -120,7 +120,7 @@ def fetch(url):
 
 
 def discover_sitemap():
-    print("Checking sitemap fallback")
+    print("Checking public sitemap.xml")
 
     response = fetch(BASE + "/sitemap.xml")
 
@@ -147,6 +147,7 @@ def discover_sitemap():
         if url:
             entries.append((modified, url))
 
+    print("Sitemap parsed; URL entries:", len(entries))
     entries.sort(reverse=True)
 
     return list(dict.fromkeys(
@@ -175,7 +176,8 @@ def discover_urls():
 
         if urls:
             print("Source: homepage")
-            return list(dict.fromkeys(urls))[:MAX_PAGES]
+            recent = discover_sitemap()
+            return list(dict.fromkeys(urls + recent))[:MAX_PAGES]
 
     print("Homepage unavailable; trying sitemap")
 
@@ -226,6 +228,12 @@ def find_videos(page, known=False):
                 continue
 
             if not video.get("embedUrl"):
+                continue
+
+            if not all(video.get(field) for field in ("name", "thumbnailUrl", "uploadDate")):
+                print("Skipped incomplete VideoObject")
+                continue
+            if parse_date(video.get("uploadDate")) is None:
                 continue
 
             for event in nodes(video.get("publication", [])):
