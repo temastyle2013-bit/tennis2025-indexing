@@ -7,9 +7,11 @@ import requests
 import xml.etree.ElementTree as ET
 
 from bs4 import BeautifulSoup
+from collections import Counter
 from datetime import datetime, timezone
+from html import unescape
 from zoneinfo import ZoneInfo
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
@@ -22,6 +24,7 @@ LIMIT = 150
 MAX_PAGES = 60
 MAX_403_RECHECKS = 3
 rechecks = recovered = 0
+video_audit = Counter()
 
 session = requests.Session()
 session.headers["User-Agent"] = "Tennis2025-Indexing/3.0"
@@ -228,34 +231,85 @@ def is_noindex(response, page):
     return False
 
 
+def player_id(src):
+    """Match known embeds by media ID without logging query tokens or following links."""
+    if not isinstance(src, str):
+        return None
+    try:
+        parsed = urlparse(unescape(src.strip()))
+        host = (parsed.hostname or "").removeprefix("www.")
+    except ValueError:
+        return None
+    parts = parsed.path.strip("/").split("/")
+    if not parts[-1] or parsed.scheme not in ("", "https", "http"):
+        return None
+    if host in ("ok.ru", "m.ok.ru", "odnoklassniki.ru") and parts[:-1] == ["videoembed"]:
+        return ("OK", parts[-1])
+    if host == "rutube.ru" and parts[:-1] == ["play", "embed"]:
+        return ("RUTUBE", parts[-1])
+    if host in ("vk.com", "vkvideo.ru", "vk.ru") and parts == ["video_ext.php"]:
+        args = parse_qs(parsed.query)
+        if args.get("oid") and args.get("id"):
+            return ("VK", args["oid"][0], args["id"][0])
+    return None
+
+
 def find_videos(page, url, known=False):
     videos = []
     phases = set()
     now = datetime.now(timezone.utc)
+    frames = {}
+    declared = Counter()
+    number = 0
+    for index, frame in enumerate(page.find_all("iframe"), 1):
+        for attr in ("src", "data-src", "data-original"):
+            key = player_id(frame.get(attr))
+            if key:
+                frames.setdefault(key, index)
+                break
+    video_audit["players"] += len(frames)
+    video_audit["pages"] += 1
 
-    for script in page.find_all(
-        "script", type="application/ld+json"
-    ):
+    for script in page.find_all("script"):
+        if str(script.get("type", "")).split(";")[0].strip().lower() != "application/ld+json":
+            continue
         try:
             data = json.loads(script.get_text())
-        except ValueError:
+        except (ValueError, RecursionError):
+            print("::warning::Invalid JSON-LD:", url)
+            video_audit["invalid_json"] += 1
             continue
 
         for video in nodes(data):
             if not has_type(video, "VideoObject"):
                 continue
-
-            if not video.get("embedUrl"):
+            if "@id" in video and set(video) <= {"@type", "@id", "@context"}:
                 continue
+            video_audit["objects"] += 1
+            number += 1
+            label = f"{url} (VideoObject {number})"
+            key = player_id(video.get("embedUrl"))
+            if key:
+                declared[key] += 1
+                if declared[key] > 1:
+                    print("::warning::Duplicate VideoObject for", key[0], label)
+                if frames and key not in frames:
+                    print("::warning::Check embedUrl against iframe:", key[0], label)
+            if not video.get("description"):
+                print("::notice::Review VideoObject description:", label)
+            if not video.get("embedUrl"):
+                if not video.get("contentUrl") or frames:
+                    print("::warning::Check missing VideoObject embedUrl:", label)
+            if key in frames and not video.get("publication"):
+                print("::notice::Review publication if this is a live stream:", label)
 
             missing = [field for field in ("name", "thumbnailUrl", "uploadDate")
                        if not video.get(field)]
             if missing:
-                print("::warning::Incomplete VideoObject:", url, "missing", ", ".join(missing))
-                continue
-            if parse_date(video.get("uploadDate")) is None:
-                print("::warning::Check VideoObject uploadDate and timezone:", url)
-                continue
+                print("::warning::Incomplete VideoObject:", label, "missing", ", ".join(missing))
+            uploaded = parse_date(video.get("uploadDate"))
+            if video.get("uploadDate") and uploaded is None:
+                print("::warning::Check VideoObject uploadDate and timezone:", label)
 
             eligible = False
             for event in nodes(video.get("publication", [])):
@@ -263,22 +317,24 @@ def find_videos(page, url, known=False):
                     continue
 
                 if event.get("isLiveBroadcast") is not True:
+                    if not isinstance(event.get("isLiveBroadcast"), bool):
+                        print("::warning::Check BroadcastEvent isLiveBroadcast:", label)
                     continue
 
                 start = parse_date(event.get("startDate"))
 
                 if start is None:
-                    print("::warning::Missing or invalid BroadcastEvent startDate:", url)
+                    print("::warning::Missing or invalid BroadcastEvent startDate:", label)
                     continue
 
                 end = parse_date(event.get("endDate"))
 
                 if event.get("endDate") and end is None:
-                    print("::warning::Invalid BroadcastEvent endDate:", url)
+                    print("::warning::Invalid BroadcastEvent endDate:", label)
                     continue
 
                 if end and end <= start:
-                    print("::warning::BroadcastEvent ends before or at startDate:", url)
+                    print("::warning::BroadcastEvent ends before or at startDate:", label)
                     continue
                 if end and end <= now and (not known or (now - end).total_seconds() > 86400):
                     continue
@@ -286,22 +342,29 @@ def find_videos(page, url, known=False):
                 # Avoid resubmitting old broadcasts
                 # without a specified end time.
                 if not end:
-                    print("::warning::Missing BroadcastEvent endDate:", url)
+                    print("::warning::Missing BroadcastEvent endDate:", label)
                     if (now - start).total_seconds() > 86400:
                         continue
 
+                if missing or uploaded is None or not video.get("embedUrl"):
+                    continue
                 eligible = True
                 phases.add("ended" if end and end <= now else
                            "upcoming" if start > now else "live")
             if eligible:
                 videos.append(video)
 
+    for key, index in frames.items():
+        if key not in declared:
+            video_audit["unmatched"] += 1
+            print("::warning::No matching JSON-LD VideoObject.embedUrl for",
+                  key[0], "iframe", index, url)
     phase = next((s for s in ("live", "upcoming", "ended") if s in phases), None)
     return videos, phase
 
 
 def main():
-    print("Tennis2025 Google Indexing v3.1")
+    print("Tennis2025 Google Indexing v3.2")
 
     urls = discover_urls()
 
@@ -322,10 +385,6 @@ def main():
 
     pending = []
     for url in urls:
-
-        if state["count"] >= LIMIT:
-            print("Daily limit reached")
-            break
 
         response = fetch(url)
 
@@ -463,6 +522,9 @@ def main():
     print("----------------------------")
     print("New submissions:", sent)
     print("Accessible URLs:", accessible)
+    print("Video audit: pages", video_audit["pages"], "known players", video_audit["players"],
+          "VideoObjects", video_audit["objects"], "unmatched players", video_audit["unmatched"],
+          "invalid JSON-LD", video_audit["invalid_json"])
     print("Skipped URLs:", skipped)
     print("Previously accepted archive versions:", archive_repeats)
     print("Missing pages (404/410):", missing)
