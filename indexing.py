@@ -346,7 +346,8 @@ def find_videos(page, url, known=False):
                     if (now - start).total_seconds() > 86400:
                         continue
 
-                if missing or uploaded is None or not video.get("embedUrl"):
+                if (missing or uploaded is None or not video.get("embedUrl")
+                        or end is None or (frames and key not in frames)):
                     continue
                 eligible = True
                 phases.add("ended" if end and end <= now else
