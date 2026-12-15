@@ -26,6 +26,8 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: main
+          # Read recent accepted archive versions without changing the state format.
+          fetch-depth: 64
 
       - name: Setup Python
         uses: actions/setup-python@v6
@@ -43,7 +45,10 @@ jobs:
           python - <<'PY'
           import os
           import re
+          import subprocess
+          import time
           from datetime import datetime, timezone
+          from functools import cache
           import json
           import hashlib
           import requests
@@ -59,6 +64,7 @@ jobs:
           STATE = "yandex_indexing_state.json"
           HOST = "https:tennis2025.ru:443"
           MAX_PAGES = 60
+          MAX_403_RECHECKS = 3
 
           headers = {
               "Authorization": "OAuth " + os.environ["YANDEX_OAUTH_TOKEN"],
@@ -85,6 +91,47 @@ jobs:
                   json.dump(state, f, indent=2, ensure_ascii=False)
               os.replace(STATE + ".tmp", STATE)
 
+          @cache
+          def recent_archives():
+              # A cached copy can alternate with a newer one across runners.
+              # Only consult committed history for changes to already ended matches.
+              def git(*args):
+                  return subprocess.check_output(["git", *args], timeout=5)
+
+              seen = set()
+              try:
+                  commits = git("log", "-64", "--since=24 hours ago", "--format=%H",
+                                "--diff-filter=AM", "--", STATE).decode().splitlines()
+                  for sha in commits:
+                      previous = json.loads(git("show", sha + ":" + STATE))
+                      if isinstance(previous, dict):
+                          seen.update((u, fp) for u, fp in previous.items()
+                                      if u.startswith(BASE + "/") and isinstance(fp, str)
+                                      and fp.startswith("ended:"))
+              except (OSError, subprocess.SubprocessError, ValueError) as exc:
+                  print("::warning::Archive history incomplete:", type(exc).__name__)
+              return seen
+
+          rechecks = recovered = 0
+
+          def fetch_page(url):
+              global rechecks, recovered
+              if url == BASE + "/" and home is not None:
+                  return home
+              # Pace the crawl. Never retry a 456 or change identity on a denial.
+              time.sleep(0.5)
+              r = session.get(url, timeout=(5, 15))
+              if (r.status_code == 403 and r.url == url and "Retry-After" not in r.headers
+                      and rechecks < MAX_403_RECHECKS):
+                  rechecks += 1
+                  print("HTTP 403, rechecking once after 12s:", url)
+                  time.sleep(12)
+                  r = session.get(url, timeout=(5, 15))
+                  if r.status_code == 200 and r.url.rstrip("/") == url.rstrip("/"):
+                      recovered += 1
+                      print("Recovered HTTP 200:", url)
+              return r
+
           def get(path):
               r = requests.get(API + path, headers=headers, timeout=30)
               r.raise_for_status()
@@ -97,6 +144,7 @@ jobs:
               return None
 
           def sitemap_urls():
+              time.sleep(0.5)
               response = session.get(BASE + "/sitemap.xml", timeout=(5, 15))
               response.raise_for_status()
               root = ET.fromstring(response.content)
@@ -185,7 +233,7 @@ jobs:
           print("Discovered URLs:", len(urls))
           print("Legacy homepage links not selected:", len(home_links - set(urls)))
 
-          sent = skipped = errors = missing = blocked_count = temporary = 0
+          sent = skipped = errors = missing = blocked_count = temporary = archive_repeats = 0
 
           key = os.environ.get("INDEXNOW_KEY", "").strip()
           enable_indexnow = bool(re.fullmatch(r"[A-Za-z0-9-]{8,128}", key))
@@ -194,7 +242,7 @@ jobs:
                   print("Daily quota exhausted")
                   break
               try:
-                  r = home if url == BASE + "/" and home is not None else session.get(url, timeout=(5, 15))
+                  r = fetch_page(url)
                   if r.status_code in (404, 410):
                       print("Missing page:", url)
                       missing += 1
@@ -273,6 +321,12 @@ jobs:
                   if state.get(url) == fingerprint:
                       skipped += 1
                       continue
+                  if (rank == 3 and state.get(url, "").startswith("ended:")
+                          and (url, fingerprint) in recent_archives()):
+                      print("Skipped previously accepted archive version:", url)
+                      archive_repeats += 1
+                      skipped += 1
+                      continue
                   pending.append((rank, url, fingerprint))
               except requests.RequestException as e:
                   print("Request error:", url, str(e))
@@ -340,6 +394,8 @@ jobs:
           print("----------------------------")
           print("New submissions:", sent)
           print("Skipped URLs:", skipped)
+          print("Previously accepted archive versions:", archive_repeats)
+          print("HTTP 403 rechecks:", rechecks, "recovered:", recovered)
           print("Missing pages (404/410):", missing)
           print("Blocked pages (403/456):", blocked_count)
           print("Temporary failures:", temporary)
