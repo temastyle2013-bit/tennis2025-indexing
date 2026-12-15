@@ -114,14 +114,13 @@ jobs:
 
           rechecks = recovered = 0
 
-          def fetch_page(url):
+          def site_get(url):
               global rechecks, recovered
-              if url == BASE + "/" and home is not None:
-                  return home
               # Pace the crawl. Never retry a 456 or change identity on a denial.
               time.sleep(0.5)
               r = session.get(url, timeout=(5, 15))
-              if (r.status_code == 403 and r.url == url and "Retry-After" not in r.headers
+              if (r.status_code == 403 and r.url.rstrip("/") == url.rstrip("/")
+                      and "Retry-After" not in r.headers
                       and rechecks < MAX_403_RECHECKS):
                   rechecks += 1
                   print("HTTP 403, rechecking once after 12s:", url)
@@ -144,8 +143,7 @@ jobs:
               return None
 
           def sitemap_urls():
-              time.sleep(0.5)
-              response = session.get(BASE + "/sitemap.xml", timeout=(5, 15))
+              response = site_get(BASE + "/sitemap.xml")
               response.raise_for_status()
               root = ET.fromstring(response.content)
               rows = []
@@ -168,7 +166,7 @@ jobs:
           home_links = {BASE + "/"}
           home = None
           try:
-              home = session.get(BASE, timeout=(5, 15))
+              home = site_get(BASE)
               home.raise_for_status()
               soup = BeautifulSoup(home.text, "html.parser")
               for a in soup.find_all("a", href=True):
@@ -180,22 +178,29 @@ jobs:
                   if (url := normalize(a["href"]))
               ))
           except requests.RequestException as e:
-              print("Homepage unavailable:", str(e))
+              print("::warning::Homepage unavailable:", str(e))
               home = None
               matches = []
 
           try:
               sitemap = sitemap_urls()
-              print("Sitemap parsed; recent URL candidates:", len(sitemap))
+              if sitemap:
+                  print("Sitemap parsed; recent URL candidates:", len(sitemap))
+              else:
+                  print("::warning::No usable URLs in sitemap.xml")
           except (requests.RequestException, ET.ParseError) as e:
-              print("Sitemap unavailable:", str(e))
+              print("::warning::Sitemap unavailable:", str(e))
               sitemap = []
-          if matches:
+          if matches and sitemap:
               print("Source: homepage schedule + recent sitemap")
               matches = list(dict.fromkeys(matches + sitemap[:max(0, MAX_PAGES - len(matches))]))
-          else:
+          elif matches:
+              print("Source: homepage schedule only (partial coverage)")
+          elif sitemap:
               matches = sitemap
               print("Source: sitemap.xml fallback")
+          else:
+              raise SystemExit("No schedule or sitemap URLs available")
 
           # A new URL has priority over already known URLs; stable order within each group.
           matches = sorted(matches, key=lambda u: u in state)[:MAX_PAGES]
@@ -242,7 +247,7 @@ jobs:
                   print("Daily quota exhausted")
                   break
               try:
-                  r = fetch_page(url)
+                  r = home if url == BASE + "/" and home is not None else site_get(url)
                   if r.status_code in (404, 410):
                       print("Missing page:", url)
                       missing += 1
