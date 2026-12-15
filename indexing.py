@@ -2,6 +2,7 @@
 import os
 import json
 import hashlib
+import time
 import requests
 import xml.etree.ElementTree as ET
 
@@ -19,6 +20,8 @@ TOKEN = os.environ["GOOGLE_ACCESS_TOKEN"]
 
 LIMIT = 150
 MAX_PAGES = 60
+MAX_403_RECHECKS = 3
+rechecks = recovered = 0
 
 session = requests.Session()
 session.headers["User-Agent"] = "Tennis2025-Indexing/3.0"
@@ -104,10 +107,21 @@ def normalize(url):
 
 
 def fetch(url):
+    global rechecks, recovered
     try:
-        response = session.get(
-            url, timeout=(5, 15)
-        )
+        # Pace reads on tennis2025.ru. Never replay a Google API notification.
+        time.sleep(0.5)
+        response = session.get(url, timeout=(5, 15))
+        if (response.status_code == 403 and rechecks < MAX_403_RECHECKS
+                and response.url.rstrip("/") == url.rstrip("/")
+                and "Retry-After" not in response.headers):
+            rechecks += 1
+            print("HTTP 403, rechecking once after 12s:", url)
+            time.sleep(12)
+            response = session.get(url, timeout=(5, 15))
+            if response.status_code == 200 and response.url.rstrip("/") == url.rstrip("/"):
+                recovered += 1
+                print("Recovered HTTP 200:", url)
 
         if response.status_code != 200:
             print("HTTP", response.status_code, url)
@@ -175,11 +189,14 @@ def discover_urls():
                     urls.append(url)
 
         if urls:
-            print("Source: homepage")
             recent = discover_sitemap()
+            if recent:
+                print("Source: homepage + recent sitemap")
+            else:
+                print("::warning::No usable sitemap.xml URLs. Checking homepage links only.")
             return list(dict.fromkeys(urls + recent))[:MAX_PAGES]
 
-    print("Homepage unavailable; trying sitemap")
+    print("::warning::No usable homepage links. Trying sitemap.xml.")
 
     urls = discover_sitemap()
 
@@ -211,8 +228,9 @@ def is_noindex(response, page):
     return False
 
 
-def find_videos(page, known=False):
+def find_videos(page, url, known=False):
     videos = []
+    phases = set()
     now = datetime.now(timezone.utc)
 
     for script in page.find_all(
@@ -230,12 +248,16 @@ def find_videos(page, known=False):
             if not video.get("embedUrl"):
                 continue
 
-            if not all(video.get(field) for field in ("name", "thumbnailUrl", "uploadDate")):
-                print("Skipped incomplete VideoObject")
+            missing = [field for field in ("name", "thumbnailUrl", "uploadDate")
+                       if not video.get(field)]
+            if missing:
+                print("::warning::Incomplete VideoObject:", url, "missing", ", ".join(missing))
                 continue
             if parse_date(video.get("uploadDate")) is None:
+                print("::warning::Check VideoObject uploadDate and timezone:", url)
                 continue
 
+            eligible = False
             for event in nodes(video.get("publication", [])):
                 if not has_type(event, "BroadcastEvent"):
                     continue
@@ -246,32 +268,40 @@ def find_videos(page, known=False):
                 start = parse_date(event.get("startDate"))
 
                 if start is None:
+                    print("::warning::Missing or invalid BroadcastEvent startDate:", url)
                     continue
 
                 end = parse_date(event.get("endDate"))
 
                 if event.get("endDate") and end is None:
-                    continue
-
-                if end and end <= now and (not known or (now - end).total_seconds() > 86400):
+                    print("::warning::Invalid BroadcastEvent endDate:", url)
                     continue
 
                 if end and end <= start:
+                    print("::warning::BroadcastEvent ends before or at startDate:", url)
+                    continue
+                if end and end <= now and (not known or (now - end).total_seconds() > 86400):
                     continue
 
                 # Avoid resubmitting old broadcasts
                 # without a specified end time.
-                if not end and (now - start).total_seconds() > 86400:
-                    continue
+                if not end:
+                    print("::warning::Missing BroadcastEvent endDate:", url)
+                    if (now - start).total_seconds() > 86400:
+                        continue
 
+                eligible = True
+                phases.add("ended" if end and end <= now else
+                           "upcoming" if start > now else "live")
+            if eligible:
                 videos.append(video)
-                break
 
-    return videos
+    phase = next((s for s in ("live", "upcoming", "ended") if s in phases), None)
+    return videos, phase
 
 
 def main():
-    print("Tennis2025 Google Indexing v3.0")
+    print("Tennis2025 Google Indexing v3.1")
 
     urls = discover_urls()
 
@@ -288,6 +318,7 @@ def main():
     temporary = 0
     errors = 0
     accessible = 0
+    archive_repeats = 0
 
     pending = []
     for url in urls:
@@ -312,7 +343,7 @@ def main():
 
         if status in (403, 456):
             blocked += 1
-            print("Access blocked:", status, url)
+            print("::error::Access blocked:", status, url)
             continue
 
         if status in (429, 500, 502, 503, 504):
@@ -343,7 +374,7 @@ def main():
             skipped += 1
             continue
         known = url in state["pages"]
-        videos = find_videos(page, known)
+        videos, status = find_videos(page, url, known)
 
         if not videos:
             skipped += 1
@@ -357,22 +388,19 @@ def main():
             ).encode("utf-8")
         ).hexdigest()
 
-        now = datetime.now(timezone.utc)
-        def phase(event):
-            start = parse_date(event.get("startDate"))
-            end = parse_date(event.get("endDate"))
-            if end and end <= now:
-                return "ended"
-            return "upcoming" if start and start > now else "live"
-
-        phases = {phase(e) for v in videos for e in nodes(v.get("publication", []))
-                  if has_type(e, "BroadcastEvent")}
-        status = next(s for s in ("live", "upcoming", "ended") if s in phases)
         if status != "live":
             fingerprint = status + ":" + fingerprint
         if state["pages"].get(url) == fingerprint:
             print("Already submitted:", url)
             skipped += 1
+            continue
+        # Ended broadcasts are only eligible for 24 hours. A stale cached version
+        # can alternate with the current one. Never suppress a live transition.
+        if (status == "ended" and state["pages"].get(url, "").startswith("ended:")
+                and state.get("previous_ended", {}).get(url) == fingerprint):
+            print("Skipped previously accepted archive version:", url)
+            skipped += 1
+            archive_repeats += 1
             continue
 
         priority = {"live": 0, "upcoming": 1, "ended": 2}[status]
@@ -403,14 +431,19 @@ def main():
             print("Google API:", result.status_code, url)
 
             if result.status_code == 200:
+                previous = state["pages"].get(url, "")
+                if priority == 2 and previous.startswith("ended:"):
+                    state.setdefault("previous_ended", {})[url] = previous
+                else:
+                    state.get("previous_ended", {}).pop(url, None)
                 state["pages"][url] = fingerprint
                 sent += 1
                 save()
 
             elif result.status_code in (401, 403, 429):
-                print("API authorization or quota error")
-                print(result.text[:500])
-                return 1
+                print("::error::API authorization or quota error:", result.status_code)
+                errors += 1
+                break
 
             elif result.status_code in (500, 502, 503, 504):
                 temporary += 1
@@ -424,12 +457,16 @@ def main():
         except requests.RequestException as e:
             temporary += 1
             print("API request error:", str(e))
+            break
 
+    errors += blocked + temporary
     print("----------------------------")
     print("New submissions:", sent)
     print("Accessible URLs:", accessible)
     print("Skipped URLs:", skipped)
+    print("Previously accepted archive versions:", archive_repeats)
     print("Missing pages (404/410):", missing)
+    print("HTTP 403 rechecks:", rechecks, "recovered:", recovered)
     print("Blocked pages (403/456):", blocked)
     print("Temporary failures:", temporary)
     print("Errors:", errors)
