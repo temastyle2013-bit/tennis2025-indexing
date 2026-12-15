@@ -21,6 +21,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          # A queued run needs the latest persisted counter and URL history.
+          ref: main
+          fetch-depth: 64
 
       - name: Setup Python
         uses: actions/setup-python@v6
@@ -54,8 +58,16 @@ jobs:
             git add indexing_state.json
             if ! git diff --cached --quiet; then
               git commit -m "Update indexing history"
-              git pull --rebase origin main
-              git push origin HEAD:main
+              # The Yandex job can also commit its separate history to main.
+              for attempt in 1 2 3; do
+                git pull --rebase origin main
+                if git push origin HEAD:main; then
+                  exit 0
+                fi
+                sleep "$((attempt * 2))"
+              done
+              echo "::error::Failed to persist Google indexing history"
+              exit 1
             fi
           fi
 
