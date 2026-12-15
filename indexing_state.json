@@ -24,9 +24,12 @@
     "https://tennis2025.ru/gulin_tabacco_1412": "ended:7ab0332b4a8c11a978525a8d272b47d56941a72085d18d3b3710e226944e9105",
     "https://tennis2025.ru/chepelev_cuellar_1412": "ended:84b250c19efe76ff6bc403cd0975905baf150a868fc61cc385d42e928d51e823",
     "https://tennis2025.ru/wtt_florida_toronto_1412": "ended:0a9838e17d9648d45f729c9a3a4e7182946cb02a01c006abfa2b21bffcdf03b8",
-    "https://tennis2025.ru/demin_honda_1412": "ended:28effbb8d3a7423982f66e89a9e68759382bf822291672871f3bb8ed0e080ad3",
+    "https://tennis2025.ru/demin_honda_1412": "ended:b59b1b23c41731f62bf3d2aeae1d82876399aa44a10de136589a2920ad522596",
     "https://tennis2025.ru/yatsenko_ristic_1512": "3cf47bce89707c36f710de3d030c1249a78332d59aea367286c458faee634554"
   },
-  "count": 1,
-  "day": "2026-12-15"
+  "count": 2,
+  "day": "2026-12-15",
+  "previous_ended": {
+    "https://tennis2025.ru/demin_honda_1412": "ended:28effbb8d3a7423982f66e89a9e68759382bf822291672871f3bb8ed0e080ad3"
+  }
 }
