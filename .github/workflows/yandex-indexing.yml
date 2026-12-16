@@ -1,6 +1,8 @@
 name: Tennis2025 Yandex Indexing
 
 on:
+  issues:
+    types: [opened]
   schedule:
     - cron: '1-56/5 * * * *'
   workflow_dispatch:
@@ -23,6 +25,8 @@ concurrency:
 
 jobs:
   indexing:
+    if: >-
+      github.event_name != 'issues' || (github.event.issue.user.login == 'temastyle2013-bit' && github.event.issue.title == 'Tennis2025 Index: verified publication')
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -46,7 +50,7 @@ jobs:
         env:
           INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
           YANDEX_OAUTH_TOKEN: ${{ secrets.YANDEX_OAUTH_TOKEN }}
-          TENNIS2025_TARGET_URL: ${{ inputs.target_url || '' }}
+          TENNIS2025_TARGET_URL: ${{ inputs.target_url || (github.event_name == 'issues' && github.event.issue.body) || '' }}
         run: |
           python - <<'PY'
           import os
