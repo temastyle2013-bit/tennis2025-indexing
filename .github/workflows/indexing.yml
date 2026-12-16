@@ -2,6 +2,11 @@ name: Tennis2025 Google Indexing
 
 on:
   workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'Optional canonical match URL for immediate recrawl'
+        required: false
+        type: string
   schedule:
       - cron: '4-59/5 * * * *'
 
@@ -47,6 +52,7 @@ jobs:
       - name: Send live streams to Google
         env:
           GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          TENNIS2025_TARGET_URL: ${{ inputs.target_url || '' }}
         run: python indexing.py
 
       - name: Save indexing history
