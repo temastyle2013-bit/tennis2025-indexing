@@ -131,6 +131,67 @@ jobs:
                       print("Recovered HTTP 200:", url)
               return r
 
+          QUEUE = "yandex_read_queue.json"
+          from email.utils import parsedate_to_datetime
+          from pathlib import Path
+          deferred = json.loads(Path(QUEUE).read_text(encoding="utf-8")) if Path(QUEUE).exists() else {}
+          def allowed_read(u):
+              if not isinstance(u, str) or len(u)>512 or not u.startswith(BASE+"/"):
+                  return False
+              p=urlparse(u)
+              return (p.scheme=="https" and p.netloc=="tennis2025.ru" and not p.params
+                      and not p.fragment and not p.query and not any(c.isspace() for c in u)
+                      and not p.path.startswith("//") and p.path.rstrip("/")!="/broadcast-admin")
+          if not isinstance(deferred,dict) or not all(allowed_read(u) and isinstance(x,dict)
+                  and type(x.get("attempts")) is int and 1<=x["attempts"]<=1000
+                  and type(x.get("after")) is int for u,x in deferred.items()):
+              raise SystemExit("Invalid Yandex pending read queue; preserving original")
+          def checkpoint():
+              tmp=Path(QUEUE+".tmp")
+              tmp.write_text(json.dumps(deferred,ensure_ascii=False,sort_keys=True,indent=2)+"\n",encoding="utf-8")
+              os.replace(tmp,QUEUE)
+          def postpone(u,code,raw=None):
+              if not allowed_read(u):
+                  raise SystemExit("Unsafe deferred URL")
+              n=min(1000,deferred.get(u,{}).get("attempts",0)+1)
+              now=int(time.time())
+              delay=min(3600,90*(2**min(6,n-1)))
+              if raw:
+                  try:
+                      delay=max(delay,int(raw) if raw.isdigit() else int(parsedate_to_datetime(raw).timestamp())-now+1)
+                  except (ValueError,TypeError,OverflowError,AttributeError):
+                      delay=max(delay,300)
+              deferred[u]={"attempts":n,"after":now+delay,"status":str(code)}
+              checkpoint()
+              print("::warning::DEFERRED READ",u,"reason",code,"attempt",n,"delay_s",delay)
+          def clear_read(u):
+              if u in deferred:
+                  del deferred[u]
+                  checkpoint()
+                  print("RECOVERED READ",u)
+          def due(u):
+              return deferred.get(u,{}).get("after",0)<=time.time()
+          def eligible_reads():
+              return sorted((u for u in deferred if u not in (BASE+"/",BASE+"/sitemap.xml") and due(u)),
+                            key=lambda u:deferred[u]["after"])
+          def fetch_public(url):
+              key=BASE+"/" if url==BASE else url
+              if not due(key):
+                  raise requests.RequestException("Deferred read still cooling down")
+              try:
+                  response=site_get(url)
+              except requests.RequestException:
+                  postpone(key,"transport")
+                  raise
+              status=response.status_code
+              if status in (403,456,429,500,502,503,504):
+                  postpone(key,status,response.headers.get("Retry-After"))
+              elif status in (404,410):
+                  clear_read(key)
+              elif status==200 and response.url.rstrip("/")==url.rstrip("/"):
+                  clear_read(key)
+              return response
+
           def get(path):
               r = requests.get(API + path, headers=headers, timeout=30)
               r.raise_for_status()
@@ -143,7 +204,7 @@ jobs:
               return None
 
           def sitemap_urls():
-              response = site_get(BASE + "/sitemap.xml")
+              response = fetch_public(BASE + "/sitemap.xml")
               response.raise_for_status()
               root = ET.fromstring(response.content)
               rows = []
@@ -166,7 +227,7 @@ jobs:
           home_links = {BASE + "/"}
           home = None
           try:
-              home = site_get(BASE)
+              home = fetch_public(BASE)
               home.raise_for_status()
               soup = BeautifulSoup(home.text, "html.parser")
               for a in soup.find_all("a", href=True):
@@ -203,7 +264,9 @@ jobs:
               raise SystemExit("No schedule or sitemap URLs available")
 
           # A new URL has priority over already known URLs; stable order within each group.
-          matches = sorted(matches, key=lambda u: u in state)[:MAX_PAGES]
+          matches = sorted(matches, key=lambda u: u in state)
+          # Retain pending pages even after rotation out of the sitemap window.
+          matches = list(dict.fromkeys(eligible_reads()[:10]+matches))[:MAX_PAGES]
           sections = {BASE + "/" + key for key in (
               "live", "tomorrow", "russian-tennis", "en", "tennis-results",
               "calendar-2027", "tennis-draws", "schedule-archive",
@@ -243,11 +306,14 @@ jobs:
           key = os.environ.get("INDEXNOW_KEY", "").strip()
           enable_indexnow = bool(re.fullmatch(r"[A-Za-z0-9-]{8,128}", key))
           for url in urls:
+              if not due(url):
+                  print("COOLDOWN", url)
+                  continue
               if remaining <= 0 and not enable_indexnow:
                   print("Daily quota exhausted")
                   break
               try:
-                  r = home if url == BASE + "/" and home is not None else site_get(url)
+                  r = home if url == BASE + "/" and home is not None else fetch_public(url)
                   if r.status_code in (404, 410):
                       print("Missing page:", url)
                       missing += 1
@@ -256,12 +322,10 @@ jobs:
                   if r.status_code in (403, 456):
                       print("HTTP", r.status_code, url)
                       blocked_count += 1
-                      errors += 1
                       continue
                   if r.status_code in (429, 500, 502, 503, 504):
                       print("HTTP", r.status_code, url, "deferred after retry")
                       temporary += 1
-                      errors += 1
                       continue
                   if r.status_code != 200:
                       print("HTTP", r.status_code, url)
@@ -335,8 +399,9 @@ jobs:
                   pending.append((rank, url, fingerprint))
               except requests.RequestException as e:
                   print("Request error:", url, str(e))
-                  errors += 1
                   temporary += 1
+                  if url not in deferred:
+                      errors += 1
 
           pending.sort(key=lambda item: item[0])
           # IndexNow is optional and only handles changes outside the recrawl quota.
@@ -404,6 +469,16 @@ jobs:
           print("Missing pages (404/410):", missing)
           print("Blocked pages (403/456):", blocked_count)
           print("Temporary failures:", temporary)
+          print("Deferred public reads:",len(deferred))
+          if deferred:
+              print("::warning::PARTIAL COVERAGE - pending reads saved for the next eligible run")
+              if any(row["attempts"]>=3 for row in deferred.values()) or blocked_count+temporary>=max(3,len(urls)//5) or blocked_count+temporary>=len(urls):
+                  print("::error::Persistent or widespread public access failures")
+                  errors+=1
+          summary=os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary:
+              with open(summary,"a",encoding="utf-8") as f:
+                  f.write(f"Yandex | accepted {sent} | outstanding reads {len(deferred)} | errors {errors} | quota remaining {remaining}\n")
           print("Errors:", errors)
           print("Remaining quota:", remaining)
           raise SystemExit(1 if errors else 0)
@@ -414,11 +489,15 @@ jobs:
         run: |
           git config user.name "Tennis2025 Bot"
           git config user.email "actions@users.noreply.github.com"
-          if [ -f yandex_indexing_state.json ]; then
-            git add yandex_indexing_state.json
-            if ! git diff --cached --quiet; then
-              git commit -m "Update Yandex indexing history"
+          for f in yandex_indexing_state.json yandex_read_queue.json; do
+            if [ -f "$f" ]; then git add -- "$f"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Yandex indexing history"
+            for attempt in 1 2 3; do
               git pull --rebase origin main
-              git push origin HEAD:main
-            fi
+              if git push origin HEAD:main; then exit 0; fi
+              sleep $((attempt*3))
+            done
+            exit 1
           fi
