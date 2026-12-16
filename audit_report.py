@@ -28,9 +28,17 @@ def git(*args):
     return subprocess.check_output(['git', *args], text=True, stderr=subprocess.DEVNULL).strip()
 
 
-def snapshot(engine):
+def snapshot(engine, committed=False):
     names = ['indexing_state.json'] if engine == 'google' else ['yandex_indexing_state.json', 'yandex_read_queue.json']
-    return {name: digest(Path(name)) for name in names}
+    if not committed:
+        return {name: digest(Path(name)) for name in names}
+    result = {}
+    for name in names:
+        try:
+            result[name] = hashlib.sha256(subprocess.check_output(['git', 'show', 'HEAD:'+name], stderr=subprocess.DEVNULL)).hexdigest()
+        except subprocess.CalledProcessError:
+            result[name] = None
+    return result
 
 
 def write_json(path, data):
@@ -45,7 +53,7 @@ def capture(engine, target):
     report = {'v': 1, 'engine': engine, 'run_id': os.getenv('GITHUB_RUN_ID'),
               'attempt': os.getenv('GITHUB_RUN_ATTEMPT'), 'event': os.getenv('GITHUB_EVENT_NAME'),
               'trigger_sha': os.getenv('GITHUB_SHA'), 'source_sha': git('rev-parse', 'HEAD'),
-              'started': now(), 'before': snapshot(engine), 'counters': {}, 'events': [], 'warnings': []}
+              'started': now(), 'before': snapshot(engine, committed=True), 'counters': {}, 'events': [], 'warnings': []}
     pending = None
     for raw in sys.stdin:
         print(raw, end='', flush=True)
@@ -58,6 +66,9 @@ def capture(engine, target):
         m = re.fullmatch(r'HTTP 403 rechecks:\s*(\d+) recovered:\s*(\d+)', line)
         if m:
             c['rechecks'], c['recovered'] = map(int, m.groups())
+        m = re.fullmatch(r'Video audit: pages (\d+) known players (\d+) VideoObjects (\d+) unmatched players (\d+) invalid JSON-LD (\d+)', line)
+        if m:
+            c.update(zip(('video_pages', 'players', 'video_objects', 'unmatched_players', 'invalid_jsonld'), map(int, m.groups())))
         m = re.fullmatch(r'Sitemap parsed; (?:URL entries|recent URL candidates):\s*(\d+)', line)
         if m:
             c['sitemap_count'] = int(m[1])
@@ -71,7 +82,7 @@ def capture(engine, target):
         if pending and re.match(r'^(?:API request error|Request error):', line):
             report['events'].append({'at': now(), 'kind': 'request_error', 'url': pending, 'http': None})
             pending = None
-        m = re.match(r'^(?:HTTP (?:403|404|410|456)|::error::Access blocked:|DEFERRED READ|RECOVERED READ|Recovered HTTP 200|Deferred until next run:)', line)
+        m = re.match(r'^(?:HTTP (?:403|404|410|456)(?! rechecks:)|::error::Access blocked:|::warning::DEFERRED READ|DEFERRED READ|RECOVERED READ|Recovered HTTP 200|Deferred until next run:|Network error:|Request error:|API request error:|Sitemap XML error:|Skipped missing page:|Missing page:|IndexNow unavailable|IndexNow key file not verified|IndexNow awaiting key verification|Authorization or quota error:|Daily quota exhausted)', line)
         if m:
             report['warnings'].append({'kind': m[0], 'urls': re.findall(URL, line)})
         elif line.startswith(('::warning::', '::error::', 'ERROR:')):
