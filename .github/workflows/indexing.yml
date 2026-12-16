@@ -54,12 +54,16 @@ jobs:
           create_credentials_file: false
 
       - name: Send live streams to Google
+        id: send_indexing
         env:
           GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
           TENNIS2025_TARGET_URL: ${{ inputs.target_url || (github.event_name == 'issues' && github.event.issue.body) || '' }}
-        run: python indexing.py
+        run: |
+          set -o pipefail
+          python -u indexing.py 2>&1 | (python -u audit_report.py capture google "$RUNNER_TEMP/tennis-audit.json" || cat)
 
       - name: Save indexing history
+        id: save_history
         if: always()
         run: |
           if [ -f indexing_state.json ]; then
@@ -81,3 +85,24 @@ jobs:
             fi
           fi
 
+      - name: Publish compact audit journal
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          AUDIT_SEND_OUTCOME: ${{ steps.send_indexing.outcome }}
+          AUDIT_HISTORY_OUTCOME: ${{ steps.save_history.outcome }}
+        run: |
+          set -euo pipefail
+          branch=audit-google
+          root="$RUNNER_TEMP/tennis-audit-worktree"
+          git fetch --no-tags origin "refs/heads/$branch"
+          git worktree add --detach "$root" FETCH_HEAD
+          trap 'git worktree remove --force "$root" || true' EXIT
+          python audit_report.py publish google "$RUNNER_TEMP/tennis-audit.json" "$root/audit/recent.json"
+          git -C "$root" config user.name "Tennis2025 Audit Bot"
+          git -C "$root" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$root" add -- audit/recent.json
+          git -C "$root" commit -m "Audit google run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+          git -C "$root" push origin "HEAD:refs/heads/$branch"
+          echo "AUDIT REPORT PUBLISHED $GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT $branch"
