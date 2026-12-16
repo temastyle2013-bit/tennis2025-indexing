@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '1-56/5 * * * *'
   workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'Optional canonical match URL for immediate recrawl'
+        required: false
+        type: string
   workflow_run:
     workflows: ["Tennis2025 Google Indexing"]
     types: [completed]
@@ -41,6 +46,7 @@ jobs:
         env:
           INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
           YANDEX_OAUTH_TOKEN: ${{ secrets.YANDEX_OAUTH_TOKEN }}
+          TENNIS2025_TARGET_URL: ${{ inputs.target_url || '' }}
         run: |
           python - <<'PY'
           import os
@@ -223,6 +229,9 @@ jobs:
           print("YANDEX API: OK")
           print("Remaining quota:", remaining)
 
+          target = os.environ.get("TENNIS2025_TARGET_URL", "").strip()
+          if target and not re.fullmatch(r"https://tennis2025\.ru/[a-z0-9_-]{1,120}", target):
+              raise ValueError("Invalid targeted match URL")
           # Preserve the old homepage fingerprint input to avoid a mass resend.
           home_links = {BASE + "/"}
           home = None
@@ -261,7 +270,8 @@ jobs:
               matches = sitemap
               print("Source: sitemap.xml fallback")
           else:
-              raise SystemExit("No schedule or sitemap URLs available")
+              if not target:
+                  raise SystemExit("No schedule or sitemap URLs available")
 
           # A new URL has priority over already known URLs; stable order within each group.
           matches = sorted(matches, key=lambda u: u in state)
@@ -274,6 +284,9 @@ jobs:
           )}
           urls = list(dict.fromkeys(matches + ([BASE + "/"] if home is not None else [])
                                     + sorted(sections & (home_links | set(sitemap)))))
+          if target:
+              urls = [target]
+              print("Targeted publication:", target)
           pending = []
 
           def events(obj):
