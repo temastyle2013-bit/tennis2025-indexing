@@ -205,7 +205,7 @@ jobs:
           # A new URL has priority over already known URLs; stable order within each group.
           matches = sorted(matches, key=lambda u: u in state)[:MAX_PAGES]
           sections = {BASE + "/" + key for key in (
-              "live", "tomorrow", "russian-tennis", "tennis-results",
+              "live", "tomorrow", "russian-tennis", "en", "tennis-results",
               "calendar-2027", "tennis-draws", "schedule-archive",
               "atp", "wta", "challenger", "itf", "exhibition", "archive", "grand-slam"
           )}
