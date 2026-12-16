@@ -1,5 +1,6 @@
 
 import os
+import re
 import json
 import hashlib
 import time
@@ -367,7 +368,14 @@ def find_videos(page, url, known=False):
 def main():
     print("Tennis2025 Google Indexing v3.2")
 
-    urls = discover_urls()
+    target = os.environ.get("TENNIS2025_TARGET_URL", "").strip()
+    if target:
+        if not re.fullmatch(r"https://tennis2025\.ru/[a-z0-9_-]{1,120}", target):
+            raise ValueError("Invalid targeted match URL")
+        urls = [target]
+        print("Targeted publication:", target)
+    else:
+        urls = discover_urls()
 
     print("Discovered URLs:", len(urls))
 
