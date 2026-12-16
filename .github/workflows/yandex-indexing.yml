@@ -47,12 +47,14 @@ jobs:
         run: pip install requests beautifulsoup4
 
       - name: Send pages to Yandex
+        id: send_indexing
         env:
           INDEXNOW_KEY: ${{ vars.INDEXNOW_KEY }}
           YANDEX_OAUTH_TOKEN: ${{ secrets.YANDEX_OAUTH_TOKEN }}
           TENNIS2025_TARGET_URL: ${{ inputs.target_url || (github.event_name == 'issues' && github.event.issue.body) || '' }}
         run: |
-          python - <<'PY'
+          set -o pipefail
+          python -u - <<'PY' 2>&1 | (python -u audit_report.py capture yandex "$RUNNER_TEMP/tennis-audit.json" || cat)
           import os
           import re
           import subprocess
@@ -433,6 +435,8 @@ jobs:
                           "host": "tennis2025.ru", "key": key, "keyLocation": key_url,
                           "urlList": [u for u, _ in batch]})
                       print("IndexNow:", answer.status_code, "URLs:", len(batch))
+                      for u, _ in batch:
+                          print("IndexNow API:", answer.status_code, u)
                       if answer.status_code == 200:
                           for u, fp in batch:
                               state["indexnow:" + u] = fp
@@ -502,6 +506,7 @@ jobs:
           PY
 
       - name: Save Yandex indexing history
+        id: save_history
         if: always()
         run: |
           git config user.name "Tennis2025 Bot"
@@ -518,3 +523,25 @@ jobs:
             done
             exit 1
           fi
+
+      - name: Publish compact audit journal
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          AUDIT_SEND_OUTCOME: ${{ steps.send_indexing.outcome }}
+          AUDIT_HISTORY_OUTCOME: ${{ steps.save_history.outcome }}
+        run: |
+          set -euo pipefail
+          branch=audit-yandex
+          root="$RUNNER_TEMP/tennis-audit-worktree"
+          git fetch --no-tags origin "refs/heads/$branch"
+          git worktree add --detach "$root" FETCH_HEAD
+          trap 'git worktree remove --force "$root" || true' EXIT
+          python audit_report.py publish yandex "$RUNNER_TEMP/tennis-audit.json" "$root/audit/recent.json"
+          git -C "$root" config user.name "Tennis2025 Audit Bot"
+          git -C "$root" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$root" add -- audit/recent.json
+          git -C "$root" commit -m "Audit yandex run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+          git -C "$root" push origin "HEAD:refs/heads/$branch"
+          echo "AUDIT REPORT PUBLISHED $GITHUB_RUN_ID/$GITHUB_RUN_ATTEMPT $branch"
