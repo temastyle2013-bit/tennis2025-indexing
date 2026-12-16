@@ -1,6 +1,8 @@
 name: Tennis2025 Google Indexing
 
 on:
+  issues:
+    types: [opened]
   workflow_dispatch:
     inputs:
       target_url:
@@ -20,6 +22,8 @@ concurrency:
 
 jobs:
   indexing:
+    if: >-
+      github.event_name != 'issues' || (github.event.issue.user.login == 'temastyle2013-bit' && github.event.issue.title == 'Tennis2025 Index: verified publication')
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -52,7 +56,7 @@ jobs:
       - name: Send live streams to Google
         env:
           GOOGLE_ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
-          TENNIS2025_TARGET_URL: ${{ inputs.target_url || '' }}
+          TENNIS2025_TARGET_URL: ${{ inputs.target_url || (github.event_name == 'issues' && github.event.issue.body) || '' }}
         run: python indexing.py
 
       - name: Save indexing history
