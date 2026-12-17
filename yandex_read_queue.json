@@ -1,1 +1,17 @@
-{}
+{
+  "https://tennis2025.ru/egorova_zamburek_1712": {
+    "after": 1797466447,
+    "attempts": 1,
+    "status": "403"
+  },
+  "https://tennis2025.ru/schedule-archive": {
+    "after": 1797466467,
+    "attempts": 1,
+    "status": "403"
+  },
+  "https://tennis2025.ru/tennis-draws": {
+    "after": 1797466468,
+    "attempts": 1,
+    "status": "403"
+  }
+}
