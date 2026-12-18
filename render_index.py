@@ -130,6 +130,39 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             self.reply(503)
 
+def preflight():
+    import requests
+    def report(name, status):
+        print("INDEX_AUTH_V1",name,status,flush=True)
+    if ENV.get("GOOGLE_SERVICE_ACCOUNT_JSON"):
+        stage="json"
+        try:
+            info=json.loads(ENV["GOOGLE_SERVICE_ACCOUNT_JSON"])
+            stage="identity"
+            if info.get("client_email")!="tennis2025-indexing@tennis2025-indexing.iam.gserviceaccount.com":
+                raise ValueError()
+            stage="oauth"
+            access=token()
+            report("google_oauth","ok")
+            stage="metadata"
+            r=requests.get("https://indexing.googleapis.com/v3/urlNotifications/metadata",
+                params={"url":"https://tennis2025.ru/"},headers={"Authorization":"Bearer "+access},
+                timeout=12,allow_redirects=False)
+            report("google_metadata",r.status_code)
+        except Exception as exc:
+            report("google_"+stage,type(exc).__name__)
+    if ENV.get("YANDEX_OAUTH_TOKEN"):
+        try:
+            base="https://api.webmaster.yandex.net/v4/user"
+            headers={"Authorization":"OAuth "+ENV["YANDEX_OAUTH_TOKEN"]}
+            r=requests.get(base,headers=headers,timeout=12,allow_redirects=False)
+            report("yandex_user",r.status_code)
+            uid=int(r.json()["user_id"])
+            r=requests.get(f"{base}/{uid}/hosts/https:tennis2025.ru:443/recrawl/quota",headers=headers,timeout=12,allow_redirects=False)
+            report("yandex_quota",r.status_code)
+        except Exception as exc:
+            report("yandex",type(exc).__name__)
+
 if __name__=="__main__":
     scripts()
     if "--test" in sys.argv:
@@ -139,4 +172,5 @@ if __name__=="__main__":
         assert not event(d)
         print("Compiled both engines and tested event validation")
     else:
+        threading.Thread(target=preflight,daemon=True).start()
         ThreadingHTTPServer(("0.0.0.0",int(ENV.get("PORT","10000"))),Handler).serve_forever()
