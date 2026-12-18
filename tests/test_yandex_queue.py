@@ -59,8 +59,13 @@ class Reply:
 
 class QueueTests(TestCase):
     def setUp(self):
-        body = WORKFLOW.read_text(encoding="utf-8").split("python - <<'PY'\n", 1)[1]
-        self.source = compile(dedent(body.split("\n          PY\n", 1)[0]), str(WORKFLOW), "exec")
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        _, marker, heredoc = workflow.partition("<<'PY'")
+        self.assertTrue(marker, "Expected Python heredoc in the Yandex workflow")
+        _, _, body = heredoc.partition("\n")
+        source, terminator, _ = body.partition("\n          PY\n")
+        self.assertTrue(terminator, "Expected closing PY marker in the Yandex workflow")
+        self.source = compile(dedent(source), str(WORKFLOW), "exec")
         folder = TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.addCleanup(os.chdir, os.getcwd())
