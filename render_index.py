@@ -118,11 +118,15 @@ class Handler(BaseHTTPRequestHandler):
             if not 0<n<=131072: return self.reply(413)
             raw=self.rfile.read(n)
             sig="sha256="+hmac.new(ENV["INDEXING_WEBHOOK_SECRET"].encode(),raw,hashlib.sha256).hexdigest()
-            if not hmac.compare_digest(sig,self.headers.get("X-Hub-Signature-256","")): return self.reply(403)
+            header=self.headers.get("X-Hub-Signature-256","")
+            if not hmac.compare_digest(sig,header):
+                print("INDEX_REJECT", "signature_mismatch" if header else "signature_missing",flush=True)
+                return self.reply(403)
             data=json.loads(raw)
             kind=self.headers.get("X-GitHub-Event")
             if kind=="ping":
                 if data.get("repository",{}).get("full_name")!=REPO or not data.get("zen"):
+                    print("INDEX_REJECT ping_identity",flush=True)
                     return self.reply(403)
                 subscribed="issues" in data.get("hook",{}).get("events",[])
                 print("INDEX_PING_V1 signed", "issues" if subscribed else "check_subscription",flush=True)
@@ -152,6 +156,8 @@ def preflight():
     import requests
     def report(name, status):
         print("INDEX_AUTH_V1",name,status,flush=True)
+    secret=ENV.get("INDEXING_WEBHOOK_SECRET","")
+    report("webhook_format","outer_whitespace" if secret!=secret.strip() else "set" if secret else "missing")
     match=None
     if ENV.get("INDEXING_GIT_TOKEN"):
         try:
