@@ -57,6 +57,12 @@ def run(url, accepted=None, retry=False):
         for name in FILES[:2]:
             if not isinstance(json.loads((work/name).read_text()),dict):
                 raise ValueError()
+        if url is None:
+            print("INDEX_AUTH_V1 git_history ok",flush=True)
+            git("push","--dry-run","origin","HEAD:refs/heads/render-index-probe")
+            print("INDEX_AUTH_V1 git_push_dry_run ok",flush=True)
+            pages=json.loads((work/FILES[0]).read_text())["pages"]
+            return next((u for u in reversed(pages) if re.fullmatch(r"https://tennis2025\.ru/[a-z0-9_-]{1,120}",u)),None)
         pending=work/"render_pending.json"
         queue=json.loads(pending.read_text()) if pending.exists() else {}
         def save():
@@ -134,6 +140,12 @@ def preflight():
     import requests
     def report(name, status):
         print("INDEX_AUTH_V1",name,status,flush=True)
+    match=None
+    if ENV.get("INDEXING_GIT_TOKEN"):
+        try:
+            match=run(None)
+        except Exception as exc:
+            report("git_probe",type(exc).__name__)
     if ENV.get("GOOGLE_SERVICE_ACCOUNT_JSON"):
         stage="json"
         try:
@@ -146,9 +158,9 @@ def preflight():
             report("google_oauth","ok")
             stage="metadata"
             r=requests.get("https://indexing.googleapis.com/v3/urlNotifications/metadata",
-                params={"url":"https://tennis2025.ru/"},headers={"Authorization":"Bearer "+access},
+                params={"url":match or "https://tennis2025.ru/"},headers={"Authorization":"Bearer "+access},
                 timeout=12,allow_redirects=False)
-            report("google_metadata",r.status_code)
+            report("google_match_metadata" if match else "google_metadata",r.status_code)
         except Exception as exc:
             report("google_"+stage,type(exc).__name__)
     if ENV.get("YANDEX_OAUTH_TOKEN"):
