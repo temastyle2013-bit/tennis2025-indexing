@@ -24,3 +24,11 @@ with tempfile.TemporaryDirectory() as d:
  m.scripts=lambda:['assert "test" in open("indexing_state.json").read(); print("Errors: 0")','print("Errors: 0")']
  assert m.run(url)
  assert json.loads(git('show','main:render_pending.json'))=={}
+ import threading
+ signal=threading.Event()
+ m.scripts=lambda:['print("Errors: 0")','print("Errors: 1")']
+ assert not m.run(url,signal) and signal.is_set()
+ assert json.loads(git('show','main:render_pending.json'))[url]==[1]
+ m.scripts=lambda:['raise AssertionError("Google repeated")','print("Errors: 0")']
+ assert m.run(url,signal,retry=True)
+ assert not json.loads(git('show','main:render_pending.json'))
