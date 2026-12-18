@@ -1,1 +1,12 @@
-{}
+{
+  "https://tennis2025.ru/": {
+    "after": 1797591813,
+    "attempts": 1,
+    "status": "456"
+  },
+  "https://tennis2025.ru/sitemap.xml": {
+    "after": 1797591826,
+    "attempts": 1,
+    "status": "403"
+  }
+}
