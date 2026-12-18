@@ -103,6 +103,36 @@ def run(url, accepted=None, retry=False):
         save()
         return ok
 
+def panel_url(header, data):
+    from google.auth import jwt
+    import requests, base64
+    from cryptography.hazmat.primitives.asymmetric.rsa import RSAPublicNumbers
+    from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+    issuer='https://token.actions.githubusercontent.com'
+    slug=data['slug']
+    if not re.fullmatch(r'[a-z0-9_-]{1,120}',slug) or slug=='broadcast-admin':
+        return
+    if not header.startswith('Bearer '): return
+    token=header[7:]
+    meta=jwt.decode_header(token)
+    if meta['alg']!='RS256': return
+    keys=requests.get(issuer+'/.well-known/jwks',timeout=6,allow_redirects=False).json()['keys']
+    key=next(k for k in keys if k['kid']==meta['kid'] and k['kty']=='RSA')
+    def number(field):
+        return int.from_bytes(base64.urlsafe_b64decode(key[field]+'==='),'big')
+    pem=RSAPublicNumbers(number('e'),number('n')).public_key().public_bytes(Encoding.PEM,PublicFormat.SubjectPublicKeyInfo)
+    claims=jwt.decode(token,certs={meta['kid']:pem},audience='https://tennis2025-index-events.onrender.com/publication/'+slug)
+    repo='temastyle2013-bit/tennis2025-monitoring'
+    if claims.get('iss')!=issuer or claims.get('repository')!=repo or claims.get('ref')!='refs/heads/main': return
+    allowed={repo+'/.github/workflows/'+name+'.yml@refs/heads/main':trigger for name,trigger in
+        [('admin-publication','issues'),('manual-match-control','issues'),('public-recheck','push')]}
+    if slug=="auth-probe":
+        if claims.get("event_name")=="push" and claims.get("workflow_ref")==repo+"/.github/workflows/admin-publication.yml@refs/heads/main":
+            return "probe"
+        return
+    if claims['event_name']!=allowed.get(claims['workflow_ref']): return
+    return 'https://tennis2025.ru/'+slug
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
     def reply(self,status):
@@ -111,29 +141,40 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         self.reply(200 if self.path=="/health" else 503 if self.path=="/ready" and not enabled() else 200 if self.path=="/ready" else 404)
     def do_POST(self):
-        if self.path!="/issues": return self.reply(404)
+        if self.path not in ("/issues","/publication"): return self.reply(404)
         if not ENV.get("INDEXING_WEBHOOK_SECRET"): return self.reply(503)
         try:
             n=int(self.headers.get("Content-Length","0"))
             if not 0<n<=131072: return self.reply(413)
             raw=self.rfile.read(n)
-            sig="sha256="+hmac.new(ENV["INDEXING_WEBHOOK_SECRET"].encode(),raw,hashlib.sha256).hexdigest()
-            header=self.headers.get("X-Hub-Signature-256","")
-            if not hmac.compare_digest(sig,header):
-                print("INDEX_REJECT", "signature_mismatch" if header else "signature_missing",flush=True)
-                return self.reply(403)
-            data=json.loads(raw)
-            kind=self.headers.get("X-GitHub-Event")
-            if kind=="ping":
-                if data.get("repository",{}).get("full_name")!=REPO or not data.get("zen"):
-                    print("INDEX_REJECT ping_identity",flush=True)
+            if self.path=="/publication":
+                try:
+                    url=panel_url(self.headers.get("Authorization",""),json.loads(raw))
+                except Exception as exc:
+                    print("INDEX_PANEL",type(exc).__name__,flush=True)
                     return self.reply(403)
-                subscribed="issues" in data.get("hook",{}).get("events",[])
-                print("INDEX_PING_V1 signed", "issues" if subscribed else "check_subscription",flush=True)
-                return self.reply(200)
-            if kind!="issues": return self.reply(204)
-            url=event(data)
-            if not url: return self.reply(204)
+                if url=="probe":
+                    print("INDEX_PANEL verified",flush=True)
+                    return self.reply(204)
+                if not url: return self.reply(403)
+            else:
+                sig="sha256="+hmac.new(ENV["INDEXING_WEBHOOK_SECRET"].encode(),raw,hashlib.sha256).hexdigest()
+                header=self.headers.get("X-Hub-Signature-256","")
+                if not hmac.compare_digest(sig,header):
+                    print("INDEX_REJECT", "signature_mismatch" if header else "signature_missing",flush=True)
+                    return self.reply(403)
+                data=json.loads(raw)
+                kind=self.headers.get("X-GitHub-Event")
+                if kind=="ping":
+                    if data.get("repository",{}).get("full_name")!=REPO or not data.get("zen"):
+                        print("INDEX_REJECT ping_identity",flush=True)
+                        return self.reply(403)
+                    subscribed="issues" in data.get("hook",{}).get("events",[])
+                    print("INDEX_PING_V1 signed", "issues" if subscribed else "check_subscription",flush=True)
+                    return self.reply(200)
+                if kind!="issues": return self.reply(204)
+                url=event(data)
+                if not url: return self.reply(204)
             if not enabled():
                 print("INDEX_EVENT_V1 standby",flush=True)
                 return self.reply(503)
@@ -148,7 +189,7 @@ class Handler(BaseHTTPRequestHandler):
                 except Exception:
                     print("Review delivery",url,flush=True)
             threading.Thread(target=process,daemon=False).start()
-            self.reply(202 if accepted.wait(7) else 503)
+            self.reply(202 if accepted.wait(65 if self.path=="/publication" else 7) else 503)
         except Exception:
             self.reply(503)
 
