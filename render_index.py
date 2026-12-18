@@ -1,5 +1,5 @@
 """Single-instance event receiver. Enable only after draining Actions."""
-import hashlib, hmac, json, os, re, subprocess, sys, tempfile, threading, textwrap
+import time, hashlib, hmac, json, os, re, subprocess, sys, tempfile, threading, textwrap
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from concurrent.futures import ThreadPoolExecutor
@@ -42,7 +42,7 @@ def token():
     cred.refresh(Request())
     return cred.token
 
-def run(url, accepted=None):
+def run(url, accepted=None, retry=False):
     with LOCK, tempfile.TemporaryDirectory() as tmp:
         base={"PATH":ENV["PATH"],"HOME":tmp,"LANG":"C.UTF-8"}
         ask=Path(tmp)/"ask"
@@ -67,6 +67,10 @@ def run(url, accepted=None):
                 git("push","origin","HEAD:main")
         if queue.get(url)=="inflight":
             raise RuntimeError("Review previous unconfirmed run")
+        if retry and url not in queue:
+            return True
+        previous=queue.get(url)
+        engines=previous if retry and isinstance(previous,list) else [0,1]
         queue[url]="inflight"
         save()
         if accepted: accepted.set()
@@ -84,9 +88,12 @@ def run(url, accepted=None):
             except Exception:
                 return False
         with ThreadPoolExecutor(2) as pool:
-            ok=all(list(pool.map(execute,enumerate(scripts()))))
+            codes=scripts()
+            results=list(pool.map(execute,[(i,codes[i]) for i in engines]))
+            failed=[i for i,result in zip(engines,results) if not result]
+            ok=not failed
         if ok: del queue[url]
-        else: queue[url]="retry"
+        else: queue[url]=failed if accepted else "retry"
         save()
         return ok
 
@@ -111,7 +118,11 @@ class Handler(BaseHTTPRequestHandler):
             accepted=threading.Event()
             def process():
                 try:
-                    if not run(url,accepted): print("Retry needed",url,flush=True)
+                    if run(url,accepted): return
+                    for delay in (30,120,300):
+                        time.sleep(delay)
+                        if run(url,accepted,retry=True): return
+                    print("Retry needed",url,flush=True)
                 except Exception:
                     print("Review delivery",url,flush=True)
             threading.Thread(target=process,daemon=False).start()
