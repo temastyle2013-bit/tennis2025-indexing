@@ -50,11 +50,11 @@
     "https://tennis2025.ru/efremova_rus_1712": "ended:c55a3690c26083ef12fb57b0e34a3d43bcc5211ec468b68419f5d20c72f17b77",
     "https://tennis2025.ru/alexandrova_ristic_1712": "ended:29d8f21ec2c895902d464b2027bf7632103ae04048ec0f7c336029d816acdd89",
     "https://tennis2025.ru/egorova_zamburek_1712": "ended:93f9367a28c1ff0038808204b50e16eeac0c57d40357590aa08ce6f54dd85a3f",
-    "https://tennis2025.ru/gakhov_pabisiak_1712": "ended:b71dc0b0a8e8e86ed945e67c5587b2d4d216dc02de4cb35da92260531afff546",
+    "https://tennis2025.ru/gakhov_pabisiak_1712": "ended:c318e643348e3c41adcbc015263560351886d7f3878ddc36df88948128145c16",
     "https://tennis2025.ru/sharipov_castelnuovo_1812": "ended:89a866911ed650f3b37976528fa234069f810ca0746724b5b6980d9661e29662",
     "https://tennis2025.ru/gulin_gadamauri_1812": "0c8d4e3286cdb5bd08a94d57130bb597a2b94052c23c49f1b5420796043f600e"
   },
-  "count": 2,
+  "count": 3,
   "day": "2026-12-18",
   "previous_ended": {
     "https://tennis2025.ru/demin_honda_1412": "ended:28effbb8d3a7423982f66e89a9e68759382bf822291672871f3bb8ed0e080ad3",
@@ -62,6 +62,7 @@
     "https://tennis2025.ru/demin_trotter_1612": "ended:5fdfce41a9da0fd2cd9e75a32bd86b2964f9fad442061c64f9c1cf61243c773b",
     "https://tennis2025.ru/sharipov_hong_1612": "ended:5a1bf910d0736c3daa6b1531a12e7724174a7583c221336ec8814c8e18865ac2",
     "https://tennis2025.ru/wtt_florida_newyork_1612": "ended:a46c2e784876f077895837071295aa882d78fb28a802056f6f25abd2548d746a",
-    "https://tennis2025.ru/egorova_meyer_1612": "ended:c57f778020a9f5316f6dd7e7de655f252a7270948a8d2af3158a95772ab15b64"
+    "https://tennis2025.ru/egorova_meyer_1612": "ended:c57f778020a9f5316f6dd7e7de655f252a7270948a8d2af3158a95772ab15b64",
+    "https://tennis2025.ru/gakhov_pabisiak_1712": "ended:b71dc0b0a8e8e86ed945e67c5587b2d4d216dc02de4cb35da92260531afff546"
   }
 }
