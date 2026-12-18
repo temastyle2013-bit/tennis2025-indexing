@@ -1,0 +1,131 @@
+"""Single-instance event receiver. Enable only after draining Actions."""
+import hashlib, hmac, json, os, re, subprocess, sys, tempfile, threading, textwrap
+from pathlib import Path
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = Path(__file__).resolve().parent
+REPO = "temastyle2013-bit/tennis2025-indexing"
+FILES = ["indexing_state.json","yandex_indexing_state.json","yandex_read_queue.json"]
+LOCK = threading.Lock()
+ENV = os.environ
+NEED = ("GOOGLE_SERVICE_ACCOUNT_JSON","YANDEX_OAUTH_TOKEN","INDEXING_GIT_TOKEN","INDEXING_WEBHOOK_SECRET")
+def enabled():
+    return ENV.get("INDEXING_PRIMARY") == "render" and all(ENV.get(k) for k in NEED)
+
+def scripts():
+    y = (ROOT/".github/workflows/yandex-indexing.yml").read_text()
+    y = textwrap.dedent(y.split("python -u - <<'PY'",1)[1].split("\n",1)[1].split("\n          PY\n",1)[0])
+    codes = [(ROOT/"indexing.py").read_text(),y]
+    for code in codes:
+        compile(code,"engine","exec")
+        assert "TENNIS2025_TARGET_URL" in code
+    return codes
+
+def event(data):
+    issue = data.get("issue") or {}
+    if (data.get("action") != "opened" or data.get("repository",{}).get("full_name") != REPO
+        or issue.get("user",{}).get("login") != "temastyle2013-bit"
+        or issue.get("title") != "Tennis2025 Index: verified publication" or "pull_request" in issue):
+        return None
+    url = (issue.get("body") or "").strip()
+    if re.fullmatch(r"https://tennis2025\.ru/[a-z0-9_-]{1,120}",url):
+        return url
+
+def token():
+    from google.oauth2.service_account import Credentials
+    from google.auth.transport.requests import Request
+    info=json.loads(ENV["GOOGLE_SERVICE_ACCOUNT_JSON"])
+    if info["token_uri"]!="https://oauth2.googleapis.com/token":
+        raise ValueError()
+    cred=Credentials.from_service_account_info(info,scopes=["https://www.googleapis.com/auth/indexing"])
+    cred.refresh(Request())
+    return cred.token
+
+def run(url, accepted=None):
+    with LOCK, tempfile.TemporaryDirectory() as tmp:
+        base={"PATH":ENV["PATH"],"HOME":tmp,"LANG":"C.UTF-8"}
+        ask=Path(tmp)/"ask"
+        ask.write_text('#!/bin/sh\necho "$INDEXING_GIT_TOKEN"\n')
+        ask.chmod(0o700)
+        work=Path(tmp)/"repo"
+        def git(*args):
+            return subprocess.run(["git",*args],cwd=work if work.exists() else tmp,
+                env=dict(base,GIT_ASKPASS=str(ask),GIT_TERMINAL_PROMPT="0",INDEXING_GIT_TOKEN=ENV["INDEXING_GIT_TOKEN"]),
+                capture_output=True,check=True,timeout=90).stdout
+        git("clone","--single-branch","-b","main","--depth=128","https://x-access-token@github.com/"+REPO+".git","repo")
+        for name in FILES[:2]:
+            if not isinstance(json.loads((work/name).read_text()),dict):
+                raise ValueError()
+        pending=work/"render_pending.json"
+        queue=json.loads(pending.read_text()) if pending.exists() else {}
+        def save():
+            pending.write_text(json.dumps(queue,sort_keys=True,indent=2)+"\n")
+            git("add","--",pending.name,*[f for f in FILES if (work/f).exists()])
+            if git("diff","--cached","--name-only"):
+                git("-c","user.name=Tennis2025","-c","user.email=bot@users.noreply.github.com","commit","-m","Record indexing event and state")
+                git("push","origin","HEAD:main")
+        if queue.get(url)=="inflight":
+            raise RuntimeError("Review previous unconfirmed run")
+        queue[url]="inflight"
+        save()
+        if accepted: accepted.set()
+        def execute(pair):
+            i,code=pair
+            try:
+                env=dict(base,TENNIS2025_TARGET_URL=url)
+                if i: env["YANDEX_OAUTH_TOKEN"]=ENV["YANDEX_OAUTH_TOKEN"]
+                else: env["GOOGLE_ACCESS_TOKEN"]=token()
+                result=subprocess.run([sys.executable,"-u","-"],input=code,cwd=work,env=env,
+                    text=True,capture_output=True,timeout=240)
+                print(("google","yandex")[i],url,result.returncode,
+                    re.findall(r"^(?:New submissions|Errors|Remaining quota|Remaining daily limit|Deferred public reads): [0-9]+$",result.stdout,re.M),flush=True)
+                return result.returncode==0 and "Errors: 0" in result.stdout and not re.search(r"Daily limit reached|Daily quota exhausted|Deferred until next run|Deferred public reads: [1-9]|Temporary failures: [1-9]|Blocked pages .*: [1-9]",result.stdout)
+            except Exception:
+                return False
+        with ThreadPoolExecutor(2) as pool:
+            ok=all(list(pool.map(execute,enumerate(scripts()))))
+        if ok: del queue[url]
+        else: queue[url]="retry"
+        save()
+        return ok
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self,*args): pass
+    def reply(self,status):
+        self.send_response(status)
+        self.end_headers()
+    def do_GET(self):
+        self.reply(200 if self.path=="/health" else 503 if self.path=="/ready" and not enabled() else 200 if self.path=="/ready" else 404)
+    def do_POST(self):
+        if self.path!="/issues": return self.reply(404)
+        if not enabled(): return self.reply(503)
+        try:
+            n=int(self.headers.get("Content-Length","0"))
+            if not 0<n<=131072: return self.reply(413)
+            raw=self.rfile.read(n)
+            sig="sha256="+hmac.new(ENV["INDEXING_WEBHOOK_SECRET"].encode(),raw,hashlib.sha256).hexdigest()
+            if not hmac.compare_digest(sig,self.headers.get("X-Hub-Signature-256","")): return self.reply(403)
+            url=event(json.loads(raw))
+            if not url: return self.reply(204)
+            accepted=threading.Event()
+            def process():
+                try:
+                    if not run(url,accepted): print("Retry needed",url,flush=True)
+                except Exception:
+                    print("Review delivery",url,flush=True)
+            threading.Thread(target=process,daemon=False).start()
+            self.reply(202 if accepted.wait(7) else 503)
+        except Exception:
+            self.reply(503)
+
+if __name__=="__main__":
+    scripts()
+    if "--test" in sys.argv:
+        d=dict(repository=dict(full_name=REPO),action="opened",issue=dict(user=dict(login="temastyle2013-bit"),title="Tennis2025 Index: verified publication",body="https://tennis2025.ru/test"))
+        assert event(d)==d["issue"]["body"]
+        d["issue"]["body"]+="?bad"
+        assert not event(d)
+        print("Compiled both engines and tested event validation")
+    else:
+        ThreadingHTTPServer(("0.0.0.0",int(ENV.get("PORT","10000"))),Handler).serve_forever()
