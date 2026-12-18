@@ -1,16 +1,12 @@
 name: Tennis2025 Google Indexing
 
 on:
-  issues:
-    types: [opened]
   workflow_dispatch:
     inputs:
       target_url:
         description: 'Optional canonical match URL for immediate recrawl'
         required: false
         type: string
-  schedule:
-      - cron: '4-59/5 * * * *'
 
 permissions:
   contents: write
@@ -22,8 +18,6 @@ concurrency:
 
 jobs:
   indexing:
-    if: >-
-      github.event_name != 'issues' || (github.event.issue.user.login == 'temastyle2013-bit' && github.event.issue.title == 'Tennis2025 Index: verified publication')
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
