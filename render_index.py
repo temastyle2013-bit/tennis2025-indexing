@@ -112,15 +112,27 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(200 if self.path=="/health" else 503 if self.path=="/ready" and not enabled() else 200 if self.path=="/ready" else 404)
     def do_POST(self):
         if self.path!="/issues": return self.reply(404)
-        if not enabled(): return self.reply(503)
+        if not ENV.get("INDEXING_WEBHOOK_SECRET"): return self.reply(503)
         try:
             n=int(self.headers.get("Content-Length","0"))
             if not 0<n<=131072: return self.reply(413)
             raw=self.rfile.read(n)
             sig="sha256="+hmac.new(ENV["INDEXING_WEBHOOK_SECRET"].encode(),raw,hashlib.sha256).hexdigest()
             if not hmac.compare_digest(sig,self.headers.get("X-Hub-Signature-256","")): return self.reply(403)
-            url=event(json.loads(raw))
+            data=json.loads(raw)
+            kind=self.headers.get("X-GitHub-Event")
+            if kind=="ping":
+                if data.get("repository",{}).get("full_name")!=REPO or not data.get("zen"):
+                    return self.reply(403)
+                subscribed="issues" in data.get("hook",{}).get("events",[])
+                print("INDEX_PING_V1 signed", "issues" if subscribed else "check_subscription",flush=True)
+                return self.reply(200)
+            if kind!="issues": return self.reply(204)
+            url=event(data)
             if not url: return self.reply(204)
+            if not enabled():
+                print("INDEX_EVENT_V1 standby",flush=True)
+                return self.reply(503)
             accepted=threading.Event()
             def process():
                 try:
