@@ -1409,5 +1409,51 @@
       "retry_submission": false,
       "api_check": "pending"
     }
+  },
+  {
+    "url": "https://tennis2025.ru/gakhov_nagel_1912",
+    "recorded_at": "2026-12-19T13:46:12Z",
+    "revision": {
+      "google": "ec74e3446f633caf31891e72b78ea5d838636b125b30cd5dd877ff6740a29a0b",
+      "yandex": "4c8da81b45896913eb2c4f04c7cc4763f7c511a38c3058e94e82e63abeea3c9f"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "unavailable",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-19T13:46:12.250931+00:00",
+          "http": 403,
+          "search_index": "unavailable",
+          "reason": "unknown"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T13:46:12.241831+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-19T02:29:57.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
