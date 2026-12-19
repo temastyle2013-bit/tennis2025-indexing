@@ -49,8 +49,18 @@ def engine_evidence(engine, stdout, url, exit_code):
     codes=[int(c) for c in re.findall(pattern,stdout,re.M)]
     ix=[int(c) for c in re.findall(r'^IndexNow API: (\d{3}) '+u+r'$',stdout,re.M)]
     return {"engine":("google","yandex")[engine],"http":codes,"indexnow_http":ix,
-            "exit_code":exit_code,"api_acceptance":"confirmed" if codes and all(200<=c<300 for c in codes) else "not_confirmed",
+            "exit_code":exit_code,"api_acceptance":"confirmed" if codes and all(c==(200 if engine==0 else 202) for c in codes) else "not_confirmed",
             "search_index":"not_checked"}
+
+def inspect_search(url):
+    try:
+        result=subprocess.run([sys.executable,str(ROOT/'inspect_index.py'),url],capture_output=True,text=True,timeout=22,
+            env={k:ENV[k] for k in ('PATH','GOOGLE_SERVICE_ACCOUNT_JSON','YANDEX_OAUTH_TOKEN') if k in ENV})
+        if result.returncode==0:
+            data=json.loads(result.stdout)
+            if isinstance(data,list) and {i.get('engine') for i in data}=={'google','yandex'}:return data
+    except Exception:pass
+    return [{'engine':e,'search_index':'unavailable'} for e in ('google','yandex')]
 
 def append_audit(work,url,records):
     path=work/"render_audit.json"
@@ -115,7 +125,16 @@ def run(url, accepted=None, retry=False):
         with ThreadPoolExecutor(2) as pool:
             codes=scripts()
             results=list(pool.map(execute,[(i,codes[i]) for i in engines]))
-            append_audit(work,url,[record for _,record in results])
+            records=[record for _,record in results]
+            # Only read search status after both submission attempts. Never use search
+            # status to trigger a duplicate recrawl or change submission success.
+            inspection=inspect_search(url)
+            by_engine={i['engine']:i for i in inspection}
+            for record in records:
+                evidence=by_engine[record['engine']]
+                record['search_index']=evidence['search_index']
+                record['inspection']=evidence
+            append_audit(work,url,records)
             failed=[i for i,(success,_) in zip(engines,results) if not success]
             ok=not failed
         if ok: del queue[url]
@@ -265,6 +284,9 @@ def preflight():
             report("yandex_quota",r.status_code)
         except Exception as exc:
             report("yandex",type(exc).__name__)
+    if match:
+        for evidence in inspect_search(match):
+            print("INDEX_INSPECTION_PROBE",match,json.dumps(evidence,ensure_ascii=False),flush=True)
 
 
 def fetch_watch_schedule(get, base, stamp):
@@ -416,3 +438,4 @@ if __name__=="__main__":
         threading.Thread(target=preflight,daemon=True).start()
         threading.Thread(target=watch_ok,daemon=True).start()
         ThreadingHTTPServer(("0.0.0.0",int(ENV.get("PORT","10000"))),Handler).serve_forever()
+

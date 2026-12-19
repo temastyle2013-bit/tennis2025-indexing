@@ -17,6 +17,7 @@ with tempfile.TemporaryDirectory() as d:
  sp.run=fake
  m.ENV=dict(os.environ,INDEXING_GIT_TOKEN='mock',YANDEX_OAUTH_TOKEN='mock')
  m.token=lambda:'mock'
+ m.inspect_search=lambda url:[{'engine':e,'search_index':'not_confirmed'} for e in ('google','yandex')]
  m.scripts=lambda:['open("indexing_state.json","w").write(\'{"pages":{"test":1}}\'); print("Errors: 0")','print("Errors: 1")']
  url='https://tennis2025.ru/test'
  assert not m.run(url)
@@ -72,3 +73,13 @@ assert y['indexnow_http']==[200] and y['api_acceptance']=='not_confirmed'
 y=m.engine_evidence(1,'202 '+url,url,0)
 assert y['api_acceptance']=='confirmed' and y['search_index']=='not_checked'
 print('Exact HTTP indexing evidence tests passed')
+
+
+from inspect_index import google_result,yandex_result
+assert google_result({'inspectionResult':{'indexStatusResult':{'verdict':'PASS','googleCanonical':url}}},url)['search_index']=='confirmed'
+assert google_result({'inspectionResult':{'indexStatusResult':{'verdict':'PASS','googleCanonical':other}}},url)['search_index']=='not_confirmed'
+assert yandex_result([{'url':other}],url)['search_index']=='not_confirmed'
+assert yandex_result([{'url':url,'last_access':'2026-12-19'}],url)['search_index']=='confirmed'
+assert m.engine_evidence(1,'200 '+url,url,0)['api_acceptance']=='not_confirmed'
+assert m.engine_evidence(0,'202 '+url,url,0)['api_acceptance']=='not_confirmed'
+print('Read-only URL inspection parsing tests passed')
