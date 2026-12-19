@@ -234,10 +234,10 @@
       "video_index": "pending",
       "observation": {
         "mode": "read_only",
-        "checked_at": "2026-12-19T09:43:47Z",
-        "status": "html_verified_playback_pending",
+        "checked_at": "2026-12-19T10:00:08Z",
+        "status": "pending",
         "http": 200,
-        "sitemap_lastmod": "2026-12-19T09:33:22+00:00",
+        "sitemap_lastmod": null,
         "checks": {
           "canonical": true,
           "marker": true,
@@ -250,14 +250,14 @@
           "cover_preserved": true,
           "support_copy": true,
           "ads_preserved": true,
-          "sitemap_fresh": true
+          "sitemap_fresh": false
         }
       }
     },
     "inspection_followup": {
       "mode": "read_only",
       "checked_at": "2026-12-19T09:43:57Z",
-      "next_check": 0,
+      "next_check": 1797675308,
       "complete": false,
       "engines": [
         {
@@ -436,10 +436,10 @@
       "video_index": "pending",
       "observation": {
         "mode": "read_only",
-        "checked_at": "2026-12-19T09:43:57Z",
-        "status": "html_verified_playback_pending",
+        "checked_at": "2026-12-19T10:00:09Z",
+        "status": "pending",
         "http": 200,
-        "sitemap_lastmod": "2026-12-19T09:36:49+00:00",
+        "sitemap_lastmod": null,
         "checks": {
           "canonical": true,
           "marker": true,
@@ -452,14 +452,14 @@
           "cover_preserved": true,
           "support_copy": true,
           "ads_preserved": true,
-          "sitemap_fresh": true
+          "sitemap_fresh": false
         }
       }
     },
     "inspection_followup": {
       "mode": "read_only",
       "checked_at": "2026-12-19T09:44:02Z",
-      "next_check": 0,
+      "next_check": 1797675308,
       "complete": false,
       "engines": [
         {
@@ -638,10 +638,10 @@
       "video_index": "pending",
       "observation": {
         "mode": "read_only",
-        "checked_at": "2026-12-19T09:44:02Z",
-        "status": "html_verified_playback_pending",
+        "checked_at": "2026-12-19T10:00:09Z",
+        "status": "pending",
         "http": 200,
-        "sitemap_lastmod": "2026-12-19T09:36:50+00:00",
+        "sitemap_lastmod": null,
         "checks": {
           "canonical": true,
           "marker": true,
@@ -654,14 +654,14 @@
           "cover_preserved": true,
           "support_copy": true,
           "ads_preserved": true,
-          "sitemap_fresh": true
+          "sitemap_fresh": false
         }
       }
     },
     "inspection_followup": {
       "mode": "read_only",
       "checked_at": "2026-12-19T09:44:10Z",
-      "next_check": 0,
+      "next_check": 1797675308,
       "complete": false,
       "engines": [
         {
@@ -840,10 +840,10 @@
       "video_index": "pending",
       "observation": {
         "mode": "read_only",
-        "checked_at": "2026-12-19T09:44:10Z",
-        "status": "html_verified_playback_pending",
+        "checked_at": "2026-12-19T10:00:09Z",
+        "status": "pending",
         "http": 200,
-        "sitemap_lastmod": "2026-12-19T09:36:45+00:00",
+        "sitemap_lastmod": null,
         "checks": {
           "canonical": true,
           "marker": true,
@@ -856,14 +856,14 @@
           "cover_preserved": true,
           "support_copy": true,
           "ads_preserved": true,
-          "sitemap_fresh": true
+          "sitemap_fresh": false
         }
       }
     },
     "inspection_followup": {
       "mode": "read_only",
       "checked_at": "2026-12-19T09:44:15Z",
-      "next_check": 0,
+      "next_check": 1797675308,
       "complete": false,
       "engines": [
         {
