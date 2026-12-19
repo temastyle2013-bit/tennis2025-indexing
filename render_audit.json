@@ -1499,5 +1499,49 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/gulin_travaglia_1912",
+    "recorded_at": "2026-12-19T13:49:04Z",
+    "revision": {
+      "google": "upcoming:dae1ca459df366bc3e966a36c8ac6a04f9f100ecfe6a1438265c625b03a99ae6",
+      "yandex": "upcoming:a2276f42bcb93e5495895a4ba77e507a0d08cbd0464775fb6737aa7637be64cd"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "unavailable",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-19T13:49:04.531232+00:00",
+          "http": 403,
+          "search_index": "unavailable",
+          "reason": "unknown"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T13:49:04.708722+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-19T02:24:50.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
