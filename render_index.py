@@ -368,7 +368,9 @@ class Handler(BaseHTTPRequestHandler):
             accepted=threading.Event()
             def process():
                 try:
-                    if run(url,accepted): return
+                    if run(url,accepted):
+                        cycle_event.set()
+                        return
                     print("Review delivery; no automatic repeat",url,flush=True)
                 except Exception:
                     print("Review delivery",url,flush=True)
@@ -507,6 +509,79 @@ def test_watch_binding():
     print('OKWATCH binding tests passed',flush=True)
 
 OK_FEED={}
+def cycle_dates(events,videos,visible):
+    from datetime import datetime
+    def dt(s):
+        v=datetime.fromisoformat(s)
+        if not v.tzinfo:raise ValueError('missing zone')
+        return v
+    try:
+        start=dt(events[0]['startDate'])
+        end=dt(events[-1]['endDate'])
+        return bool(videos and end>start and start==dt(visible[0]) and end==dt(visible[-1])
+                    and all(dt(v['publication']['endDate'])==end and v.get('uploadDate') for v in videos))
+    except (ValueError,TypeError,KeyError,IndexError):return False
+
+def cycle_read():
+    import requests
+    from bs4 import BeautifulSoup
+    from datetime import datetime,timezone,timedelta
+    base='https://tennis2025.ru/'
+    zone=timezone(timedelta(hours=3))
+    def get(url):
+        r=requests.get(url,timeout=(3,6),allow_redirects=False,headers={'Cache-Control':'no-cache'})
+        if r.status_code!=200:raise ValueError('read')
+        return BeautifulSoup(r.content,'html.parser',from_encoding='utf-8')
+    def rows(page):
+        result={}
+        for row in page.select('.ts-match'):
+            a=row.select_one('a.ts-link')
+            t=row.select_one('time[datetime]')
+            if not a or not t:continue
+            slug=a.get('href','').removeprefix(base).lstrip('/')
+            if not re.fullmatch('[a-z0-9_-]{2,100}',slug):continue
+            try:clock=datetime.fromisoformat(t['datetime'])
+            except ValueError:continue
+            if clock.tzinfo and clock.astimezone(zone).date()==datetime.now(zone).date():
+                result.setdefault(slug,[]).append(clock)
+        return result
+    ru=rows(get(base))
+    try:en=rows(get(base+'en'))
+    except Exception:en={}
+    sitemap=read_watch_sitemap()
+    def check(slug):
+        url=base+slug
+        try:
+            page=get(url)
+            section=page.select_one('[data-broadcast-status]')
+            nodes=[]
+            for tag in page.select('script[type="application/ld+json"]'):
+                doc=json.loads(tag.string or '')
+                nodes.extend(doc if isinstance(doc,list) else doc.get('@graph',[doc]))
+            events=[n for n in nodes if n.get('@type')=='SportsEvent']
+            videos=[n for n in nodes if n.get('@type')=='VideoObject']
+            times=[t['datetime'] for t in section.select('time[datetime]')]
+            frames={f.get('src') for f in section.select('iframe[src]')}
+            result=dict(marker=section.get('data-broadcast-status'),ru=len(ru[slug]),en=len(en.get(slug,[])),
+                clocks=ru[slug]==en.get(slug) and ru[slug][0]==datetime.fromisoformat(events[0]['startDate']),
+                dates=cycle_dates(events,videos,times),videos=len(videos),
+                embeds=bool(videos) and all(v.get('embedUrl') in frames for v in videos),
+                geo=bool(page.select_one('script#ts-geo-v1')),sitemap=url in sitemap,
+                canonical=[a.get('href') for a in page.select('link[rel="canonical"]')]==[url])
+        except Exception as exc:result={'pending':type(exc).__name__}
+        print('TS_CYCLE',slug,json.dumps(result),flush=True)
+    with ThreadPoolExecutor(2) as pool:list(pool.map(check,list(ru)[:60]))
+    print('TS_CYCLE_COUNT',len(ru),len(en),flush=True)
+
+cycle_event=threading.Event()
+def cycle_monitor():
+    while True:
+        try:cycle_read()
+        except Exception as exc:print('TS_CYCLE_PENDING',type(exc).__name__,flush=True)
+        cycle_event.wait()
+        time.sleep(12)
+        cycle_event.clear()
+
 def watch_ok():
     import requests,datetime
     from bs4 import BeautifulSoup
@@ -633,6 +708,7 @@ if __name__=="__main__":
     else:
         threading.Thread(target=preflight,daemon=True).start()
         threading.Thread(target=watch_ok,daemon=True).start()
+        threading.Thread(target=cycle_monitor,daemon=True).start()
         threading.Thread(target=watch_inspection,daemon=True).start()
         ThreadingHTTPServer(("0.0.0.0",int(ENV.get("PORT","10000"))),Handler).serve_forever()
 
