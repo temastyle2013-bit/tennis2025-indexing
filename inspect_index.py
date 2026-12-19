@@ -40,15 +40,58 @@ def google_property_access(prop,headers,request):
     except Exception as exc:return {'error':type(exc).__name__}
 
 READ_SCOPE='https://www.googleapis.com/auth/webmasters.readonly'
-def readonly_token(raw,post):
-    info=json.loads(raw)
+class OAuthConfigError(ValueError):pass
+
+def parse_readonly(raw):
     fields=('client_id','client_secret','refresh_token')
-    if not isinstance(info,dict) or not all(isinstance(info.get(k),str) and info[k].strip() for k in fields):
-        raise ValueError('invalid inspection configuration')
-    data={k:info[k] for k in fields}
+    s=raw.strip().lstrip('\ufeff').strip()
+    if not s:raise OAuthConfigError('empty_setting')
+    s=s.removeprefix('GSC_READONLY_OAUTH_JSON=').strip()
+    if s.startswith(chr(96)*3) and s.endswith(chr(96)*3):
+        s=s[3:-3].removeprefix('json').strip()
+    if s.startswith("'") and s.endswith("'"):s=s[1:-1].strip()
+    s=s.translate(str.maketrans('“”„«»','"""""'))
+    def unique(pairs):
+        obj={}
+        for k,v in pairs:
+            if k in obj:raise OAuthConfigError('duplicate_field')
+            obj[k]=v
+        return obj
+    try:
+        info=json.loads(s,object_pairs_hook=unique)
+        if isinstance(info,str):info=json.loads(info,object_pairs_hook=unique)
+    except json.JSONDecodeError:
+        info={}
+        body=s.removeprefix('{').removesuffix('}').strip()
+        for line in re.split(r'[,\n]+',body):
+            if not line.strip():continue
+            m=re.fullmatch(r"""\s*["']?(client_id|client_secret|refresh_token)["']?\s*[:=]\s*["']?([a-zA-Z0-9._~+/\-=]+)["']?\s*""",line)
+            if not m or m[1] in info:
+                if re.fullmatch(r'1/[a-zA-Z0-9._~+/\-=]+',s):raise OAuthConfigError('only_refresh_token')
+                if re.fullmatch(r'GOCSPX-[a-zA-Z0-9_-]+',s):raise OAuthConfigError('only_client_secret')
+                if re.fullmatch(r'[\w.-]+\.apps\.googleusercontent\.com',s):raise OAuthConfigError('only_client_id')
+                if s.startswith('ya29.'):raise OAuthConfigError('access_instead_of_refresh')
+                missing=[k for k in fields if k not in s]
+                if missing:raise OAuthConfigError('invalid_format_missing_'+'_'.join(missing))
+                raise OAuthConfigError('malformed_json')
+            info[m[1]]=m[2]
+    if not isinstance(info,dict):raise OAuthConfigError('expected_object')
+    if 'web' in info and isinstance(info['web'],dict):
+        info={**info['web'],'refresh_token':info.get('refresh_token')}
+    missing=[k for k in fields if not isinstance(info.get(k),str) or not info[k].strip()]
+    if missing:raise OAuthConfigError('missing_'+'_'.join(missing))
+    info={k:info[k].strip() for k in fields}
+    if info['refresh_token'].startswith('ya29.'):raise OAuthConfigError('access_instead_of_refresh')
+    return info
+
+def readonly_token(raw,post):
+    data=parse_readonly(raw)
     data.update(grant_type='refresh_token',scope=READ_SCOPE)
     response=post('https://oauth2.googleapis.com/token',data=data,timeout=5,allow_redirects=False)
-    if response.status_code!=200:raise PermissionError('refresh failed')
+    if response.status_code!=200:
+        try:reason=response.json().get('error')
+        except Exception:reason=None
+        raise OAuthConfigError(reason if reason in ('invalid_client','invalid_grant','invalid_scope','unauthorized_client','invalid_request') else 'refresh_failed')
     body=response.json()
     if body.get('scope','').split()!=[READ_SCOPE] or body.get('token_type','').lower()!='bearer':
         raise PermissionError('scope mismatch')
@@ -151,6 +194,7 @@ def inspect(url):
     if not VALID.fullmatch(url):raise ValueError('target')
     def safe(engine):
         try:result=engine(url)
+        except OAuthConfigError as exc:result={'search_index':'unavailable','reason':'oauth_config_'+str(exc)}
         except Exception as exc:result={'search_index':'unavailable','reason':type(exc).__name__}
         return {'engine':engine.__name__,'checked_at':stamp(),**result}
     with ThreadPoolExecutor(2) as pool:return list(pool.map(safe,(google,yandex)))
