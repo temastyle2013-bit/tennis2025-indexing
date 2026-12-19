@@ -2553,15 +2553,15 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T19:09:22Z",
-      "next_check": 1797710959,
+      "checked_at": "2026-12-19T20:19:20Z",
+      "next_check": 1797715156,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T19:09:21.164110+00:00",
+          "checked_at": "2026-12-19T20:19:19.257699+00:00",
           "search_index": "unavailable",
-          "reason": "oauth_config_invalid_grant",
+          "reason": "oauth_config_unauthorized_client",
           "crawl_is_fresh": false,
           "revision_history_matches": true,
           "canonical_status": "unavailable",
@@ -2569,7 +2569,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T19:09:22.767320+00:00",
+          "checked_at": "2026-12-19T20:19:20.258154+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-19T16:50:34.000+03:00",
