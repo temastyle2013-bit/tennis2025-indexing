@@ -234,6 +234,23 @@ def preflight():
         except Exception as exc:
             report("yandex",type(exc).__name__)
 
+
+def live_probe():
+    import requests,html
+    from bs4 import BeautifulSoup
+    for vid in ('17460909317837','4157442498242'):
+        try:
+            r=requests.get('https://ok.ru/videoembed/'+vid,timeout=7)
+            doc=BeautifulSoup(r.content,'html.parser')
+            print('OKPROBE',vid,r.status_code,len(r.content),flush=True)
+            for el in doc.select('[data-options]'):
+                opt=json.loads(el['data-options']).get('flashvars',{})
+                meta=json.loads(opt.get('metadata') or '{}')
+                movie=meta.get('movie',{})
+                print('OKMETA',vid,list(meta)[:60],list(movie)[:40],[(k,str(v)[:25]) for obj in (movie,meta,opt) for k,v in obj.items() if k.lower() in ('id','status','livestatus','islive','live','provider','type','starttime','streamstatus','isactive','islivestream','isupcoming') and isinstance(v,(bool,int,str))],flush=True)
+        except Exception as e:
+            print('OKPROBE',vid,type(e).__name__,flush=True)
+
 if __name__=="__main__":
     scripts()
     if "--test" in sys.argv:
@@ -244,4 +261,5 @@ if __name__=="__main__":
         print("Compiled both engines and tested event validation")
     else:
         threading.Thread(target=preflight,daemon=True).start()
+        threading.Thread(target=live_probe,daemon=True).start()
         ThreadingHTTPServer(("0.0.0.0",int(ENV.get("PORT","10000"))),Handler).serve_forever()
