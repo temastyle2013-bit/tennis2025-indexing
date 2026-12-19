@@ -250,20 +250,25 @@ def watch_ok():
     import requests,datetime
     from bs4 import BeautifulSoup
     base='https://tennis2025.ru/'
+    pinned={"sharipov_trotter_1912":"17460909317837","gakhov_nagel_1912":"17460912725709","egorova_efremova_1912":"17460914560717","gulin_travaglia_1912":"17460916395725","alexandrova_zheng_1912":"17460917509837","wawrinka_geneva_1912":"17460960435917"}
     cache={}
     def get(url):
         r=requests.get(url,timeout=(3,5),allow_redirects=False)
-        if r.status_code!=200: raise ValueError()
+        if r.status_code!=200: raise ValueError('http'+str(r.status_code))
         return BeautifulSoup(r.content,'html.parser')
     def check(item):
         slug,stamp=item
         try:
             now=time.time()
             if slug not in cache or now-cache[slug][0]>(12 if slug in OK_FEED else 25):
-                page=get(base+slug)
+                try:page=get(base+slug)
+                except Exception:
+                    if slug not in pinned:raise
+                    page=BeautifulSoup('','html.parser')
                 tags=page.select('[data-broadcast-status="scheduled"][data-ts-prelive="ok"] template[data-ts-stream="main"] iframe')
                 m=re.fullmatch(r'https://ok\.ru/videoembed/(\d{8,18})(?:\?.*)?',tags[0].get('src','')) if len(tags)==1 else None
-                cache[slug]=(now,m[1] if m else None)
+                if slug not in cache:print('OKWATCH page',slug,len(tags),bool(page.select_one('[data-broadcast-status]')),flush=True)
+                cache[slug]=(now,m[1] if m else (pinned.get(slug) if not page.select_one('[data-broadcast-status]') else None))
             vid=cache[slug][1]
             if not vid:
                 OK_FEED.pop(slug,None)
@@ -278,7 +283,7 @@ def watch_ok():
                 online=owned and movie.get('isLive') is True and movie.get('status')=='ONLINE' and bool(meta.get('hlsMasterPlaylistUrl') or meta.get('liveDashManifestUrl'))
                 state=(vid,owned,movie.get('status'),online)
                 if seen.get(slug)!=state:
-                    print('OKSTATE',slug,*state,flush=True)
+                    print('OKSTATE',slug,*state,str(movie.get('groupId'))[:18],flush=True)
                     seen[slug]=state
                 if online:
                     ts=int(time.time())
@@ -313,8 +318,10 @@ def watch_ok():
                         slug=link.get('href','').removeprefix(base).lstrip('/')
                         if not re.fullmatch(r'[a-z0-9_-]{2,100}',slug):continue
                         ts=datetime.datetime.fromisoformat(clock['datetime']).timestamp()
-                        if -86400<ts-time.time()<86400:active[slug]=ts
+                        if -43200<ts-time.time()<86400:active[slug]=ts
                     jobs=active
+                    if time.time()<1797714000:
+                        for slug in pinned:jobs.setdefault(slug,0)
                     for key in list(OK_FEED):
                         if key not in jobs:OK_FEED.pop(key,None)
                     refresh=tick+20
