@@ -96,3 +96,12 @@ assert m.followup_result(sample,{'recorded_at':row['recorded_at']},current)['cur
 assert m.current_rows([row,dict(row,recorded_at='later')])[0]['recorded_at']=='later'
 assert len(m.current_rows([row]))==1
 print('Revision freshness, canonical and durable queue tests passed')
+
+# Read-only watch-page verification requires actual current HTML; no submission.
+expected={'canonical':url,'marker':'scheduled','graph':{'@graph':[{'@type':'VideoObject','@id':url+'#video'}]},'main_embed':'https://ok.ru/videoembed/123456789','geo':'safe();','visible_dates':['2026-12-19T12:00:00+03:00'],'cover':'https://tennis2025.ru/test.jpg'}
+html='<link rel="canonical" href="'+url+'"><style id="ts-watch-prominence">x{padding-top:56.25%}</style><section data-broadcast-status="scheduled"><h1>Match</h1><div data-ts-watch="primary"><template data-ts-stream="main"><iframe src="'+expected['main_embed']+'" width="560" height="315"></iframe></template><div data-ts-view="main"></div></div><time datetime="'+expected['visible_dates'][0]+'"></time><img src="'+expected['cover']+'"><button data-ts-copy-card="1"></button></section><script id="ts-geo-v1">safe();</script><script type="application/ld+json">'+json.dumps(expected['graph'])+'</script><script data-page-id="19245216"></script><script data-page-id="19372595"></script>'
+assert all(m.public_watch_html(html,expected).values()),m.public_watch_html(html,expected)
+assert not m.public_watch_html(html.replace('data-ts-watch="primary"','data-ts-watch="secondary"'),expected)['player_primary']
+assert not m.public_watch_html(html.replace('safe();','altered();'),expected)['geo_preserved']
+assert not m.public_watch_html(html.replace('#video','#event'),expected)['graph_exact']
+print('Current watch revision read-only checks passed')
