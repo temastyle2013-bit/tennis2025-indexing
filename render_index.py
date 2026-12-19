@@ -107,7 +107,8 @@ def public_watch_html(html, expected):
     canonical=page.select_one('link[rel="canonical"]')
     host=section.select_one('[data-ts-watch="primary"]') if section else None
     heading=section.select_one('h1') if section else None
-    player=host.select_one('template[data-ts-stream="main"] iframe') if host else None
+    template=host.find('template',attrs={'data-ts-stream':'main'}) if host else None
+    player=BeautifulSoup(template.decode_contents(),'html.parser').find('iframe') if template else None
     style=page.select_one('style#ts-watch-prominence')
     geo=page.select_one('script#ts-geo-v1')
     graphs=[]
