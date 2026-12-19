@@ -52,10 +52,17 @@ def engine_evidence(engine, stdout, url, exit_code):
             "exit_code":exit_code,"api_acceptance":"confirmed" if codes and all(c==(200 if engine==0 else 202) for c in codes) else "not_confirmed",
             "search_index":"not_checked"}
 
+def inspection_env():
+    env={k:ENV[k] for k in ('PATH','GOOGLE_SERVICE_ACCOUNT_JSON','YANDEX_OAUTH_TOKEN','GSC_READONLY_OAUTH_JSON') if k in ENV}
+    keys=('client_id','client_secret','refresh_token')
+    if any('GSC_'+key.upper() in ENV for key in keys):
+        env['GSC_READONLY_OAUTH_JSON']=json.dumps({key:ENV.get('GSC_'+key.upper(),'') for key in keys})
+    return env
+
 def inspect_search(url):
     try:
         result=subprocess.run([sys.executable,str(ROOT/'inspect_index.py'),url],capture_output=True,text=True,timeout=22,
-            env={k:ENV[k] for k in ('PATH','GOOGLE_SERVICE_ACCOUNT_JSON','YANDEX_OAUTH_TOKEN','GSC_READONLY_OAUTH_JSON') if k in ENV})
+            env=inspection_env())
         if result.returncode==0:
             data=json.loads(result.stdout)
             if isinstance(data,list) and {i.get('engine') for i in data}=={'google','yandex'}:return data
