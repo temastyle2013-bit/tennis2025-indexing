@@ -436,6 +436,59 @@ def fetch_watch_schedule(get, base, stamp):
             failures.append(reason)
     raise ValueError('/'.join(failures))
 
+
+def watch_page_binding(page, slug):
+    """Only an explicitly waiting, identified match can supply a primary OK ID."""
+    url='https://tennis2025.ru/'+slug
+    nodes=[]
+    for script in page.select('script[type="application/ld+json"]'):
+        try:
+            graph=json.loads(script.string or '{}').get('@graph',[])
+            if isinstance(graph,list):nodes.extend(n for n in graph if isinstance(n,dict))
+        except (ValueError,TypeError,AttributeError):continue
+    identity=any(n.get('@type')=='SportsEvent' and n.get('@id')==url+'#event' for n in nodes)
+    if not identity:raise ValueError('match_markup_missing')
+    roots=page.select('section[data-broadcast-status="scheduled"][data-ts-prelive="ok"]')
+    if len(roots)!=1 or page.select_one('section[data-ts-ok-live]'):
+        return None
+    primary=[n for n in nodes if n.get('@type')=='VideoObject' and n.get('@id')==url+'#video']
+    if not primary:
+        videos=[n for n in nodes if n.get('@type')=='VideoObject']
+        if len(videos)==1:primary=videos
+    if len(primary)!=1:return None
+    ref=re.fullmatch(r'https://ok\.ru/videoembed/(\d{8,18})(?:\?.*)?',primary[0].get('embedUrl') or '')
+    if not ref:return None
+    tags=roots[0].select('template[data-ts-stream="main"] iframe, template[data-ts-stream="1"] iframe')
+    if tags:
+        if len(tags)!=1:return None
+        match=re.fullmatch(r'https://ok\.ru/videoembed/(\d{8,18})(?:\?.*)?',tags[0].get('src') or '')
+        if not match or match[1]!=ref[1]:return None
+    return ref[1]
+
+def test_watch_binding():
+    from bs4 import BeautifulSoup
+    slug='fixture_1912'; url='https://tennis2025.ru/'+slug; vid='17460909317837'
+    graph={'@graph':[{'@type':'SportsEvent','@id':url+'#event'},
+                     {'@type':'VideoObject','@id':url+'#video','embedUrl':'https://ok.ru/videoembed/'+vid}]}
+    schema='<script type="application/ld+json">'+json.dumps(graph)+'</script>'
+    waiting='<section data-broadcast-status="scheduled" data-ts-prelive="ok"></section>'
+    def resolve(markup):return watch_page_binding(BeautifulSoup(markup+schema,'html.parser'),slug)
+    assert resolve(waiting)==vid
+    assert resolve('<section data-ts-ok-live="'+vid+'"></section>') is None
+    assert resolve('<section data-broadcast-status="ended"></section>') is None
+    assert resolve('<section data-broadcast-status="paused"></section>') is None
+    assert resolve('<section data-broadcast-status="scheduled"></section>') is None
+    assert resolve(waiting+'<section data-ts-ok-live="'+vid+'"></section>') is None
+    wrong=waiting.replace('</section>','<template data-ts-stream="main"><iframe src="https://ok.ru/videoembed/99999999999"></iframe></template></section>')
+    assert resolve(wrong) is None
+    graph['@graph'].append({'@type':'VideoObject','@id':url+'#video-other','embedUrl':'https://ok.ru/videoembed/99999999999'})
+    schema='<script type="application/ld+json">'+json.dumps(graph)+'</script>'
+    assert resolve(waiting)==vid
+    try:watch_page_binding(BeautifulSoup('<html>unavailable</html>','html.parser'),slug)
+    except ValueError:pass
+    else:raise AssertionError('unidentified page accepted')
+    print('OKWATCH binding tests passed',flush=True)
+
 OK_FEED={}
 def watch_ok():
     import requests,datetime
@@ -452,35 +505,25 @@ def watch_ok():
         try:
             now=time.time()
             if slug not in cache or now-cache[slug][0]>(12 if slug in OK_FEED else 25):
-                try:page=get(base+slug)
+                try:
+                    page=get(base+slug)
+                    vid=watch_page_binding(page,slug)
                 except Exception:
-                    if slug not in pinned:
-                        if slug not in cache or now-cache[slug][0]>180:raise
-                        page=None
-                    page=BeautifulSoup('','html.parser')
-                tags=page.select('[data-broadcast-status="scheduled"][data-ts-prelive="ok"] template[data-ts-stream="main"] iframe')
-                if not tags and page.select_one('[data-broadcast-status="scheduled"][data-ts-prelive="ok"]'):
-                    tags=page.select('template[data-ts-stream="main"] iframe')
-                    if not tags:
-                        tags=page.select('iframe[src*="ok.ru/videoembed/"]')
-                m=re.fullmatch(r'https://ok\.ru/videoembed/(\d{8,18})(?:\?.*)?',tags[0].get('src','')) if len(tags)==1 else None
-                if slug not in cache:print('OKWATCH page',slug,len(tags),[el.get('data-broadcast-status') for el in page.select('[data-broadcast-status]')][:3],len(page.select('template')),len(page.select('iframe')),flush=True)
-                vid=m[1] if m else None
-                if not vid and page.select_one('[data-broadcast-status="scheduled"][data-ts-prelive="ok"]'):
-                    videos=[]
-                    for script in page.select('script[type="application/ld+json"]'):
-                        try: graph=json.loads(script.string or '{}').get('@graph',[])
-                        except Exception:continue
-                        videos.extend(n for n in graph if n.get('@type')=='VideoObject')
-                    if len(videos)==1:
-                        ref=re.fullmatch(r'https://ok\.ru/videoembed/(\d{8,18})(?:\?.*)?',videos[0].get('embedUrl',''))
-                        if ref:vid=ref[1]
-                if slug not in cache and vid:print('OKWATCH extracted '+slug+' '+vid,flush=True)
-                if not vid and time.time()<1797714000 and (not page.select_one('[data-broadcast-status]') or page.select_one('[data-broadcast-status="scheduled"]')):
-                    vid=pinned.get(slug)
-                if not page.contents and not vid and slug in cache:vid=cache[slug][1]
-                else:cache[slug]=(now,vid)
-                if slug in pinned and not vid and page.select_one('[data-broadcast-status="scheduled"]'):print('OKWATCH missing',slug,flush=True)
+                    # An earlier verified non-waiting page is never replaced by a pinned ID.
+                    # A short read outage can retain only the last verified binding.
+                    if slug in cache:
+                        if cache[slug][1] is None or now-cache[slug][0]<=180:
+                            vid=cache[slug][1]
+                        else:raise
+                    elif slug in pinned and now<1797714000:
+                        vid=pinned[slug]
+                        cache[slug]=(now,vid)
+                    else:raise
+                else:
+                    previous=cache.get(slug)
+                    cache[slug]=(now,vid)
+                    if previous is None or previous[1]!=vid:
+                        print('OKWATCH binding '+slug+' '+(vid or 'not_waiting'),flush=True)
             vid=cache[slug][1]
             if not vid:
                 OK_FEED.pop(slug,None)
@@ -566,6 +609,7 @@ if __name__=="__main__":
         assert event(d)==d["issue"]["body"]
         d["issue"]["body"]+="?bad"
         assert not event(d)
+        test_watch_binding()
         print("Compiled both engines and tested event validation")
     else:
         threading.Thread(target=preflight,daemon=True).start()
