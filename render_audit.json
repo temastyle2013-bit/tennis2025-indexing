@@ -2317,5 +2317,71 @@
         }
       ]
     }
+  },
+  {
+    "url": "https://tennis2025.ru/alexandrova_zheng_1912",
+    "recorded_at": "2026-12-19T15:22:34Z",
+    "revision": {
+      "google": "7a8e097edec24df1fea3545a323d362bfc2be5c851f3c640cc24cf27bfe661d7",
+      "yandex": "53c9ec0c0e15c947a6fdbc61488d19ff5c7a911c6052013d28ac025fd378f0d6"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "unavailable",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-19T15:22:34.363281+00:00",
+          "http": 403,
+          "search_index": "unavailable",
+          "reason": "unknown",
+          "inspection_attempts": [
+            {
+              "property": "https://tennis2025.ru/",
+              "http": 403,
+              "status": "PERMISSION_DENIED",
+              "reasons": []
+            },
+            {
+              "property": "sc-domain:tennis2025.ru",
+              "http": 403,
+              "status": "PERMISSION_DENIED",
+              "reasons": []
+            }
+          ],
+          "url_prefix_access": {
+            "http": 404,
+            "reasons": [
+              "notFound"
+            ]
+          }
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T15:22:34.035003+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-19T02:29:58.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
