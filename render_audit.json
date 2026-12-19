@@ -69,6 +69,28 @@
           "current_revision_status": "pending"
         }
       ]
+    },
+    "owner_console_observation": {
+      "date": "2026-12-19",
+      "mode": "read_only",
+      "google": {
+        "source": "Google Search Console URL inspection",
+        "search_index": "confirmed",
+        "canonical_matches": true,
+        "last_crawl_display": "19.12.2026 03:25:47",
+        "timezone": "not_shown",
+        "fresh_revision": "pending",
+        "video_index": "not_indexed",
+        "sitemap_reference": "not_reported"
+      },
+      "yandex": {
+        "source": "Yandex Webmaster Search pages",
+        "search_index": "confirmed",
+        "search_update_display": "19.12.2026 09:20",
+        "last_visit_display": "19.12.2026",
+        "canonical_status": "processing",
+        "fresh_revision": "pending"
+      }
     }
   }
 ]
