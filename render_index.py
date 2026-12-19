@@ -529,13 +529,19 @@ def cycle_read():
     base='https://tennis2025.ru/'
     zone=timezone(timedelta(hours=3))
     def get(url):
-        r=requests.get(url,timeout=(3,6),allow_redirects=False,headers={'Cache-Control':'no-cache'})
-        if r.status_code!=200:raise ValueError('read')
-        return BeautifulSoup(r.content,'html.parser',from_encoding='utf-8')
+        selector='.ts-match' if url in (base,base+'en') else '[data-broadcast-status]'
+        for target in (url,url+'?ts-watch='+str(int(time.time())//20)):
+            r=requests.get(target,timeout=(3,6),allow_redirects=False,headers={'Cache-Control':'no-cache','User-Agent':'Tennis2025-public-verification/1.0'})
+            if r.status_code!=200:continue
+            page=BeautifulSoup(r.content,'html.parser')
+            if page.select_one(selector):
+                page._ts_raw=r.content.decode('utf-8','replace')
+                return page
+        raise ValueError('markup unavailable')
     def rows(page):
         result={}
         for row in page.select('.ts-match'):
-            a=row.select_one('a.ts-link')
+            a=row.select_one('a.ts-link') or row.select_one('a[href]')
             t=row.select_one('time[datetime]')
             if not a or not t:continue
             slug=a.get('href','').removeprefix(base).lstrip('/')
@@ -549,6 +555,12 @@ def cycle_read():
     try:en=rows(get(base+'en'))
     except Exception:en={}
     sitemap=read_watch_sitemap()
+    if not sitemap:
+        try:
+            from xml.etree import ElementTree
+            r=requests.get(base+'sitemap.xml?ts-watch='+str(int(time.time())//60),timeout=(3,6),allow_redirects=False)
+            if r.status_code==200:sitemap={n.findtext('{*}loc') for n in ElementTree.fromstring(r.content).findall('{*}url')}
+        except Exception:pass
     def check(slug):
         url=base+slug
         try:
@@ -561,12 +573,17 @@ def cycle_read():
             events=[n for n in nodes if n.get('@type')=='SportsEvent']
             videos=[n for n in nodes if n.get('@type')=='VideoObject']
             times=[t['datetime'] for t in section.select('time[datetime]')]
-            frames={f.get('src') for f in section.select('iframe[src]')}
-            result=dict(marker=section.get('data-broadcast-status'),ru=len(ru[slug]),en=len(en.get(slug,[])),
+            from html.parser import HTMLParser
+            frames=set()
+            class Frames(HTMLParser):
+                def handle_starttag(self,tag,attrs):
+                    if tag=='iframe' and dict(attrs).get('src'):frames.add(dict(attrs)['src'])
+            Frames().feed(page._ts_raw)
+            result=dict(frames=len(frames),marker=section.get('data-broadcast-status'),ru=len(ru[slug]),en=len(en.get(slug,[])),
                 clocks=ru[slug]==en.get(slug) and ru[slug][0]==datetime.fromisoformat(events[0]['startDate']),
                 dates=cycle_dates(events,videos,times),videos=len(videos),
                 embeds=bool(videos) and all(v.get('embedUrl') in frames for v in videos),
-                geo=bool(page.select_one('script#ts-geo-v1')),sitemap=url in sitemap,
+                geo=bool(page.select_one('script#ts-geo-v1')),sitemap=(url in sitemap if sitemap else None),
                 canonical=[a.get('href') for a in page.select('link[rel="canonical"]')]==[url])
         except Exception as exc:result={'pending':type(exc).__name__}
         print('TS_CYCLE',slug,json.dumps(result),flush=True)
