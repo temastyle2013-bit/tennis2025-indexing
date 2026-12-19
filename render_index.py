@@ -140,7 +140,9 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
     def do_GET(self):
         if self.path=='/ok-live.json':
-            body=json.dumps({k:v for k,v in OK_FEED.copy().items() if time.time()-v['checked']<22}).encode()
+            entries=OK_FEED.copy()
+            ids=[v['id'] for v in entries.values()]
+            body=json.dumps({k:v for k,v in entries.items() if time.time()-v['checked']<22 and ids.count(v['id'])==1}).encode()
             self.send_response(200)
             self.send_header('Content-Type','application/json')
             self.send_header('Cache-Control','no-store')
@@ -263,7 +265,9 @@ def watch_ok():
             if slug not in cache or now-cache[slug][0]>(12 if slug in OK_FEED else 25):
                 try:page=get(base+slug)
                 except Exception:
-                    if slug not in pinned:raise
+                    if slug not in pinned:
+                        if slug not in cache or now-cache[slug][0]>180:raise
+                        page=None
                     page=BeautifulSoup('','html.parser')
                 tags=page.select('[data-broadcast-status="scheduled"][data-ts-prelive="ok"] template[data-ts-stream="main"] iframe')
                 if not tags and page.select_one('[data-broadcast-status="scheduled"][data-ts-prelive="ok"]'):
@@ -282,9 +286,12 @@ def watch_ok():
                     if len(videos)==1:
                         ref=re.fullmatch(r'https://ok\.ru/videoembed/(\d{8,18})(?:\?.*)?',videos[0].get('embedUrl',''))
                         if ref:vid=ref[1]
+                if slug not in cache and vid:print('OKWATCH extracted '+slug+' '+vid,flush=True)
                 if not vid and time.time()<1797714000 and (not page.select_one('[data-broadcast-status]') or page.select_one('[data-broadcast-status="scheduled"]')):
                     vid=pinned.get(slug)
-                cache[slug]=(now,vid)
+                if not page.contents and not vid and slug in cache:vid=cache[slug][1]
+                else:cache[slug]=(now,vid)
+                if slug in pinned and not vid and page.select_one('[data-broadcast-status="scheduled"]'):print('OKWATCH missing',slug,flush=True)
             vid=cache[slug][1]
             if not vid:
                 OK_FEED.pop(slug,None)
@@ -313,7 +320,7 @@ def watch_ok():
                 print('OKWATCH',slug,type(e).__name__,flush=True)
                 seen[slug]=type(e).__name__
     seen={}
-    jobs={}
+    jobs={slug:0 for slug in pinned} if time.time()<1797714000 else {}
     refresh=0
     lastlog=0
     wake=0
@@ -325,7 +332,14 @@ def watch_ok():
             tick=time.monotonic()
             try:
                 if tick>=refresh:
-                    page=get(base)
+                    refresh=tick+20
+                    try:page=get(base)
+                    except Exception:
+                        page=None
+                        print('OKWATCH schedule unavailable; retaining known matches',flush=True)
+                else:page=None
+                if page is not None:
+                    if tick-lastlog>300:print('OKWATCH public script', 'checkOwnerStart' in str(page),flush=True)
                     active={}
                     for row in page.select('.ts-match'):
                         link=row.select_one('a.ts-link')
