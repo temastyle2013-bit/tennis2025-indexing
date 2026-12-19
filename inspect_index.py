@@ -140,7 +140,7 @@ def inspect_google(url,token,user):
     attempts=[]
     for prop in ((SITE,) if user else (SITE,'sc-domain:tennis2025.ru')):
         r=requests.post('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',
-            json={'inspectionUrl':url,'siteUrl':prop,'languageCode':'en-US'},headers=headers,timeout=5,allow_redirects=False)
+            json={'inspectionUrl':url,'siteUrl':prop,'languageCode':'en-US'},headers=headers,timeout=12 if prop==SITE else 5,allow_redirects=False)
         if r.status_code==200:return {'http':200,'property':prop,**google_result(r.json(),url)}
         evidence={'property':prop,**google_error(r)}
         attempts.append(evidence)
