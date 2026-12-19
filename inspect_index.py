@@ -4,6 +4,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import requests
+from urllib.parse import quote
 
 SITE='https://tennis2025.ru/'
 VALID=re.compile(r'https://tennis2025\.ru/[a-z0-9_-]{1,120}')
@@ -15,6 +16,29 @@ def google_result(doc,url):
             'verdict':verdict,'canonical_matches':a.get('googleCanonical')==url,
             'google_canonical':a.get('googleCanonical'),'user_canonical':a.get('userCanonical'),
             'last_crawl':a.get('lastCrawlTime'),'indexing_state':a.get('indexingState'),'fetch_state':a.get('pageFetchState')}
+def google_error(response):
+    out={'http':response.status_code}
+    try:
+        e=response.json().get('error',{})
+        if not isinstance(e,dict):return out
+        reason=[]
+        for x in (e.get('details') or [])+(e.get('errors') or []):
+            v=x.get('reason') if isinstance(x,dict) else None
+            if isinstance(v,str) and re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,79}',v) and v not in reason:reason.append(v)
+        status=e.get('status')
+        if isinstance(status,str) and re.fullmatch(r'[A-Z_]{1,80}',status):out['status']=status
+        out['reasons']=reason
+    except (ValueError,TypeError,AttributeError):pass
+    return out
+
+def google_property_access(prop,headers,request):
+    try:
+        r=request('https://www.googleapis.com/webmasters/v3/sites/'+quote(prop,safe=''),headers=headers,timeout=5,allow_redirects=False)
+        if r.status_code!=200:return google_error(r)
+        p=r.json().get('permissionLevel')
+        return {'http':200,'permission_level':p if p in ('siteOwner','siteFullUser','siteRestrictedUser','siteUnverifiedUser') else 'unknown'}
+    except Exception as exc:return {'error':type(exc).__name__}
+
 def google(url):
     from google.oauth2.service_account import Credentials
     from google.auth.transport.requests import Request
@@ -27,17 +51,21 @@ def google(url):
         return req(*args,**kw)
     cred.refresh(bounded)
     headers={'Authorization':'Bearer '+cred.token}
+    attempts=[]
     for prop in (SITE,'sc-domain:tennis2025.ru'):
         r=requests.post('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',
             json={'inspectionUrl':url,'siteUrl':prop,'languageCode':'en-US'},headers=headers,timeout=5,allow_redirects=False)
-        if r.status_code==200:return {'http':200,**google_result(r.json(),url)}
+        if r.status_code==200:return {'http':200,'property':prop,**google_result(r.json(),url)}
+        evidence={'property':prop,**google_error(r)}
+        attempts.append(evidence)
         if r.status_code not in (403,404):break
-    reason='unknown'
-    try:
-        reasons=[x.get('reason') for x in r.json().get('error',{}).get('details',[]) if isinstance(x,dict)]
-        reason=next((x for x in reasons if isinstance(x,str) and re.fullmatch('[A-Z_]{1,80}',x)), 'unknown')
-    except Exception:pass
-    return {'http':r.status_code,'search_index':'unavailable','reason':reason}
+    # Inspect the exact approved URL-prefix property once, after failed inspections.
+    # Preserve each inspection response separately; never infer permission from
+    # a different property, submit a URL, or modify access.
+    access=google_property_access(SITE,headers,requests.get) if any(a['http'] in (403,404) for a in attempts) else None
+    reason=next((reason for a in attempts for reason in a.get('reasons',[])),'unknown')
+    return {'http':r.status_code,'search_index':'unavailable','reason':reason,
+            'inspection_attempts':attempts,'url_prefix_access':access}
 def yandex_result(samples,url):
     for item in samples:
         if item.get('url')==url:
