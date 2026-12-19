@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parent
 REPO = "temastyle2013-bit/tennis2025-indexing"
-FILES = ["indexing_state.json","yandex_indexing_state.json","yandex_read_queue.json"]
+FILES = ["indexing_state.json","yandex_indexing_state.json","yandex_read_queue.json","render_audit.json"]
 LOCK = threading.Lock()
 ENV = os.environ
 NEED = ("GOOGLE_SERVICE_ACCOUNT_JSON","YANDEX_OAUTH_TOKEN","INDEXING_GIT_TOKEN","INDEXING_WEBHOOK_SECRET")
@@ -41,6 +41,24 @@ def token():
     cred=Credentials.from_service_account_info(info,scopes=["https://www.googleapis.com/auth/indexing"])
     cred.refresh(Request())
     return cred.token
+
+def engine_evidence(engine, stdout, url, exit_code):
+    """Exact target HTTP evidence only. API acceptance is not search index presence."""
+    u=re.escape(url)
+    pattern=(r'^Google API: (\d{3}) '+u+r'$' if engine==0 else r'^(\d{3}) '+u+r'$')
+    codes=[int(c) for c in re.findall(pattern,stdout,re.M)]
+    ix=[int(c) for c in re.findall(r'^IndexNow API: (\d{3}) '+u+r'$',stdout,re.M)]
+    return {"engine":("google","yandex")[engine],"http":codes,"indexnow_http":ix,
+            "exit_code":exit_code,"api_acceptance":"confirmed" if codes and all(200<=c<300 for c in codes) else "not_confirmed",
+            "search_index":"not_checked"}
+
+def append_audit(work,url,records):
+    path=work/"render_audit.json"
+    history=json.loads(path.read_text()) if path.exists() else []
+    if not isinstance(history,list):
+        raise ValueError("Invalid index audit")
+    history.append({"url":url,"recorded_at":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"engines":records})
+    path.write_text(json.dumps(history[-400:],ensure_ascii=False,indent=2)+"\n")
 
 def run(url, accepted=None, retry=False):
     with LOCK, tempfile.TemporaryDirectory() as tmp:
@@ -90,13 +108,15 @@ def run(url, accepted=None, retry=False):
                     text=True,capture_output=True,timeout=240)
                 print(("google","yandex")[i],url,result.returncode,
                     re.findall(r"^(?:New submissions|Errors|Remaining quota|Remaining daily limit|Deferred public reads): [0-9]+$",result.stdout,re.M),flush=True)
-                return result.returncode==0 and "Errors: 0" in result.stdout and not re.search(r"Daily limit reached|Daily quota exhausted|Deferred until next run|Deferred public reads: [1-9]|Temporary failures: [1-9]|Blocked pages .*: [1-9]",result.stdout)
+                ok=result.returncode==0 and "Errors: 0" in result.stdout and not re.search(r"Daily limit reached|Daily quota exhausted|Deferred until next run|Deferred public reads: [1-9]|Temporary failures: [1-9]|Blocked pages .*: [1-9]",result.stdout)
+                return ok,engine_evidence(i,result.stdout,url,result.returncode)
             except Exception:
-                return False
+                return False,engine_evidence(i,'',url,None)
         with ThreadPoolExecutor(2) as pool:
             codes=scripts()
             results=list(pool.map(execute,[(i,codes[i]) for i in engines]))
-            failed=[i for i,result in zip(engines,results) if not result]
+            append_audit(work,url,[record for _,record in results])
+            failed=[i for i,(success,_) in zip(engines,results) if not success]
             ok=not failed
         if ok: del queue[url]
         else: queue[url]=failed if accepted else "retry"

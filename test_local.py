@@ -32,6 +32,8 @@ with tempfile.TemporaryDirectory() as d:
  m.scripts=lambda:['raise AssertionError("Google repeated")','print("Errors: 0")']
  assert m.run(url,signal,retry=True)
  assert not json.loads(git('show','main:render_pending.json'))
+ records=json.loads(git('show','main:render_audit.json'))
+ assert len(records)==4 and records[-1]['engines'][0]['engine']=='yandex'
 
 # Isolated schedule retry tests. No HTTP or writes to Tennis2025.
 class WatchPage:
@@ -58,3 +60,15 @@ try:m.fetch_watch_schedule(lambda url:WatchPage(),base,40)
 except ValueError as exc:assert str(exc)=='schedule_markup_missing/schedule_markup_missing'
 else:raise AssertionError('challenge accepted')
 print('Schedule fallback tests passed (no network writes)')
+
+url='https://tennis2025.ru/test'
+other='https://tennis2025.ru/test2'
+g=m.engine_evidence(0,'Google API: 200 '+other+'\nGoogle API: 403 '+url, url,1)
+assert g['http']==[403] and g['api_acceptance']=='not_confirmed'
+g=m.engine_evidence(0,'Google API: 200 '+url,url,0)
+assert g['api_acceptance']=='confirmed' and g['search_index']=='not_checked'
+y=m.engine_evidence(1,'IndexNow API: 200 '+url+'\n409 '+url,url,0)
+assert y['indexnow_http']==[200] and y['api_acceptance']=='not_confirmed'
+y=m.engine_evidence(1,'202 '+url,url,0)
+assert y['api_acceptance']=='confirmed' and y['search_index']=='not_checked'
+print('Exact HTTP indexing evidence tests passed')
