@@ -100,6 +100,65 @@ def current_rows(history):
             latest[row['url']]=row
     return list(latest.values())
 
+def public_watch_html(html, expected):
+    from bs4 import BeautifulSoup
+    page=BeautifulSoup(html,'html.parser')
+    section=page.select_one('[data-broadcast-status]')
+    canonical=page.select_one('link[rel="canonical"]')
+    host=section.select_one('[data-ts-watch="primary"]') if section else None
+    heading=section.select_one('h1') if section else None
+    player=host.select_one('template[data-ts-stream="main"] iframe') if host else None
+    style=page.select_one('style#ts-watch-prominence')
+    geo=page.select_one('script#ts-geo-v1')
+    graphs=[]
+    for tag in page.select('script[type="application/ld+json"]'):
+        try:graphs.append(json.loads(tag.get_text() or tag.string or ''))
+        except (TypeError,ValueError):pass
+    dates=[x.get('datetime') for x in section.select('time[datetime]')] if section else []
+    checks={
+        'canonical': bool(canonical and canonical.get('href')==expected['canonical']),
+        'marker': bool(section and section.get('data-broadcast-status')==expected['marker']),
+        'graph_exact': expected['graph'] in graphs,
+        'player_primary': bool(host and heading and heading.find_next_sibling() is host and host.select_one('[data-ts-view="main"]')),
+        'embed_preserved': bool(player and player.get('src')==expected['main_embed'] and player.get('width') and player.get('height')),
+        'reserved_view': bool(style and '56.25%' in style.get_text()),
+        'geo_preserved': bool(geo and (geo.string or '').replace('\\r\\n','\\n')==expected['geo'].replace('\\r\\n','\\n')),
+        'visible_dates': dates==expected['visible_dates'],
+        'cover_preserved': bool(section and any(tag.get('src')==expected['cover'] for tag in section.select('img[src]'))),
+        'support_copy': bool(section and len(section.select('[data-ts-copy-card]'))==1),
+        'ads_preserved': all(page.select_one('script[data-page-id="'+i+'"]') for i in ('19245216','19372595')),
+    }
+    return checks
+
+def public_watch_read(row, sitemap):
+    import requests
+    from datetime import datetime
+    watch=row['public_watch']
+    expected=watch['expected']
+    result={'mode':'read_only','checked_at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'status':'pending'}
+    try:
+        response=requests.get(row['url'],headers={'Cache-Control':'no-cache','User-Agent':'Tennis2025-public-verification/1.0'},timeout=(3,6),allow_redirects=False)
+        result['http']=response.status_code
+        if response.status_code!=200:return result
+        checks=public_watch_html(response.content,expected)
+        lastmod=sitemap.get(row['url'])
+        result['sitemap_lastmod']=lastmod
+        try:checks['sitemap_fresh']=datetime.fromisoformat(lastmod.replace('Z','+00:00')).timestamp()>=row['publication_epoch']
+        except (AttributeError,ValueError,TypeError):checks['sitemap_fresh']=False
+        result['checks']=checks
+        if all(checks.values()):result['status']='html_verified_playback_pending'
+    except Exception as exc:result['reason']=type(exc).__name__
+    return result
+
+def read_watch_sitemap():
+    import requests
+    from xml.etree import ElementTree
+    try:
+        response=requests.get('https://tennis2025.ru/sitemap.xml',timeout=(3,6),allow_redirects=False,headers={'Cache-Control':'no-cache'})
+        response.raise_for_status()
+        return {node.findtext('{*}loc'):node.findtext('{*}lastmod') for node in ElementTree.fromstring(response.content).findall('{*}url')}
+    except Exception:return {}
+
 def followup_pass(work,git):
     # Durable read-only queue: latest event per URL, never the submission queue.
     # Store only observations in the existing audit journal. No URL submission or page writes.
@@ -113,11 +172,19 @@ def followup_pass(work,git):
         if previous.get('complete') or previous.get('next_check',0)>now:continue
         due.append(row)
     if not due:return
-    for row in sorted(due,key=lambda x:x.get('inspection_followup',{}).get('next_check',0))[:4]:
+    selected=sorted(due,key=lambda x:x.get('inspection_followup',{}).get('next_check',0))[:4]
+    sitemap=read_watch_sitemap() if any(row.get('public_watch') for row in selected) else {}
+    for row in selected:
         url=row['url']
+        if row.get('public_watch'):
+            row['public_watch']['observation']=public_watch_read(row,sitemap)
+            if row['public_watch']['observation']['status']=='pending':
+                row['inspection_followup']['next_check']=int(now+900)
+                print('PUBLIC_WATCH_READ_ONLY',url,'pending',flush=True)
+                continue
         current=revision_state(work,url)
         results=[followup_result(item,row,current) for item in inspect_search(url)]
-        complete=len(results)==2 and all(x['current_revision_status']=='confirmed' for x in results)
+        complete=not row.get('public_watch') and len(results)==2 and all(x['current_revision_status']=='confirmed' for x in results)
         row['inspection_followup']={'mode':'read_only','checked_at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'next_check':int(now+3600),'complete':complete,'engines':results}
         print('INDEX_READ_ONLY',url,json.dumps(row['inspection_followup'],ensure_ascii=False),flush=True)
     path.write_text(json.dumps(history,ensure_ascii=False,indent=2)+'\n')
