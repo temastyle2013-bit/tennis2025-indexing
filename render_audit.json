@@ -1974,13 +1974,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T18:38:59Z",
-      "next_check": 1797709137,
+      "checked_at": "2026-12-19T19:39:29Z",
+      "next_check": 1797712767,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T18:38:58.502961+00:00",
+          "checked_at": "2026-12-19T19:39:28.465409+00:00",
           "search_index": "unavailable",
           "reason": "oauth_config_invalid_grant",
           "crawl_is_fresh": false,
@@ -1990,13 +1990,13 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T18:38:59.455538+00:00",
+          "checked_at": "2026-12-19T19:39:29.340041+00:00",
           "http": 200,
           "search_index": "confirmed",
-          "last_crawl": "2026-12-19T11:52:02.000+03:00",
+          "last_crawl": "2026-12-19T18:01:38.000+03:00",
           "exact_url_in_search": true,
           "source": "in_search_samples",
-          "crawl_is_fresh": false,
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
           "canonical_status": "unavailable",
           "current_revision_status": "pending"
@@ -2149,13 +2149,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T18:39:05Z",
-      "next_check": 1797709137,
+      "checked_at": "2026-12-19T19:39:34Z",
+      "next_check": 1797712767,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T18:39:05.015001+00:00",
+          "checked_at": "2026-12-19T19:39:34.023729+00:00",
           "search_index": "unavailable",
           "reason": "oauth_config_invalid_grant",
           "crawl_is_fresh": false,
@@ -2165,13 +2165,13 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T18:39:05.953756+00:00",
+          "checked_at": "2026-12-19T19:39:34.733059+00:00",
           "http": 200,
           "search_index": "confirmed",
-          "last_crawl": "2026-12-19T12:38:57.000+03:00",
+          "last_crawl": "2026-12-19T17:49:49.000+03:00",
           "exact_url_in_search": true,
           "source": "in_search_samples",
-          "crawl_is_fresh": false,
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
           "canonical_status": "unavailable",
           "current_revision_status": "pending"
@@ -2401,13 +2401,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T18:39:08Z",
-      "next_check": 1797709137,
+      "checked_at": "2026-12-19T19:39:37Z",
+      "next_check": 1797712767,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T18:39:07.521593+00:00",
+          "checked_at": "2026-12-19T19:39:36.395897+00:00",
           "search_index": "unavailable",
           "reason": "oauth_config_invalid_grant",
           "crawl_is_fresh": false,
@@ -2417,10 +2417,10 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T18:39:08.244864+00:00",
+          "checked_at": "2026-12-19T19:39:37.276084+00:00",
           "http": 200,
           "search_index": "confirmed",
-          "last_crawl": "2026-12-19T13:16:51.000+03:00",
+          "last_crawl": "2026-12-19T18:00:16.000+03:00",
           "exact_url_in_search": true,
           "source": "in_search_samples",
           "crawl_is_fresh": false,
@@ -2477,13 +2477,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T18:39:03Z",
-      "next_check": 1797709137,
+      "checked_at": "2026-12-19T19:39:32Z",
+      "next_check": 1797712767,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T18:39:01.366899+00:00",
+          "checked_at": "2026-12-19T19:39:30.912427+00:00",
           "search_index": "unavailable",
           "reason": "oauth_config_invalid_grant",
           "crawl_is_fresh": false,
@@ -2493,10 +2493,10 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T18:39:03.255830+00:00",
+          "checked_at": "2026-12-19T19:39:32.439011+00:00",
           "http": 200,
           "search_index": "confirmed",
-          "last_crawl": "2026-12-19T02:29:57.000+03:00",
+          "last_crawl": "2026-12-19T18:00:51.000+03:00",
           "exact_url_in_search": true,
           "source": "in_search_samples",
           "crawl_is_fresh": false,
