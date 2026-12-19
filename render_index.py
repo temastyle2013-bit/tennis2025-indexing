@@ -245,11 +245,12 @@ def live_probe():
             print('OKPROBE',vid,r.status_code,len(r.content),flush=True)
             for el in doc.select('[data-options]'):
                 opt=json.loads(el['data-options']).get('flashvars',{})
-                meta=json.loads(opt.get('metadata') or '{}')
+                meta=opt.get('metadata') or {}
+                if isinstance(meta,str):meta=json.loads(meta)
                 movie=meta.get('movie',{})
-                print('OKMETA',vid,list(meta)[:60],list(movie)[:40],[(k,str(v)[:25]) for obj in (movie,meta,opt) for k,v in obj.items() if k.lower() in ('id','status','livestatus','islive','live','provider','type','starttime','streamstatus','isactive','islivestream','isupcoming') and isinstance(v,(bool,int,str))],flush=True)
+                print('OKMETA',vid,list(meta)[:80],list(opt)[:45],list(movie)[:40],[(k,str(v)[:25]) for obj in (movie,meta,opt) for k,v in obj.items() if k.lower() in ('id','status','livestatus','islive','live','provider','type','starttime','streamstatus','isactive','islivestream','isupcoming') and isinstance(v,(bool,int,str))],flush=True)
         except Exception as e:
-            print('OKPROBE',vid,type(e).__name__,flush=True)
+            print('OKPROBE',vid,type(e).__name__,str(e)[:45],flush=True)
 
 if __name__=="__main__":
     scripts()
