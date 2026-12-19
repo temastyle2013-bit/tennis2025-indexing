@@ -91,13 +91,19 @@ def followup_result(evidence, row, current):
         crawl=datetime.fromisoformat(evidence['last_crawl'].replace('Z','+00:00'))
         minimum=datetime.fromisoformat(row['recorded_at'].replace('Z','+00:00'))
         fresh=crawl>=minimum
-    except (KeyError,TypeError,ValueError):
+        result['crawl_comparison']='at_or_after_event' if fresh else 'before_event'
+    except (KeyError,TypeError,ValueError,AttributeError):
+        result['crawl_comparison']='unavailable'
         fresh=False
     bound=bool(row.get('revision',{}).get(engine)) and row['revision'].get(engine)==current.get(engine)
     result['crawl_is_fresh']=fresh
     result['revision_history_matches']=bound
     result['canonical_status']='confirmed' if evidence.get('canonical_matches') is True else 'different' if evidence.get('canonical_matches') is False else 'unavailable'
     result['current_revision_status']='confirmed' if fresh and bound and evidence.get('search_index')=='confirmed' and result['canonical_status']=='confirmed' else 'pending'
+    result['pending_reasons']=[reason for reason,missing in (
+        ('history_mismatch',not bound),('crawl_'+result['crawl_comparison'],not fresh),
+        ('index_not_confirmed',evidence.get('search_index')!='confirmed'),
+        ('canonical_'+result['canonical_status'],result['canonical_status']!='confirmed')) if missing]
     return result
 
 def current_rows(history):

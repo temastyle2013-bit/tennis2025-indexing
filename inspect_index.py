@@ -112,28 +112,26 @@ def service_token():
     return cred.token
 
 def google(url):
-    # A rejected user grant must not suppress the independent read-only account.
-    failure=None
-    if 'GSC_READONLY_OAUTH_JSON' in os.environ:
+    primary={'search_index':'unavailable','reason':'service_missing'}
+    if 'GOOGLE_SERVICE_ACCOUNT_JSON' in os.environ:
         try:
-            token=readonly_token(os.environ['GSC_READONLY_OAUTH_JSON'],requests.post)
-        except OAuthConfigError as exc:
-            failure='oauth_config_'+str(exc)
-        except (PermissionError,ValueError,requests.RequestException) as exc:
-            failure=type(exc).__name__
+            token=service_token()
+        except Exception as exc:
+            primary={'search_index':'unavailable','reason':type(exc).__name__}
         else:
-            result=inspect_google(url,token,True)
-            if result.get('http')!=401:
-                return dict(result,auth_source='user_readonly')
-            failure='user_http_401'
-    if 'GOOGLE_SERVICE_ACCOUNT_JSON' not in os.environ:
-        return {'search_index':'unavailable','reason':failure or 'service_missing'}
+            primary=inspect_google(url,token,False)
+            primary['auth_source']='service_readonly'
+            if primary.get('http') not in (401,403,404):
+                return primary
+    if 'GSC_READONLY_OAUTH_JSON' not in os.environ:
+        return primary
     try:
-        result=inspect_google(url,service_token(),False)
+        token=readonly_token(os.environ['GSC_READONLY_OAUTH_JSON'],requests.post)
+    except OAuthConfigError as exc:
+        return dict(primary,fallback_error='oauth_config_'+str(exc))
     except Exception as exc:
-        result={'search_index':'unavailable','reason':type(exc).__name__}
-    if failure:result['primary_error']=failure
-    return dict(result,auth_source='service_readonly')
+        return dict(primary,fallback_error=type(exc).__name__)
+    return dict(inspect_google(url,token,True),auth_source='user_readonly',primary_http=primary.get('http'))
 
 def inspect_google(url,token,user):
     headers={'Authorization':'Bearer '+token}
