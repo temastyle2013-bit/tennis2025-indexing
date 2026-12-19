@@ -2790,5 +2790,57 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/gakhov_weis_2012",
+    "recorded_at": "2026-12-19T22:12:36Z",
+    "revision": {
+      "google": null,
+      "yandex": "14bbacadc067c1f391e20c0a5f544d03c643f769bbf1cfe06547648c7f83f2d6"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-19T22:12:36.651288+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T22:12:28.885612+00:00",
+          "http": 200,
+          "samples_checked": 2719,
+          "sample_total": 2719,
+          "sample_cache_age_seconds": 46,
+          "search_index": "not_confirmed"
+        }
+      }
+    ]
   }
 ]
