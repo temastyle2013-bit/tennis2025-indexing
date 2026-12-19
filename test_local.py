@@ -105,3 +105,10 @@ assert not m.public_watch_html(html.replace('data-ts-watch="primary"','data-ts-w
 assert not m.public_watch_html(html.replace('safe();','altered();'),expected)['geo_preserved']
 assert not m.public_watch_html(html.replace('#video','#event'),expected)['graph_exact']
 print('Current watch revision read-only checks passed')
+
+with tempfile.TemporaryDirectory() as d:
+ p=Path(d)
+ (p/m.FILES[0]).write_text(json.dumps({'pages':{url:'google-current'}}))
+ (p/m.FILES[1]).write_text(json.dumps({url:'yandex-current'}))
+ assert m.revision_state(p,url)=={'google':'google-current','yandex':'yandex-current'}
+print('Both real history structures verified')
