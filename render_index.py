@@ -452,6 +452,54 @@ def fetch_watch_schedule(get, base, stamp):
     raise ValueError('/'.join(failures))
 
 
+def provider_id(url):
+    from urllib.parse import urlsplit, parse_qs
+    u=urlsplit(url)
+    if u.scheme!='https' or u.fragment:return None
+    if u.netloc=='rutube.ru':
+        m=re.fullmatch(r'/play/embed/([0-9a-f]{32})/?',u.path)
+        if m:return 'rutube:'+m[1]
+    if u.netloc in ('vk.com','vkvideo.ru') and u.path=='/video_ext.php':
+        q=parse_qs(u.query)
+        a,b=q.get('oid',[]),q.get('id',[])
+        if len(a)==len(b)==1 and re.fullmatch(r'-?\d{1,20}',a[0]) and re.fullmatch(r'[1-9]\d{0,19}',b[0]):
+            return 'vk:'+a[0]+':'+b[0]
+
+def vk_online(raw,oid,vid):
+    # Parse only JSON, never execute embedded scripts.
+    decoder=json.JSONDecoder()
+    for m in re.finditer(r'\{\s*"[^"]{1,64}"\s*:',raw):
+        if '"live"' not in raw[m.start():m.start()+65536]:continue
+        try:d,_=decoder.raw_decode(raw,m.start())
+        except (ValueError,RecursionError):continue
+        if str(d.get('oid',d.get('owner_id')))!=oid or str(d.get('vid',d.get('id')))!=vid:continue
+        return d.get('live') in (2,'2') and any(str(d.get(k,'')).startswith('https://') for k in ('hls','hls_live','dash','dash_live'))
+    return False
+
+def ru_online(d,vid):
+    if str(d.get('id',d.get('video_id','')))!=vid or d.get('is_livestream') is not True:return False
+    if d.get('is_online') is False or d.get('is_live') is False or d.get('is_ended') or d.get('is_upcoming'):return False
+    if d.get('live_status') not in (None,'online','live','ONLINE','LIVE'):return False
+    if not (d.get('is_online') is True or d.get('is_live') is True or d.get('live_status') in ('online','live','ONLINE','LIVE')):return False
+    return any(str((d.get('video_balancer') or {}).get(k,'')).startswith('https://') for k in ('m3u8','hls','dash'))
+
+def external_online(vid,url):
+    import requests
+    def read(target):
+        r=requests.get(target,timeout=(2,4),allow_redirects=False,headers={'Cache-Control':'no-cache'})
+        if r.status_code!=200:raise ValueError('provider unavailable')
+        return r
+    if provider_id(url)!=vid:return False
+    if vid.startswith('rutube:'):
+        key=vid.split(':')[1]
+        d=read('https://rutube.ru/api/play/options/'+key+'/?format=json').json()
+        if not d.get('id') and not d.get('video_id'):
+            info=read('https://rutube.ru/api/video/'+key+'/?format=json').json()
+            if info.get('id')!=key:return False
+            d={**info,**d,'id':key}
+        return ru_online(d,key)
+    return vk_online(read(url).text,*vid.split(':')[1:])
+
 def watch_page_binding(page, slug, raw_html=None):
     """Only an explicitly waiting, identified match can supply a primary OK ID."""
     url='https://tennis2025.ru/'+slug
@@ -463,7 +511,7 @@ def watch_page_binding(page, slug, raw_html=None):
         except (ValueError,TypeError,AttributeError):continue
     identity=any(n.get('@type')=='SportsEvent' and n.get('@id')==url+'#event' for n in nodes)
     if not identity:raise ValueError('match_markup_missing')
-    roots=page.select('section[data-broadcast-status="scheduled"][data-ts-prelive="ok"]')
+    roots=page.select('section[data-broadcast-status="scheduled"][data-ts-prelive]')
     if len(roots)!=1 or page.select_one('section[data-ts-ok-live]'):
         return None
     primary=[n for n in nodes if n.get('@type')=='VideoObject' and n.get('@id')==url+'#video']
@@ -472,6 +520,14 @@ def watch_page_binding(page, slug, raw_html=None):
         if len(videos)==1:primary=videos
     if len(primary)!=1:return None
     ref=re.fullmatch(r'https://ok\.ru/videoembed/(\d{8,18})(?:\?.*)?',primary[0].get('embedUrl') or '')
+    provider=roots[0].get('data-ts-prelive')
+    url=primary[0].get('embedUrl') or ''
+    if provider!='ok':
+        key=provider_id(url)
+        if not key or provider!=key.split(':')[0]:return None
+        frames=page.select('iframe[src]')
+        if [x['src'] for x in frames if provider_id(x['src'])]!=[url]:return None
+        return key
     if not ref:return None
     # CSS selectors can skip HTML template contents in some BeautifulSoup versions.
     # Inspect the original markup using the standard-library HTML parser.
@@ -618,6 +674,7 @@ def watch_ok():
     base='https://tennis2025.ru/'
     pinned={"sharipov_trotter_1912":"17460909317837","gakhov_nagel_1912":"17460912725709","egorova_efremova_1912":"17460914560717","gulin_travaglia_1912":"17460916395725","alexandrova_zheng_1912":"17460917509837","wawrinka_geneva_1912":"17460960435917"}
     cache={}
+    targets={}
     def get(url):
         r=requests.get(url,timeout=(3,5),allow_redirects=False)
         if r.status_code!=200: raise ValueError('http'+str(r.status_code))
@@ -628,10 +685,12 @@ def watch_ok():
         slug,stamp=item
         try:
             now=time.time()
-            if slug not in cache or now-cache[slug][0]>(12 if slug in OK_FEED else 25):
+            if slug not in cache or now-cache[slug][0]>(12 if cache[slug][1] else 20):
                 try:
                     page=get(base+slug)
                     vid=watch_page_binding(page,slug)
+                    if vid and ':' in vid:
+                        targets[slug]=next(x['src'] for x in page.select('iframe[src]') if provider_id(x['src'])==vid)
                 except Exception:
                     # An earlier verified non-waiting page is never replaced by a pinned ID.
                     # A short read outage can retain only the last verified binding.
@@ -651,6 +710,18 @@ def watch_ok():
             vid=cache[slug][1]
             if not vid:
                 OK_FEED.pop(slug,None)
+                return
+            if ':' in vid:
+                online=external_online(vid,targets[slug])
+                if seen.get(slug)!=(vid,online):
+                    print('PLAYER_STATE',slug,vid,online,flush=True)
+                    seen[slug]=(vid,online)
+                if online:
+                    ts=int(time.time())
+                    old=OK_FEED.get(slug,{})
+                    first=old['first'] if old.get('id')==vid else ts
+                    OK_FEED[slug]=dict(id=vid,first=first,checked=ts)
+                else:OK_FEED.pop(slug,None)
                 return
             doc=get('https://ok.ru/videoembed/'+vid)
             for el in doc.select('[data-options]'):
@@ -724,7 +795,7 @@ def watch_ok():
                     pool.submit(signal)
                     wake=tick+25
             except Exception as e:print('OKWATCH loop',type(e).__name__,flush=True)
-            time.sleep(max(1,10-(time.monotonic()-tick)))
+            time.sleep(max(1,(6 if any(v[1] for v in cache.values()) else 10)-(time.monotonic()-tick)))
 
 if __name__=="__main__":
     scripts()
@@ -734,6 +805,20 @@ if __name__=="__main__":
         d["issue"]["body"]+="?bad"
         assert not event(d)
         test_watch_binding()
+        sample={'oid':-25,'vid':35,'live':2,'hls':'https://example.org/live'}
+        assert vk_online(json.dumps(sample),'-25','35')
+        assert not vk_online(json.dumps(sample),'-25','36')
+        for state in (0,1,3,None):
+            assert not vk_online(json.dumps(dict(sample,live=state)),'-25','35')
+        key='a'*32
+        ru=dict(id=key,is_livestream=True,is_online=True,video_balancer={'m3u8':'https://example.org/live'})
+        assert ru_online(ru,key)
+        assert not ru_online(ru,'b'*32)
+        for override in (dict(is_online=False),dict(is_ended=True),dict(is_upcoming=True),dict(video_balancer={}),dict(is_online=None)):
+            assert not ru_online({**ru,**override},key)
+        assert provider_id('https://vk.com/video_ext.php?oid=-25&id=35')=='vk:-25:35'
+        assert provider_id('https://rutube.ru/play/embed/'+key)=='rutube:'+key
+        assert not provider_id('https://example.org/play/embed/'+key)
         print("Compiled both engines and tested event validation")
     else:
         threading.Thread(target=preflight,daemon=True).start()
