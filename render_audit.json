@@ -1974,13 +1974,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T16:38:14Z",
-      "next_check": 1797701890,
+      "checked_at": "2026-12-19T17:38:36Z",
+      "next_check": 1797705514,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T16:38:13.998877+00:00",
+          "checked_at": "2026-12-19T17:38:35.524980+00:00",
           "search_index": "unavailable",
           "reason": "oauth_config_invalid_grant",
           "crawl_is_fresh": false,
@@ -1990,7 +1990,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T16:38:14.748970+00:00",
+          "checked_at": "2026-12-19T17:38:36.300534+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-19T09:51:11.000+03:00",
@@ -2149,13 +2149,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T16:38:16Z",
-      "next_check": 1797701890,
+      "checked_at": "2026-12-19T17:38:41Z",
+      "next_check": 1797705514,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T16:38:16.064400+00:00",
+          "checked_at": "2026-12-19T17:38:40.441213+00:00",
           "search_index": "unavailable",
           "reason": "oauth_config_invalid_grant",
           "crawl_is_fresh": false,
@@ -2165,7 +2165,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T16:38:16.851646+00:00",
+          "checked_at": "2026-12-19T17:38:41.244652+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-19T08:39:27.000+03:00",
@@ -2401,23 +2401,23 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T16:38:19Z",
-      "next_check": 1797701890,
+      "checked_at": "2026-12-19T17:38:43Z",
+      "next_check": 1797705514,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T16:38:18.211020+00:00",
+          "checked_at": "2026-12-19T17:38:42.698531+00:00",
           "search_index": "unavailable",
           "reason": "oauth_config_invalid_grant",
           "crawl_is_fresh": false,
-          "revision_history_matches": true,
+          "revision_history_matches": false,
           "canonical_status": "unavailable",
           "current_revision_status": "pending"
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T16:38:19.149895+00:00",
+          "checked_at": "2026-12-19T17:38:43.363974+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-19T09:07:39.000+03:00",
@@ -2477,13 +2477,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T16:38:12Z",
-      "next_check": 1797701890,
+      "checked_at": "2026-12-19T17:38:38Z",
+      "next_check": 1797705514,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T16:38:11.806569+00:00",
+          "checked_at": "2026-12-19T17:38:37.824430+00:00",
           "search_index": "unavailable",
           "reason": "oauth_config_invalid_grant",
           "crawl_is_fresh": false,
@@ -2493,7 +2493,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T16:38:12.742674+00:00",
+          "checked_at": "2026-12-19T17:38:38.875371+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-19T02:29:57.000+03:00",
