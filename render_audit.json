@@ -234,10 +234,10 @@
       "video_index": "pending",
       "observation": {
         "mode": "read_only",
-        "checked_at": "2026-12-19T12:42:36Z",
-        "status": "pending",
+        "checked_at": "2026-12-19T13:11:27Z",
+        "status": "html_verified_playback_pending",
         "http": 200,
-        "sitemap_lastmod": null,
+        "sitemap_lastmod": "2026-12-19T09:33:22+00:00",
         "checks": {
           "canonical": true,
           "marker": true,
@@ -250,19 +250,19 @@
           "cover_preserved": true,
           "support_copy": true,
           "ads_preserved": true,
-          "sitemap_fresh": false
+          "sitemap_fresh": true
         }
       }
     },
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T11:31:21Z",
-      "next_check": 1797685055,
+      "checked_at": "2026-12-19T13:11:32Z",
+      "next_check": 1797689487,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T11:31:21.736249+00:00",
+          "checked_at": "2026-12-19T13:11:32.539547+00:00",
           "http": 403,
           "search_index": "unavailable",
           "reason": "unknown",
@@ -273,7 +273,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T11:31:20.801793+00:00",
+          "checked_at": "2026-12-19T13:11:32.731105+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-19T01:10:41.000+03:00",
@@ -436,10 +436,10 @@
       "video_index": "pending",
       "observation": {
         "mode": "read_only",
-        "checked_at": "2026-12-19T12:42:38Z",
-        "status": "pending",
+        "checked_at": "2026-12-19T13:11:32Z",
+        "status": "html_verified_playback_pending",
         "http": 200,
-        "sitemap_lastmod": null,
+        "sitemap_lastmod": "2026-12-19T09:36:49+00:00",
         "checks": {
           "canonical": true,
           "marker": true,
@@ -452,19 +452,19 @@
           "cover_preserved": true,
           "support_copy": true,
           "ads_preserved": true,
-          "sitemap_fresh": false
+          "sitemap_fresh": true
         }
       }
     },
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T11:31:31Z",
-      "next_check": 1797685055,
+      "checked_at": "2026-12-19T13:11:36Z",
+      "next_check": 1797689487,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T11:31:31.267774+00:00",
+          "checked_at": "2026-12-19T13:11:36.341184+00:00",
           "http": 403,
           "search_index": "unavailable",
           "reason": "unknown",
@@ -475,7 +475,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T11:31:30.891958+00:00",
+          "checked_at": "2026-12-19T13:11:36.545704+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-19T02:29:57.000+03:00",
@@ -638,10 +638,10 @@
       "video_index": "pending",
       "observation": {
         "mode": "read_only",
-        "checked_at": "2026-12-19T12:42:38Z",
-        "status": "pending",
+        "checked_at": "2026-12-19T13:11:36Z",
+        "status": "html_verified_playback_pending",
         "http": 200,
-        "sitemap_lastmod": null,
+        "sitemap_lastmod": "2026-12-19T09:36:50+00:00",
         "checks": {
           "canonical": true,
           "marker": true,
@@ -654,19 +654,19 @@
           "cover_preserved": true,
           "support_copy": true,
           "ads_preserved": true,
-          "sitemap_fresh": false
+          "sitemap_fresh": true
         }
       }
     },
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T11:31:38Z",
-      "next_check": 1797685055,
+      "checked_at": "2026-12-19T13:11:41Z",
+      "next_check": 1797689487,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T11:31:37.828668+00:00",
+          "checked_at": "2026-12-19T13:11:41.739784+00:00",
           "http": 403,
           "search_index": "unavailable",
           "reason": "unknown",
@@ -677,7 +677,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T11:31:37.816497+00:00",
+          "checked_at": "2026-12-19T13:11:41.741897+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-19T02:29:56.000+03:00",
@@ -840,10 +840,10 @@
       "video_index": "pending",
       "observation": {
         "mode": "read_only",
-        "checked_at": "2026-12-19T12:42:38Z",
-        "status": "pending",
+        "checked_at": "2026-12-19T13:11:41Z",
+        "status": "html_verified_playback_pending",
         "http": 200,
-        "sitemap_lastmod": null,
+        "sitemap_lastmod": "2026-12-19T09:36:45+00:00",
         "checks": {
           "canonical": true,
           "marker": true,
@@ -856,19 +856,19 @@
           "cover_preserved": true,
           "support_copy": true,
           "ads_preserved": true,
-          "sitemap_fresh": false
+          "sitemap_fresh": true
         }
       }
     },
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T11:31:43Z",
-      "next_check": 1797685055,
+      "checked_at": "2026-12-19T13:11:45Z",
+      "next_check": 1797689487,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T11:31:42.190214+00:00",
+          "checked_at": "2026-12-19T13:11:45.196145+00:00",
           "http": 403,
           "search_index": "unavailable",
           "reason": "unknown",
@@ -879,7 +879,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T11:31:42.090440+00:00",
+          "checked_at": "2026-12-19T13:11:45.418805+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-19T02:24:50.000+03:00",
