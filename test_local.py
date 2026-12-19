@@ -83,3 +83,16 @@ assert yandex_result([{'url':url,'last_access':'2026-12-19'}],url)['search_index
 assert m.engine_evidence(1,'200 '+url,url,0)['api_acceptance']=='not_confirmed'
 assert m.engine_evidence(0,'202 '+url,url,0)['api_acceptance']=='not_confirmed'
 print('Read-only URL inspection parsing tests passed')
+
+from datetime import datetime
+row={'recorded_at':'2026-12-19T06:50:00Z','revision':{'google':'x','yandex':'y'},'url':url}
+current={'google':'x','yandex':'y'}
+sample={'engine':'google','search_index':'confirmed','canonical_matches':True,'last_crawl':'2026-12-19T07:00:00Z'}
+assert m.followup_result(sample,row,current)['current_revision_status']=='confirmed'
+assert m.followup_result(dict(sample,last_crawl='2026-12-19T01:00:00Z'),row,current)['current_revision_status']=='pending'
+assert m.followup_result(sample,row,dict(current,google='new'))['current_revision_status']=='pending'
+assert m.followup_result(dict(sample,canonical_matches=None),row,current)['current_revision_status']=='pending'
+assert m.followup_result(sample,{'recorded_at':row['recorded_at']},current)['current_revision_status']=='pending'
+assert m.current_rows([row,dict(row,recorded_at='later')])[0]['recorded_at']=='later'
+assert len(m.current_rows([row]))==1
+print('Revision freshness, canonical and durable queue tests passed')
