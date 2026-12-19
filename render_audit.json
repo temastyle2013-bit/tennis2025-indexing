@@ -1675,5 +1675,51 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/egorova_efremova_1912",
+    "recorded_at": "2026-12-19T13:54:16Z",
+    "revision": {
+      "google": "a0fa2d771802cd2b1570109b019c0af445bb907de035b4276b3d913dfb0afb59",
+      "yandex": "08ece043aae4c3894ec0a1c24a36228b79b77f264f30c71afe7ae3cf700a589a"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "unavailable",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-19T13:54:16.439947+00:00",
+          "http": 403,
+          "search_index": "unavailable",
+          "reason": "unknown"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T13:54:16.627799+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-19T02:29:56.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
