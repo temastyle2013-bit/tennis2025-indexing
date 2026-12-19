@@ -437,7 +437,7 @@ def fetch_watch_schedule(get, base, stamp):
     raise ValueError('/'.join(failures))
 
 
-def watch_page_binding(page, slug):
+def watch_page_binding(page, slug, raw_html=None):
     """Only an explicitly waiting, identified match can supply a primary OK ID."""
     url='https://tennis2025.ru/'+slug
     nodes=[]
@@ -458,10 +458,27 @@ def watch_page_binding(page, slug):
     if len(primary)!=1:return None
     ref=re.fullmatch(r'https://ok\.ru/videoembed/(\d{8,18})(?:\?.*)?',primary[0].get('embedUrl') or '')
     if not ref:return None
-    tags=roots[0].select('template[data-ts-stream="main"] iframe, template[data-ts-stream="1"] iframe')
-    if tags:
-        if len(tags)!=1:return None
-        match=re.fullmatch(r'https://ok\.ru/videoembed/(\d{8,18})(?:\?.*)?',tags[0].get('src') or '')
+    # CSS selectors can skip HTML template contents in some BeautifulSoup versions.
+    # Inspect the original markup using the standard-library HTML parser.
+    from html.parser import HTMLParser
+    class MainFrames(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.templates=[]
+            self.frames=[]
+        def handle_starttag(self,tag,attrs):
+            a=dict(attrs)
+            if tag=='template':
+                self.templates.append(a.get('data-ts-stream') in ('main','1'))
+            elif tag=='iframe' and any(self.templates):
+                self.frames.append(a.get('src') or '')
+        def handle_endtag(self,tag):
+            if tag=='template' and self.templates:self.templates.pop()
+    parser=MainFrames()
+    parser.feed(raw_html if raw_html is not None else (getattr(page,'_ts_raw',None) or str(page)))
+    if parser.frames:
+        if len(parser.frames)!=1:return None
+        match=re.fullmatch(r'https://ok\.ru/videoembed/(\d{8,18})(?:\?.*)?',parser.frames[0])
         if not match or match[1]!=ref[1]:return None
     return ref[1]
 
@@ -472,7 +489,7 @@ def test_watch_binding():
                      {'@type':'VideoObject','@id':url+'#video','embedUrl':'https://ok.ru/videoembed/'+vid}]}
     schema='<script type="application/ld+json">'+json.dumps(graph)+'</script>'
     waiting='<section data-broadcast-status="scheduled" data-ts-prelive="ok"></section>'
-    def resolve(markup):return watch_page_binding(BeautifulSoup(markup+schema,'html.parser'),slug)
+    def resolve(markup):return watch_page_binding(BeautifulSoup(markup+schema,'html.parser'),slug,markup+schema)
     assert resolve(waiting)==vid
     assert resolve('<section data-ts-ok-live="'+vid+'"></section>') is None
     assert resolve('<section data-broadcast-status="ended"></section>') is None
@@ -499,7 +516,9 @@ def watch_ok():
     def get(url):
         r=requests.get(url,timeout=(3,5),allow_redirects=False)
         if r.status_code!=200: raise ValueError('http'+str(r.status_code))
-        return BeautifulSoup(r.content,'html.parser')
+        page=BeautifulSoup(r.content,'html.parser')
+        page._ts_raw=r.text
+        return page
     def check(item):
         slug,stamp=item
         try:
