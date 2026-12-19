@@ -3200,5 +3200,59 @@
         }
       ]
     }
+  },
+  {
+    "url": "https://tennis2025.ru/sharipov_moriya_2012",
+    "recorded_at": "2026-12-19T23:40:25Z",
+    "revision": {
+      "google": "upcoming:93c033005d1b41647ed1dfa75cae8e2eba2a04e88b8a2170aaf77e59112e5d49",
+      "yandex": "upcoming:171c5166491f8ae62df975ce93e1eaf5b7a206a620db306bd792127b8b983eb1"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-19T23:40:25.161660+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T23:40:18.860996+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-20T01:12:00.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
