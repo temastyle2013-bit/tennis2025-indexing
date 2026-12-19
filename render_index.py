@@ -247,6 +247,20 @@ def preflight():
             report("yandex",type(exc).__name__)
 
 
+def fetch_watch_schedule(get, base, stamp):
+    """Read-only retry on the canonical site; do not treat a challenge page as an empty schedule."""
+    failures=[]
+    for url in (base, base+'?ts-watch='+str(int(stamp)//20)):
+        try:
+            page=get(url)
+            if not page.select('.ts-match') and 'checkOwnerStart' not in str(page):
+                raise ValueError('schedule_markup_missing')
+            return page
+        except Exception as exc:
+            reason=str(exc) if re.fullmatch(r'http[0-9]{3}|schedule_markup_missing',str(exc)) else type(exc).__name__
+            failures.append(reason)
+    raise ValueError('/'.join(failures))
+
 OK_FEED={}
 def watch_ok():
     import requests,datetime
@@ -327,17 +341,21 @@ def watch_ok():
     def signal():
         try:requests.get('https://tennis2025-turbo-gateway.onrender.com/healthz',timeout=12)
         except Exception:pass
-    with ThreadPoolExecutor(8) as pool:
+    with ThreadPoolExecutor(8) as pool, ThreadPoolExecutor(1) as schedule_pool:
+        schedule_future=None
         while True:
             tick=time.monotonic()
             try:
-                if tick>=refresh:
+                page=None
+                # A slow homepage must never delay checking already known players.
+                if schedule_future is not None and schedule_future.done():
+                    try:page=schedule_future.result()
+                    except Exception as exc:
+                        print('OKWATCH schedule unavailable; retaining known matches',str(exc),flush=True)
+                    schedule_future=None
+                if tick>=refresh and schedule_future is None:
                     refresh=tick+20
-                    try:page=get(base)
-                    except Exception:
-                        page=None
-                        print('OKWATCH schedule unavailable; retaining known matches',flush=True)
-                else:page=None
+                    schedule_future=schedule_pool.submit(fetch_watch_schedule,get,base,time.time())
                 if page is not None:
                     if tick-lastlog>300:print('OKWATCH public script', 'checkOwnerStart' in str(page),flush=True)
                     active={}
@@ -347,7 +365,8 @@ def watch_ok():
                         if not link or not clock:continue
                         slug=link.get('href','').removeprefix(base).lstrip('/')
                         if not re.fullmatch(r'[a-z0-9_-]{2,100}',slug):continue
-                        ts=datetime.datetime.fromisoformat(clock['datetime']).timestamp()
+                        try:ts=datetime.datetime.fromisoformat(clock['datetime']).timestamp()
+                        except (ValueError,TypeError):continue
                         if -43200<ts-time.time()<86400:active[slug]=ts
                     jobs=active
                     if time.time()<1797714000:
