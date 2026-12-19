@@ -139,6 +139,16 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.end_headers()
     def do_GET(self):
+        if self.path=='/ok-live.json':
+            body=json.dumps({k:v for k,v in OK_FEED.copy().items() if time.time()-v['checked']<22}).encode()
+            self.send_response(200)
+            self.send_header('Content-Type','application/json')
+            self.send_header('Cache-Control','no-store')
+            self.send_header('Access-Control-Allow-Origin','https://tennis2025.ru')
+            self.send_header('Content-Length',str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         self.reply(200 if self.path=="/health" else 503 if self.path=="/ready" and not enabled() else 200 if self.path=="/ready" else 404)
     def do_POST(self):
         if self.path not in ("/issues","/publication"): return self.reply(404)
@@ -235,22 +245,88 @@ def preflight():
             report("yandex",type(exc).__name__)
 
 
-def live_probe():
-    import requests,html
+OK_FEED={}
+def watch_ok():
+    import requests,datetime
     from bs4 import BeautifulSoup
-    for vid in ('17460909317837','4157442498242'):
+    base='https://tennis2025.ru/'
+    cache={}
+    def get(url):
+        r=requests.get(url,timeout=(3,5),allow_redirects=False)
+        if r.status_code!=200: raise ValueError()
+        return BeautifulSoup(r.content,'html.parser')
+    def check(item):
+        slug,stamp=item
         try:
-            r=requests.get('https://ok.ru/videoembed/'+vid,timeout=7)
-            doc=BeautifulSoup(r.content,'html.parser')
-            print('OKPROBE',vid,r.status_code,len(r.content),flush=True)
+            now=time.time()
+            if slug not in cache or now-cache[slug][0]>(12 if slug in OK_FEED else 25):
+                page=get(base+slug)
+                tags=page.select('[data-broadcast-status="scheduled"][data-ts-prelive="ok"] template[data-ts-stream="main"] iframe')
+                m=re.fullmatch(r'https://ok\.ru/videoembed/(\d{8,18})(?:\?.*)?',tags[0].get('src','')) if len(tags)==1 else None
+                cache[slug]=(now,m[1] if m else None)
+            vid=cache[slug][1]
+            if not vid:
+                OK_FEED.pop(slug,None)
+                return
+            doc=get('https://ok.ru/videoembed/'+vid)
             for el in doc.select('[data-options]'):
-                opt=json.loads(el['data-options']).get('flashvars',{})
-                meta=opt.get('metadata') or {}
+                meta=json.loads(el['data-options']).get('flashvars',{}).get('metadata') or {}
                 if isinstance(meta,str):meta=json.loads(meta)
                 movie=meta.get('movie',{})
-                print('OKMETA',vid,list(meta)[:80],list(opt)[:45],list(movie)[:40],[(k,str(v)[:25]) for obj in (movie,meta,opt) for k,v in obj.items() if k.lower() in ('id','status','livestatus','islive','live','provider','type','starttime','streamstatus','isactive','islivestream','isupcoming') and isinstance(v,(bool,int,str))],flush=True)
+                if str(movie.get('id'))!=vid:continue
+                owned=str(movie.get('groupId'))=='70000042833613'
+                online=owned and movie.get('isLive') is True and movie.get('status')=='ONLINE' and bool(meta.get('hlsMasterPlaylistUrl') or meta.get('liveDashManifestUrl'))
+                state=(vid,owned,movie.get('status'),online)
+                if seen.get(slug)!=state:
+                    print('OKSTATE',slug,*state,flush=True)
+                    seen[slug]=state
+                if online:
+                    ts=int(time.time())
+                    old=OK_FEED.get(slug,{})
+                    first=old['first'] if old.get('id')==vid else ts
+                    OK_FEED[slug]=dict(id=vid,first=first,checked=ts)
+                else:OK_FEED.pop(slug,None)
+                return
         except Exception as e:
-            print('OKPROBE',vid,type(e).__name__,str(e)[:45],flush=True)
+            if seen.get(slug)!=type(e).__name__:
+                print('OKWATCH',slug,type(e).__name__,flush=True)
+                seen[slug]=type(e).__name__
+    seen={}
+    jobs={}
+    refresh=0
+    lastlog=0
+    wake=0
+    def signal():
+        try:requests.get('https://tennis2025-turbo-gateway.onrender.com/healthz',timeout=12)
+        except Exception:pass
+    with ThreadPoolExecutor(8) as pool:
+        while True:
+            tick=time.monotonic()
+            try:
+                if tick>=refresh:
+                    page=get(base)
+                    active={}
+                    for row in page.select('.ts-match'):
+                        link=row.select_one('a.ts-link')
+                        clock=row.select_one('time[datetime]')
+                        if not link or not clock:continue
+                        slug=link.get('href','').removeprefix(base).lstrip('/')
+                        if not re.fullmatch(r'[a-z0-9_-]{2,100}',slug):continue
+                        ts=datetime.datetime.fromisoformat(clock['datetime']).timestamp()
+                        if -86400<ts-time.time()<86400:active[slug]=ts
+                    jobs=active
+                    for key in list(OK_FEED):
+                        if key not in jobs:OK_FEED.pop(key,None)
+                    refresh=tick+20
+                    if not seen or tick-lastlog>300:
+                        print('OKWATCH schedule',len(jobs),flush=True)
+                        lastlog=tick
+                list(pool.map(check,jobs.items()))
+                if any(time.time()-v['checked']<20 for v in OK_FEED.values()) and tick>=wake:
+                    pool.submit(signal)
+                    wake=tick+25
+            except Exception as e:print('OKWATCH loop',type(e).__name__,flush=True)
+            time.sleep(max(1,10-(time.monotonic()-tick)))
 
 if __name__=="__main__":
     scripts()
@@ -262,5 +338,5 @@ if __name__=="__main__":
         print("Compiled both engines and tested event validation")
     else:
         threading.Thread(target=preflight,daemon=True).start()
-        threading.Thread(target=live_probe,daemon=True).start()
+        threading.Thread(target=watch_ok,daemon=True).start()
         ThreadingHTTPServer(("0.0.0.0",int(ENV.get("PORT","10000"))),Handler).serve_forever()
