@@ -234,7 +234,7 @@
       "video_index": "pending",
       "observation": {
         "mode": "read_only",
-        "checked_at": "2026-12-19T10:30:32Z",
+        "checked_at": "2026-12-19T11:31:16Z",
         "status": "html_verified_playback_pending",
         "http": 200,
         "sitemap_lastmod": "2026-12-19T09:33:22+00:00",
@@ -256,13 +256,13 @@
     },
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T10:30:37Z",
-      "next_check": 1797679819,
+      "checked_at": "2026-12-19T11:31:21Z",
+      "next_check": 1797683475,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T10:30:37.442457+00:00",
+          "checked_at": "2026-12-19T11:31:21.736249+00:00",
           "http": 403,
           "search_index": "unavailable",
           "reason": "unknown",
@@ -273,7 +273,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T10:30:37.609734+00:00",
+          "checked_at": "2026-12-19T11:31:20.801793+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-19T01:10:41.000+03:00",
@@ -436,7 +436,7 @@
       "video_index": "pending",
       "observation": {
         "mode": "read_only",
-        "checked_at": "2026-12-19T10:30:37Z",
+        "checked_at": "2026-12-19T11:31:21Z",
         "status": "html_verified_playback_pending",
         "http": 200,
         "sitemap_lastmod": "2026-12-19T09:36:49+00:00",
@@ -458,13 +458,13 @@
     },
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T10:30:41Z",
-      "next_check": 1797679819,
+      "checked_at": "2026-12-19T11:31:31Z",
+      "next_check": 1797683475,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T10:30:41.509770+00:00",
+          "checked_at": "2026-12-19T11:31:31.267774+00:00",
           "http": 403,
           "search_index": "unavailable",
           "reason": "unknown",
@@ -475,7 +475,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T10:30:41.490358+00:00",
+          "checked_at": "2026-12-19T11:31:30.891958+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-19T02:29:57.000+03:00",
@@ -638,7 +638,7 @@
       "video_index": "pending",
       "observation": {
         "mode": "read_only",
-        "checked_at": "2026-12-19T10:30:19Z",
+        "checked_at": "2026-12-19T11:31:31Z",
         "status": "html_verified_playback_pending",
         "http": 200,
         "sitemap_lastmod": "2026-12-19T09:36:50+00:00",
@@ -660,13 +660,13 @@
     },
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T10:30:28Z",
-      "next_check": 1797679819,
+      "checked_at": "2026-12-19T11:31:38Z",
+      "next_check": 1797683475,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T10:30:27.587873+00:00",
+          "checked_at": "2026-12-19T11:31:37.828668+00:00",
           "http": 403,
           "search_index": "unavailable",
           "reason": "unknown",
@@ -677,7 +677,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T10:30:25.391367+00:00",
+          "checked_at": "2026-12-19T11:31:37.816497+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-19T02:29:56.000+03:00",
@@ -840,7 +840,7 @@
       "video_index": "pending",
       "observation": {
         "mode": "read_only",
-        "checked_at": "2026-12-19T10:30:28Z",
+        "checked_at": "2026-12-19T11:31:38Z",
         "status": "html_verified_playback_pending",
         "http": 200,
         "sitemap_lastmod": "2026-12-19T09:36:45+00:00",
@@ -862,13 +862,13 @@
     },
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T10:30:32Z",
-      "next_check": 1797679819,
+      "checked_at": "2026-12-19T11:31:43Z",
+      "next_check": 1797683475,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T10:30:31.922770+00:00",
+          "checked_at": "2026-12-19T11:31:42.190214+00:00",
           "http": 403,
           "search_index": "unavailable",
           "reason": "unknown",
@@ -879,7 +879,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T10:30:31.889152+00:00",
+          "checked_at": "2026-12-19T11:31:42.090440+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-19T02:24:50.000+03:00",
