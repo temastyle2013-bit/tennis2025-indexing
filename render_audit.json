@@ -1587,5 +1587,49 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/wawrinka_geneva_1912",
+    "recorded_at": "2026-12-19T13:49:55Z",
+    "revision": {
+      "google": "upcoming:aaa484047d6d94a60027a0fac27b53ddb3a337b156d05a7363dd7d38542529df",
+      "yandex": "upcoming:8a35e0aa7c86e03c85433249e6209bf75ac49e51877a187d7d4d574f1e2bcca2"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "unavailable",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-19T13:49:54.842056+00:00",
+          "http": 403,
+          "search_index": "unavailable",
+          "reason": "unknown"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T13:49:54.747991+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-19T02:29:55.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
