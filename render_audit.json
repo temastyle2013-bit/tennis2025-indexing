@@ -231,13 +231,60 @@
       },
       "playback": "pending",
       "smart_tv": "pending",
-      "video_index": "pending"
+      "video_index": "pending",
+      "observation": {
+        "mode": "read_only",
+        "checked_at": "2026-12-19T09:43:47Z",
+        "status": "html_verified_playback_pending",
+        "http": 200,
+        "sitemap_lastmod": "2026-12-19T09:33:22+00:00",
+        "checks": {
+          "canonical": true,
+          "marker": true,
+          "graph_exact": true,
+          "player_primary": true,
+          "embed_preserved": true,
+          "reserved_view": true,
+          "geo_preserved": true,
+          "visible_dates": true,
+          "cover_preserved": true,
+          "support_copy": true,
+          "ads_preserved": true,
+          "sitemap_fresh": true
+        }
+      }
     },
     "inspection_followup": {
       "mode": "read_only",
+      "checked_at": "2026-12-19T09:43:57Z",
+      "next_check": 1797677024,
       "complete": false,
-      "next_check": 0,
-      "engines": []
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-19T09:43:54.360894+00:00",
+          "http": 403,
+          "search_index": "unavailable",
+          "reason": "unknown",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T09:43:53.058442+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-19T01:10:41.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        }
+      ]
     }
   },
   {
@@ -378,13 +425,60 @@
       },
       "playback": "pending",
       "smart_tv": "pending",
-      "video_index": "pending"
+      "video_index": "pending",
+      "observation": {
+        "mode": "read_only",
+        "checked_at": "2026-12-19T09:43:57Z",
+        "status": "html_verified_playback_pending",
+        "http": 200,
+        "sitemap_lastmod": "2026-12-19T09:36:49+00:00",
+        "checks": {
+          "canonical": true,
+          "marker": true,
+          "graph_exact": true,
+          "player_primary": true,
+          "embed_preserved": true,
+          "reserved_view": true,
+          "geo_preserved": true,
+          "visible_dates": true,
+          "cover_preserved": true,
+          "support_copy": true,
+          "ads_preserved": true,
+          "sitemap_fresh": true
+        }
+      }
     },
     "inspection_followup": {
       "mode": "read_only",
+      "checked_at": "2026-12-19T09:44:02Z",
+      "next_check": 1797677024,
       "complete": false,
-      "next_check": 0,
-      "engines": []
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-19T09:44:02.114763+00:00",
+          "http": 403,
+          "search_index": "unavailable",
+          "reason": "unknown",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T09:44:02.337499+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-19T02:29:57.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        }
+      ]
     }
   },
   {
@@ -525,13 +619,60 @@
       },
       "playback": "pending",
       "smart_tv": "pending",
-      "video_index": "pending"
+      "video_index": "pending",
+      "observation": {
+        "mode": "read_only",
+        "checked_at": "2026-12-19T09:44:02Z",
+        "status": "html_verified_playback_pending",
+        "http": 200,
+        "sitemap_lastmod": "2026-12-19T09:36:50+00:00",
+        "checks": {
+          "canonical": true,
+          "marker": true,
+          "graph_exact": true,
+          "player_primary": true,
+          "embed_preserved": true,
+          "reserved_view": true,
+          "geo_preserved": true,
+          "visible_dates": true,
+          "cover_preserved": true,
+          "support_copy": true,
+          "ads_preserved": true,
+          "sitemap_fresh": true
+        }
+      }
     },
     "inspection_followup": {
       "mode": "read_only",
+      "checked_at": "2026-12-19T09:44:10Z",
+      "next_check": 1797677024,
       "complete": false,
-      "next_check": 0,
-      "engines": []
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-19T09:44:09.058628+00:00",
+          "http": 403,
+          "search_index": "unavailable",
+          "reason": "unknown",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T09:44:08.860066+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-19T02:29:56.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        }
+      ]
     }
   },
   {
@@ -672,13 +813,60 @@
       },
       "playback": "pending",
       "smart_tv": "pending",
-      "video_index": "pending"
+      "video_index": "pending",
+      "observation": {
+        "mode": "read_only",
+        "checked_at": "2026-12-19T09:44:10Z",
+        "status": "html_verified_playback_pending",
+        "http": 200,
+        "sitemap_lastmod": "2026-12-19T09:36:45+00:00",
+        "checks": {
+          "canonical": true,
+          "marker": true,
+          "graph_exact": true,
+          "player_primary": true,
+          "embed_preserved": true,
+          "reserved_view": true,
+          "geo_preserved": true,
+          "visible_dates": true,
+          "cover_preserved": true,
+          "support_copy": true,
+          "ads_preserved": true,
+          "sitemap_fresh": true
+        }
+      }
     },
     "inspection_followup": {
       "mode": "read_only",
+      "checked_at": "2026-12-19T09:44:15Z",
+      "next_check": 1797677024,
       "complete": false,
-      "next_check": 0,
-      "engines": []
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-19T09:44:14.616913+00:00",
+          "http": 403,
+          "search_index": "unavailable",
+          "reason": "unknown",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T09:44:14.603258+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-19T02:24:50.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        }
+      ]
     }
   },
   {
