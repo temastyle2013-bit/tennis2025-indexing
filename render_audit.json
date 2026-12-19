@@ -1697,36 +1697,15 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T15:41:35Z",
-      "next_check": 1797698486,
+      "checked_at": "2026-12-19T16:53:26Z",
+      "next_check": 1797702802,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T15:41:35.501105+00:00",
-          "http": 403,
+          "checked_at": "2026-12-19T16:53:26.114371+00:00",
           "search_index": "unavailable",
-          "reason": "unknown",
-          "inspection_attempts": [
-            {
-              "property": "https://tennis2025.ru/",
-              "http": 403,
-              "status": "PERMISSION_DENIED",
-              "reasons": []
-            },
-            {
-              "property": "sc-domain:tennis2025.ru",
-              "http": 403,
-              "status": "PERMISSION_DENIED",
-              "reasons": []
-            }
-          ],
-          "url_prefix_access": {
-            "http": 404,
-            "reasons": [
-              "notFound"
-            ]
-          },
+          "reason": "oauth_config_invalid_grant",
           "crawl_is_fresh": false,
           "revision_history_matches": true,
           "canonical_status": "unavailable",
@@ -1734,7 +1713,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T15:41:35.239721+00:00",
+          "checked_at": "2026-12-19T16:53:26.956877+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-19T02:29:55.000+03:00",
@@ -2247,47 +2226,26 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-19T15:41:31Z",
-      "next_check": 1797698486,
+      "checked_at": "2026-12-19T16:53:24Z",
+      "next_check": 1797702802,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-19T15:41:31.726545+00:00",
-          "http": 403,
+          "checked_at": "2026-12-19T16:53:23.705222+00:00",
           "search_index": "unavailable",
-          "reason": "unknown",
-          "inspection_attempts": [
-            {
-              "property": "https://tennis2025.ru/",
-              "http": 403,
-              "status": "PERMISSION_DENIED",
-              "reasons": []
-            },
-            {
-              "property": "sc-domain:tennis2025.ru",
-              "http": 403,
-              "status": "PERMISSION_DENIED",
-              "reasons": []
-            }
-          ],
-          "url_prefix_access": {
-            "http": 404,
-            "reasons": [
-              "notFound"
-            ]
-          },
+          "reason": "oauth_config_invalid_grant",
           "crawl_is_fresh": false,
-          "revision_history_matches": true,
+          "revision_history_matches": false,
           "canonical_status": "unavailable",
           "current_revision_status": "pending"
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-19T15:41:31.674951+00:00",
+          "checked_at": "2026-12-19T16:53:24.463689+00:00",
           "http": 200,
           "search_index": "confirmed",
-          "last_crawl": "2026-12-19T02:24:50.000+03:00",
+          "last_crawl": "2026-12-19T09:11:48.000+03:00",
           "exact_url_in_search": true,
           "source": "in_search_samples",
           "crawl_is_fresh": false,
