@@ -266,9 +266,13 @@ def watch_ok():
                     if slug not in pinned:raise
                     page=BeautifulSoup('','html.parser')
                 tags=page.select('[data-broadcast-status="scheduled"][data-ts-prelive="ok"] template[data-ts-stream="main"] iframe')
+                if not tags and page.select_one('[data-broadcast-status="scheduled"][data-ts-prelive="ok"]'):
+                    tags=page.select('template[data-ts-stream="main"] iframe')
+                    if not tags:
+                        tags=page.select('iframe[src*="ok.ru/videoembed/"]')
                 m=re.fullmatch(r'https://ok\.ru/videoembed/(\d{8,18})(?:\?.*)?',tags[0].get('src','')) if len(tags)==1 else None
-                if slug not in cache:print('OKWATCH page',slug,len(tags),bool(page.select_one('[data-broadcast-status]')),flush=True)
-                cache[slug]=(now,m[1] if m else (pinned.get(slug) if not page.select_one('[data-broadcast-status]') else None))
+                if slug not in cache:print('OKWATCH page',slug,len(tags),[el.get('data-broadcast-status') for el in page.select('[data-broadcast-status]')][:3],len(page.select('template')),len(page.select('iframe')),flush=True)
+                cache[slug]=(now,m[1] if m else (pinned.get(slug) if not page.select_one('[data-broadcast-status]') or page.select_one('[data-broadcast-status="scheduled"]') else None))
             vid=cache[slug][1]
             if not vid:
                 OK_FEED.pop(slug,None)
