@@ -272,7 +272,19 @@ def watch_ok():
                         tags=page.select('iframe[src*="ok.ru/videoembed/"]')
                 m=re.fullmatch(r'https://ok\.ru/videoembed/(\d{8,18})(?:\?.*)?',tags[0].get('src','')) if len(tags)==1 else None
                 if slug not in cache:print('OKWATCH page',slug,len(tags),[el.get('data-broadcast-status') for el in page.select('[data-broadcast-status]')][:3],len(page.select('template')),len(page.select('iframe')),flush=True)
-                cache[slug]=(now,m[1] if m else (pinned.get(slug) if not page.select_one('[data-broadcast-status]') or page.select_one('[data-broadcast-status="scheduled"]') else None))
+                vid=m[1] if m else None
+                if not vid and page.select_one('[data-broadcast-status="scheduled"][data-ts-prelive="ok"]'):
+                    videos=[]
+                    for script in page.select('script[type="application/ld+json"]'):
+                        try: graph=json.loads(script.string or '{}').get('@graph',[])
+                        except Exception:continue
+                        videos.extend(n for n in graph if n.get('@type')=='VideoObject')
+                    if len(videos)==1:
+                        ref=re.fullmatch(r'https://ok\.ru/videoembed/(\d{8,18})(?:\?.*)?',videos[0].get('embedUrl',''))
+                        if ref:vid=ref[1]
+                if not vid and time.time()<1797714000 and (not page.select_one('[data-broadcast-status]') or page.select_one('[data-broadcast-status="scheduled"]')):
+                    vid=pinned.get(slug)
+                cache[slug]=(now,vid)
             vid=cache[slug][1]
             if not vid:
                 OK_FEED.pop(slug,None)
@@ -283,11 +295,11 @@ def watch_ok():
                 if isinstance(meta,str):meta=json.loads(meta)
                 movie=meta.get('movie',{})
                 if str(movie.get('id'))!=vid:continue
-                owned=str(movie.get('groupId'))=='70000042833613'
+                owned=str(movie.get('groupId')) in ('70000042833613','70000048805837')
                 online=owned and movie.get('isLive') is True and movie.get('status')=='ONLINE' and bool(meta.get('hlsMasterPlaylistUrl') or meta.get('liveDashManifestUrl'))
                 state=(vid,owned,movie.get('status'),online)
                 if seen.get(slug)!=state:
-                    print('OKSTATE',slug,*state,str(movie.get('groupId'))[:18],flush=True)
+                    print('OKSTATE '+slug+' '+str(state)+' '+str(movie.get('groupId'))[:18],flush=True)
                     seen[slug]=state
                 if online:
                     ts=int(time.time())
@@ -329,8 +341,8 @@ def watch_ok():
                     for key in list(OK_FEED):
                         if key not in jobs:OK_FEED.pop(key,None)
                     refresh=tick+20
-                    if not seen or tick-lastlog>300:
-                        print('OKWATCH schedule',len(jobs),flush=True)
+                    if tick-lastlog>300:
+                        print('OKWATCH schedule',len(jobs),'seen',len(seen),flush=True)
                         lastlog=tick
                 list(pool.map(check,jobs.items()))
                 if any(time.time()-v['checked']<20 for v in OK_FEED.values()) and tick>=wake:
