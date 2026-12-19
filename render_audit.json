@@ -2079,5 +2079,51 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/alexandrova_zheng_1912",
+    "recorded_at": "2026-12-19T14:05:47Z",
+    "revision": {
+      "google": "upcoming:80a20ff635b6582e53e99684f72a4b875b2f4bb89fcd417415a4b4a84650fd97",
+      "yandex": "upcoming:613b287e8a30a74958bb2a1b3a907156bd608d067e44765ac709c5d8e2950f4e"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "unavailable",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-19T14:05:47.511288+00:00",
+          "http": 403,
+          "search_index": "unavailable",
+          "reason": "unknown"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T14:05:47.705558+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-19T02:29:58.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
