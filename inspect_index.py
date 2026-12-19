@@ -39,7 +39,23 @@ def google_property_access(prop,headers,request):
         return {'http':200,'permission_level':p if p in ('siteOwner','siteFullUser','siteRestrictedUser','siteUnverifiedUser') else 'unknown'}
     except Exception as exc:return {'error':type(exc).__name__}
 
-def google(url):
+READ_SCOPE='https://www.googleapis.com/auth/webmasters.readonly'
+def readonly_token(raw,post):
+    info=json.loads(raw)
+    fields=('client_id','client_secret','refresh_token')
+    if not isinstance(info,dict) or not all(isinstance(info.get(k),str) and info[k].strip() for k in fields):
+        raise ValueError('invalid inspection configuration')
+    data={k:info[k] for k in fields}
+    data.update(grant_type='refresh_token',scope=READ_SCOPE)
+    response=post('https://oauth2.googleapis.com/token',data=data,timeout=5,allow_redirects=False)
+    if response.status_code!=200:raise PermissionError('refresh failed')
+    body=response.json()
+    if body.get('scope','').split()!=[READ_SCOPE] or body.get('token_type','').lower()!='bearer':
+        raise PermissionError('scope mismatch')
+    if not isinstance(body.get('access_token'),str) or not body['access_token']:raise ValueError('empty token')
+    return body['access_token']
+
+def service_token():
     from google.oauth2.service_account import Credentials
     from google.auth.transport.requests import Request
     info=json.loads(os.environ['GOOGLE_SERVICE_ACCOUNT_JSON'])
@@ -50,9 +66,14 @@ def google(url):
         kw['timeout']=5
         return req(*args,**kw)
     cred.refresh(bounded)
-    headers={'Authorization':'Bearer '+cred.token}
+    return cred.token
+
+def google(url):
+    user='GSC_READONLY_OAUTH_JSON' in os.environ
+    token=readonly_token(os.environ['GSC_READONLY_OAUTH_JSON'],requests.post) if user else service_token()
+    headers={'Authorization':'Bearer '+token}
     attempts=[]
-    for prop in (SITE,'sc-domain:tennis2025.ru'):
+    for prop in ((SITE,) if user else (SITE,'sc-domain:tennis2025.ru')):
         r=requests.post('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',
             json={'inspectionUrl':url,'siteUrl':prop,'languageCode':'en-US'},headers=headers,timeout=5,allow_redirects=False)
         if r.status_code==200:return {'http':200,'property':prop,**google_result(r.json(),url)}
