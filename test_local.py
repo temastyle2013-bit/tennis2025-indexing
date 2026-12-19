@@ -32,3 +32,29 @@ with tempfile.TemporaryDirectory() as d:
  m.scripts=lambda:['raise AssertionError("Google repeated")','print("Errors: 0")']
  assert m.run(url,signal,retry=True)
  assert not json.loads(git('show','main:render_pending.json'))
+
+# Isolated schedule retry tests. No HTTP or writes to Tennis2025.
+class WatchPage:
+ def __init__(self,rows=False,script=False):
+    self.rows=rows;self.script=script
+ def select(self,selector):
+    assert selector=='.ts-match'
+    return [1] if self.rows else []
+ def __str__(self):
+    return 'checkOwnerStart' if self.script else 'challenge'
+base='https://tennis2025.ru/'
+seen=[]
+def fallback(url):
+ seen.append(url)
+ if len(seen)==1:raise ValueError('http503')
+ return WatchPage(rows=True)
+assert m.fetch_watch_schedule(fallback,base,40).rows
+assert seen==[base,base+'?ts-watch=2']
+seen.clear()
+def direct(url):
+ seen.append(url);return WatchPage(script=True)
+assert m.fetch_watch_schedule(direct,base,40).script and seen==[base]
+try:m.fetch_watch_schedule(lambda url:WatchPage(),base,40)
+except ValueError as exc:assert str(exc)=='schedule_markup_missing/schedule_markup_missing'
+else:raise AssertionError('challenge accepted')
+print('Schedule fallback tests passed (no network writes)')
