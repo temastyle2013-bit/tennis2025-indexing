@@ -2842,5 +2842,57 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/efremova_johnson_2012",
+    "recorded_at": "2026-12-19T22:13:06Z",
+    "revision": {
+      "google": null,
+      "yandex": "86af59bdb3975d98f56321f208e18512d36eebcd1c368195c890b44ef3593772"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-19T22:13:05.681454+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T22:12:54.385891+00:00",
+          "http": 200,
+          "samples_checked": 2719,
+          "sample_total": 2719,
+          "sample_cache_age_seconds": 71,
+          "search_index": "not_confirmed"
+        }
+      }
+    ]
   }
 ]
