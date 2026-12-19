@@ -55,7 +55,7 @@ def engine_evidence(engine, stdout, url, exit_code):
 def inspect_search(url):
     try:
         result=subprocess.run([sys.executable,str(ROOT/'inspect_index.py'),url],capture_output=True,text=True,timeout=22,
-            env={k:ENV[k] for k in ('PATH','GOOGLE_SERVICE_ACCOUNT_JSON','YANDEX_OAUTH_TOKEN') if k in ENV})
+            env={k:ENV[k] for k in ('PATH','GOOGLE_SERVICE_ACCOUNT_JSON','YANDEX_OAUTH_TOKEN','GSC_READONLY_OAUTH_JSON') if k in ENV})
         if result.returncode==0:
             data=json.loads(result.stdout)
             if isinstance(data,list) and {i.get('engine') for i in data}=={'google','yandex'}:return data
