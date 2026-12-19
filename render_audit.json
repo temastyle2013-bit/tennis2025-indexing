@@ -2737,7 +2737,59 @@
           "search_index": "not_confirmed"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "checked_at": "2026-12-19T22:20:11Z",
+      "next_check": 1797722399,
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-19T22:20:09.181297+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "different",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "history_mismatch",
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_different"
+          ]
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T22:20:10.783665+00:00",
+          "http": 200,
+          "samples_checked": 2719,
+          "sample_total": 2719,
+          "search_index": "not_confirmed",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_unavailable"
+          ]
+        }
+      ]
+    }
   },
   {
     "url": "https://tennis2025.ru/gulin_tabacco_2012",
@@ -2789,7 +2841,60 @@
           "search_index": "not_confirmed"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "checked_at": "2026-12-19T22:20:20Z",
+      "next_check": 1797722399,
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-19T22:20:19.905129+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "different",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "history_mismatch",
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_different"
+          ]
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T22:20:11.988431+00:00",
+          "http": 200,
+          "samples_checked": 2719,
+          "sample_total": 2719,
+          "sample_cache_age_seconds": 1,
+          "search_index": "not_confirmed",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_unavailable"
+          ]
+        }
+      ]
+    }
   },
   {
     "url": "https://tennis2025.ru/gakhov_weis_2012",
@@ -2841,7 +2946,60 @@
           "search_index": "not_confirmed"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "checked_at": "2026-12-19T22:20:28Z",
+      "next_check": 1797722399,
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-19T22:20:28.781800+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "different",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "history_mismatch",
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_different"
+          ]
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T22:20:21.092526+00:00",
+          "http": 200,
+          "samples_checked": 2719,
+          "sample_total": 2719,
+          "sample_cache_age_seconds": 10,
+          "search_index": "not_confirmed",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_unavailable"
+          ]
+        }
+      ]
+    }
   },
   {
     "url": "https://tennis2025.ru/efremova_johnson_2012",
@@ -2893,7 +3051,60 @@
           "search_index": "not_confirmed"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "checked_at": "2026-12-19T22:20:37Z",
+      "next_check": 1797722399,
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-19T22:20:37.739550+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "different",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "history_mismatch",
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_different"
+          ]
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T22:20:29.980339+00:00",
+          "http": 200,
+          "samples_checked": 2719,
+          "sample_total": 2719,
+          "sample_cache_age_seconds": 19,
+          "search_index": "not_confirmed",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_unavailable"
+          ]
+        }
+      ]
+    }
   },
   {
     "url": "https://tennis2025.ru/alexandrova_garland_2012",
