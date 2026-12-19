@@ -1631,5 +1631,49 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/sharipov_trotter_1912",
+    "recorded_at": "2026-12-19T13:50:21Z",
+    "revision": {
+      "google": "ended:25dee4c45a1f78d81def474ceb51c68f4437b3dd7ad23597b698790e326e1952",
+      "yandex": "ended:86174b6e3d9f6f3f6948d79fa1f0d1206fc5452e479a3a1ec2cffb2e02bf4b7f"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "unavailable",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-19T13:50:21.011843+00:00",
+          "http": 403,
+          "search_index": "unavailable",
+          "reason": "unknown"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T13:50:20.839521+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-19T01:10:41.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
