@@ -112,8 +112,30 @@ def service_token():
     return cred.token
 
 def google(url):
-    user='GSC_READONLY_OAUTH_JSON' in os.environ
-    token=readonly_token(os.environ['GSC_READONLY_OAUTH_JSON'],requests.post) if user else service_token()
+    # A rejected user grant must not suppress the independent read-only account.
+    failure=None
+    if 'GSC_READONLY_OAUTH_JSON' in os.environ:
+        try:
+            token=readonly_token(os.environ['GSC_READONLY_OAUTH_JSON'],requests.post)
+        except OAuthConfigError as exc:
+            failure='oauth_config_'+str(exc)
+        except (PermissionError,ValueError,requests.RequestException) as exc:
+            failure=type(exc).__name__
+        else:
+            result=inspect_google(url,token,True)
+            if result.get('http')!=401:
+                return dict(result,auth_source='user_readonly')
+            failure='user_http_401'
+    if 'GOOGLE_SERVICE_ACCOUNT_JSON' not in os.environ:
+        return {'search_index':'unavailable','reason':failure or 'service_missing'}
+    try:
+        result=inspect_google(url,service_token(),False)
+    except Exception as exc:
+        result={'search_index':'unavailable','reason':type(exc).__name__}
+    if failure:result['primary_error']=failure
+    return dict(result,auth_source='service_readonly')
+
+def inspect_google(url,token,user):
     headers={'Authorization':'Bearer '+token}
     attempts=[]
     for prop in ((SITE,) if user else (SITE,'sc-domain:tennis2025.ru')):
