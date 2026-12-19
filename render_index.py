@@ -529,7 +529,7 @@ def cycle_read():
     base='https://tennis2025.ru/'
     zone=timezone(timedelta(hours=3))
     def get(url):
-        selector='.ts-match' if url in (base,base+'en') else '[data-broadcast-status]'
+        selector='.ts-match' if url in (base,base+'en') else '[data-broadcast-status],section[data-ts-ok-live]'
         for target in (url,url+'?ts-watch='+str(int(time.time())//20)):
             r=requests.get(target,timeout=(3,6),allow_redirects=False,headers={'Cache-Control':'no-cache','User-Agent':'Tennis2025-public-verification/1.0'})
             if r.status_code!=200:continue
@@ -565,7 +565,7 @@ def cycle_read():
         url=base+slug
         try:
             page=get(url)
-            section=page.select_one('[data-broadcast-status]')
+            section=page.select_one('[data-broadcast-status],section[data-ts-ok-live]')
             nodes=[]
             for tag in page.select('script[type="application/ld+json"]'):
                 doc=json.loads(tag.string or '')
@@ -579,7 +579,7 @@ def cycle_read():
                 def handle_starttag(self,tag,attrs):
                     if tag=='iframe' and dict(attrs).get('src'):frames.add(dict(attrs)['src'])
             Frames().feed(page._ts_raw)
-            result=dict(frames=len(frames),marker=section.get('data-broadcast-status'),ru=len(ru[slug]),en=len(en.get(slug,[])),
+            result=dict(frames=len(frames),marker=section.get('data-broadcast-status') or ('live_start' if section.get('data-ts-ok-live') and any('/videoembed/'+section['data-ts-ok-live']+'?' in src for src in frames) else 'unknown'),ru=len(ru[slug]),en=len(en.get(slug,[])),
                 clocks=ru[slug]==en.get(slug) and ru[slug][0]==datetime.fromisoformat(events[0]['startDate']),
                 dates=cycle_dates(events,videos,times),videos=len(videos),
                 embeds=bool(videos) and all(v.get('embedUrl') in frames for v in videos),
