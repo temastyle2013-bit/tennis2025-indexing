@@ -1454,7 +1454,39 @@
           "source": "in_search_samples"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "checked_at": "2026-12-19T13:57:13Z",
+      "next_check": 1797692225,
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-19T13:57:13.248437+00:00",
+          "http": 403,
+          "search_index": "unavailable",
+          "reason": "unknown",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T13:57:13.245584+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-19T02:29:57.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        }
+      ]
+    }
   },
   {
     "url": "https://tennis2025.ru/egorova_efremova_1912",
@@ -1542,7 +1574,39 @@
           "source": "in_search_samples"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "checked_at": "2026-12-19T13:57:22Z",
+      "next_check": 1797692225,
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-19T13:57:22.440962+00:00",
+          "http": 403,
+          "search_index": "unavailable",
+          "reason": "unknown",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T13:57:22.240232+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-19T02:24:50.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        }
+      ]
+    }
   },
   {
     "url": "https://tennis2025.ru/alexandrova_zheng_1912",
@@ -1674,7 +1738,39 @@
           "source": "in_search_samples"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "checked_at": "2026-12-19T13:57:10Z",
+      "next_check": 1797692225,
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-19T13:57:09.539692+00:00",
+          "http": 403,
+          "search_index": "unavailable",
+          "reason": "unknown",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T13:57:08.941263+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-19T01:10:41.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        }
+      ]
+    }
   },
   {
     "url": "https://tennis2025.ru/egorova_efremova_1912",
@@ -1720,6 +1816,38 @@
           "source": "in_search_samples"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "checked_at": "2026-12-19T13:57:16Z",
+      "next_check": 1797692225,
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-19T13:57:16.446779+00:00",
+          "http": 403,
+          "search_index": "unavailable",
+          "reason": "unknown",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T13:57:16.459119+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-19T02:29:56.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        }
+      ]
+    }
   }
 ]
