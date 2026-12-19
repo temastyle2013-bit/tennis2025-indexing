@@ -37,6 +37,38 @@
           "last_crawl": "2026-12-19T01:10:41.000+03:00"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "checked_at": "2026-12-19T09:28:15Z",
+      "next_check": 1797676087,
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-19T09:28:14.537282+00:00",
+          "http": 403,
+          "search_index": "unavailable",
+          "reason": "unknown",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T09:28:14.436746+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-19T01:10:41.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        }
+      ]
+    }
   }
 ]
