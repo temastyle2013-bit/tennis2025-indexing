@@ -67,10 +67,76 @@ def append_audit(work,url,records):
     history=json.loads(path.read_text()) if path.exists() else []
     if not isinstance(history,list):
         raise ValueError("Invalid index audit")
-    history.append({"url":url,"recorded_at":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"engines":records})
+    history.append({"url":url,"recorded_at":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"revision":revision_state(work,url),"engines":records})
     path.write_text(json.dumps(history[-400:],ensure_ascii=False,indent=2)+"\n")
 
-def run(url, accepted=None, retry=False):
+def revision_state(work,url):
+    google=json.loads((work/FILES[0]).read_text()).get('pages',{}).get(url)
+    yandex=json.loads((work/FILES[1]).read_text()).get(url)
+    return {'google':google,'yandex':yandex}
+
+def followup_result(evidence, row, current):
+    # An indexed older copy is NOT verification of a new publication.
+    from datetime import datetime
+    result=dict(evidence)
+    engine=evidence['engine']
+    try:
+        crawl=datetime.fromisoformat(evidence['last_crawl'].replace('Z','+00:00'))
+        minimum=datetime.fromisoformat(row['recorded_at'].replace('Z','+00:00'))
+        fresh=crawl>=minimum
+    except (KeyError,TypeError,ValueError):
+        fresh=False
+    bound=bool(row.get('revision',{}).get(engine)) and row['revision'].get(engine)==current.get(engine)
+    result['crawl_is_fresh']=fresh
+    result['revision_history_matches']=bound
+    result['canonical_status']='confirmed' if evidence.get('canonical_matches') is True else 'different' if evidence.get('canonical_matches') is False else 'unavailable'
+    result['current_revision_status']='confirmed' if fresh and bound and evidence.get('search_index')=='confirmed' and result['canonical_status']=='confirmed' else 'pending'
+    return result
+
+def current_rows(history):
+    latest={}
+    for row in history:
+        if re.fullmatch(r"https://tennis2025\.ru/[a-z0-9_-]{1,120}",row.get('url','')):
+            latest[row['url']]=row
+    return list(latest.values())
+
+def followup_pass(work,git):
+    # Durable read-only queue: latest event per URL, never the submission queue.
+    # Store only observations in the existing audit journal. No URL submission or page writes.
+    path=work/'render_audit.json'
+    if not path.exists():return
+    history=json.loads(path.read_text())
+    now=time.time()
+    due=[]
+    for row in current_rows(history):
+        previous=row.get('inspection_followup',{})
+        if previous.get('complete') or previous.get('next_check',0)>now:continue
+        due.append(row)
+    if not due:return
+    for row in sorted(due,key=lambda x:x.get('inspection_followup',{}).get('next_check',0))[:4]:
+        url=row['url']
+        current=revision_state(work,url)
+        results=[followup_result(item,row,current) for item in inspect_search(url)]
+        complete=len(results)==2 and all(x['current_revision_status']=='confirmed' for x in results)
+        row['inspection_followup']={'mode':'read_only','checked_at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'next_check':int(now+3600),'complete':complete,'engines':results}
+        print('INDEX_READ_ONLY',url,json.dumps(row['inspection_followup'],ensure_ascii=False),flush=True)
+    path.write_text(json.dumps(history,ensure_ascii=False,indent=2)+'\n')
+    git('add','--',path.name)
+    if git('diff','--cached','--name-only'):
+        git('-c','user.name=Tennis2025','-c','user.email=bot@users.noreply.github.com','commit','-m','Record read-only index inspection follow-up')
+        git('push','origin','HEAD:main')
+
+def watch_inspection():
+    # Use existing Render service, not ChatGPT or Actions scheduling.
+    time.sleep(10)
+    while True:
+        try:
+            if enabled():run(None,read_only=True)
+        except Exception as exc:
+            print('INDEX_READ_ONLY pending',type(exc).__name__,flush=True)
+        time.sleep(900)
+
+def run(url, accepted=None, retry=False, read_only=False):
     with LOCK, tempfile.TemporaryDirectory() as tmp:
         base={"PATH":ENV["PATH"],"HOME":tmp,"LANG":"C.UTF-8"}
         ask=Path(tmp)/"ask"
@@ -85,6 +151,8 @@ def run(url, accepted=None, retry=False):
         for name in FILES[:2]:
             if not isinstance(json.loads((work/name).read_text()),dict):
                 raise ValueError()
+        if read_only:
+            return followup_pass(work,git)
         if url is None:
             print("INDEX_AUTH_V1 git_history ok",flush=True)
             git("push","--dry-run","origin","HEAD:refs/heads/render-index-probe")
@@ -99,7 +167,7 @@ def run(url, accepted=None, retry=False):
             if git("diff","--cached","--name-only"):
                 git("-c","user.name=Tennis2025","-c","user.email=bot@users.noreply.github.com","commit","-m","Record indexing event and state")
                 git("push","origin","HEAD:main")
-        if queue.get(url)=="inflight":
+        if queue.get(url)=="inflight" or (accepted and not retry and url in queue):
             raise RuntimeError("Review previous unconfirmed run")
         if retry and url not in queue:
             return True
@@ -233,10 +301,7 @@ class Handler(BaseHTTPRequestHandler):
             def process():
                 try:
                     if run(url,accepted): return
-                    for delay in (30,120,300):
-                        time.sleep(delay)
-                        if run(url,accepted,retry=True): return
-                    print("Retry needed",url,flush=True)
+                    print("Review delivery; no automatic repeat",url,flush=True)
                 except Exception:
                     print("Review delivery",url,flush=True)
             threading.Thread(target=process,daemon=False).start()
@@ -437,5 +502,6 @@ if __name__=="__main__":
     else:
         threading.Thread(target=preflight,daemon=True).start()
         threading.Thread(target=watch_ok,daemon=True).start()
+        threading.Thread(target=watch_inspection,daemon=True).start()
         ThreadingHTTPServer(("0.0.0.0",int(ENV.get("PORT","10000"))),Handler).serve_forever()
 
