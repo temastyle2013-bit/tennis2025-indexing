@@ -3416,5 +3416,58 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/alexandrova_garland_2012",
+    "recorded_at": "2026-12-19T23:43:01Z",
+    "revision": {
+      "google": "upcoming:72e152aa0b4305b7305002168074e8be13d4dd5d2ce048894d2f100f3dc617cf",
+      "yandex": "upcoming:9386632e828e0e521e6ce522c9184371a70eccbd1b93810e7b855ccf10909944"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-19T23:42:56.584261+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T23:43:01.089438+00:00",
+          "http": 200,
+          "samples_checked": 2723,
+          "sample_total": 2723,
+          "search_index": "not_confirmed"
+        }
+      }
+    ]
   }
 ]
