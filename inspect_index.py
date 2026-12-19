@@ -13,6 +13,7 @@ def google_result(doc,url):
     verdict=a.get('verdict')
     return {'search_index':'confirmed' if verdict=='PASS' and a.get('googleCanonical')==url else 'not_confirmed',
             'verdict':verdict,'canonical_matches':a.get('googleCanonical')==url,
+            'google_canonical':a.get('googleCanonical'),'user_canonical':a.get('userCanonical'),
             'last_crawl':a.get('lastCrawlTime'),'indexing_state':a.get('indexingState'),'fetch_state':a.get('pageFetchState')}
 def google(url):
     from google.oauth2.service_account import Credentials
@@ -40,7 +41,7 @@ def google(url):
 def yandex_result(samples,url):
     for item in samples:
         if item.get('url')==url:
-            return {'search_index':'confirmed','last_crawl':item.get('last_access')}
+            return {'search_index':'confirmed','last_crawl':item.get('last_access'),'exact_url_in_search':True,'source':'in_search_samples'}
     return {'search_index':'not_confirmed'}
 def yandex(url):
     # Share a short-lived list of public indexed URLs across separate event processes.
@@ -57,7 +58,24 @@ def yandex(url):
     r=requests.get(base,headers=h,timeout=5,allow_redirects=False)
     if r.status_code!=200:return {'http':r.status_code,'search_index':'unavailable'}
     uid=int(r.json()['user_id'])
-    endpoint=f'{base}/{uid}/hosts/https:tennis2025.ru:443/search-urls/in-search/samples'
+    host=f'{base}/{uid}/hosts/https:tennis2025.ru:443'
+    # Read existing important URLs only; never add tracking entries or request recrawl.
+    try:
+        important=requests.get(host+'/important-urls',headers=h,timeout=4,allow_redirects=False)
+        if important.status_code==200:
+            for item in important.json().get('urls',[]):
+                if item.get('url')!=url:continue
+                status=item.get('search_status') or {}
+                if not isinstance(status.get('searchable'),bool):break
+                target=status.get('target_url')
+                result={'http':200,'source':'important_urls','search_index':'confirmed' if status['searchable'] else 'not_confirmed',
+                        'last_crawl':status.get('last_access'),'robot_last_access':(item.get('indexing_status') or {}).get('access_date'),
+                        'excluded_url_status':status.get('excluded_url_status'),'canonical_target':target}
+                if target:result['canonical_matches']=target==url
+                elif status.get('excluded_url_status') in ('NOT_CANONICAL','DUPLICATE','NOT_MAIN_MIRROR'):result['canonical_matches']=False
+                return result
+    except (requests.RequestException,ValueError,TypeError):pass
+    endpoint=host+'/search-urls/in-search/samples'
     def page(offset):
         r=requests.get(endpoint,headers=h,params={'offset':offset,'limit':100},timeout=5,allow_redirects=False)
         return r.status_code,r.json() if r.status_code==200 else {}
