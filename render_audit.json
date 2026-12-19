@@ -234,7 +234,7 @@
       "video_index": "pending",
       "observation": {
         "mode": "read_only",
-        "checked_at": "2026-12-19T10:00:08Z",
+        "checked_at": "2026-12-19T10:15:15Z",
         "status": "pending",
         "http": 200,
         "sitemap_lastmod": null,
@@ -257,7 +257,7 @@
     "inspection_followup": {
       "mode": "read_only",
       "checked_at": "2026-12-19T09:43:57Z",
-      "next_check": 1797675308,
+      "next_check": 1797676215,
       "complete": false,
       "engines": [
         {
@@ -436,7 +436,7 @@
       "video_index": "pending",
       "observation": {
         "mode": "read_only",
-        "checked_at": "2026-12-19T10:00:09Z",
+        "checked_at": "2026-12-19T10:15:16Z",
         "status": "pending",
         "http": 200,
         "sitemap_lastmod": null,
@@ -459,7 +459,7 @@
     "inspection_followup": {
       "mode": "read_only",
       "checked_at": "2026-12-19T09:44:02Z",
-      "next_check": 1797675308,
+      "next_check": 1797676215,
       "complete": false,
       "engines": [
         {
@@ -1042,7 +1042,7 @@
       "video_index": "pending",
       "observation": {
         "mode": "read_only",
-        "checked_at": "2026-12-19T09:45:01Z",
+        "checked_at": "2026-12-19T10:15:15Z",
         "status": "pending",
         "http": 200,
         "sitemap_lastmod": null,
@@ -1065,7 +1065,7 @@
     "inspection_followup": {
       "mode": "read_only",
       "complete": false,
-      "next_check": 0,
+      "next_check": 1797676215,
       "engines": []
     },
     "google_access_observation": {
@@ -1323,7 +1323,7 @@
       "video_index": "pending",
       "observation": {
         "mode": "read_only",
-        "checked_at": "2026-12-19T09:45:02Z",
+        "checked_at": "2026-12-19T10:15:15Z",
         "status": "pending",
         "http": 200,
         "sitemap_lastmod": null,
@@ -1346,7 +1346,7 @@
     "inspection_followup": {
       "mode": "read_only",
       "complete": false,
-      "next_check": 0,
+      "next_check": 1797676215,
       "engines": []
     },
     "google_access_observation": {
