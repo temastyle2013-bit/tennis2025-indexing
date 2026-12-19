@@ -112,3 +112,22 @@ with tempfile.TemporaryDirectory() as d:
  (p/m.FILES[1]).write_text(json.dumps({url:'yandex-current'}))
  assert m.revision_state(p,url)=={'google':'google-current','yandex':'yandex-current'}
 print('Both real history structures verified')
+
+from inspect_index import readonly_token, READ_SCOPE
+def test_gsc():
+    raw=json.dumps(dict(client_id='sample',client_secret='sample',refresh_token='sample'))
+    class Reply:
+        status_code=200
+        def json(self):return dict(scope=scope,access_token='fixture',token_type='Bearer')
+    def post(url,**kw):
+        assert url=='https://oauth2.googleapis.com/token' and not kw['allow_redirects']
+        assert kw['data']['scope']==READ_SCOPE
+        return Reply()
+    scope=READ_SCOPE
+    assert readonly_token(raw,post)=='fixture'
+    for scope in ['',READ_SCOPE+' extra','https://www.googleapis.com/auth/webmasters']:
+        try:readonly_token(raw,post)
+        except PermissionError:continue
+        raise AssertionError('unsafe scope')
+test_gsc()
+print('GSC restricted OAuth tests passed')
