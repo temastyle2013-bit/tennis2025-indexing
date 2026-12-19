@@ -2550,6 +2550,37 @@
           "source": "in_search_samples"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "checked_at": "2026-12-19T19:09:22Z",
+      "next_check": 1797710959,
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-19T19:09:21.164110+00:00",
+          "search_index": "unavailable",
+          "reason": "oauth_config_invalid_grant",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-19T19:09:22.767320+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-19T16:50:34.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending"
+        }
+      ]
+    }
   }
 ]
