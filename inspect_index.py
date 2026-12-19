@@ -1,5 +1,6 @@
 """Read-only inspection; no recrawl submissions and no site mutations."""
-import json, os, re, sys
+import json, os, re, sys, tempfile, time
+from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import requests
@@ -30,14 +31,28 @@ def google(url):
             json={'inspectionUrl':url,'siteUrl':prop,'languageCode':'en-US'},headers=headers,timeout=5,allow_redirects=False)
         if r.status_code==200:return {'http':200,**google_result(r.json(),url)}
         if r.status_code not in (403,404):break
-    return {'http':r.status_code,'search_index':'unavailable'}
+    reason='unknown'
+    try:
+        reasons=[x.get('reason') for x in r.json().get('error',{}).get('details',[]) if isinstance(x,dict)]
+        reason=next((x for x in reasons if isinstance(x,str) and re.fullmatch('[A-Z_]{1,80}',x)), 'unknown')
+    except Exception:pass
+    return {'http':r.status_code,'search_index':'unavailable','reason':reason}
 def yandex_result(samples,url):
     for item in samples:
         if item.get('url')==url:
             return {'search_index':'confirmed','last_crawl':item.get('last_access')}
     return {'search_index':'not_confirmed'}
 def yandex(url):
-    base='https://api.webmaster.yandex.net/v4/user'
+    # Share a short-lived list of public indexed URLs across separate event processes.
+    # No tokens or response headers are stored. Cache is not evidence of absence.
+    cache=Path(tempfile.gettempdir())/'ts-yandex-search-samples-v1.json'
+    try:
+        saved=json.loads(cache.read_text())
+        if 0<=time.time()-saved['at']<120:
+            return {'http':200,'samples_checked':len(saved['items']),'sample_total':saved['count'],
+                    'sample_cache_age_seconds':int(time.time()-saved['at']),**yandex_result(saved['items'],url)}
+    except Exception:pass
+    base='https://api.webmaster.yandex.net/v4/user' 
     h={'Authorization':'OAuth '+os.environ['YANDEX_OAUTH_TOKEN']}
     r=requests.get(base,headers=h,timeout=5,allow_redirects=False)
     if r.status_code!=200:return {'http':r.status_code,'search_index':'unavailable'}
@@ -52,10 +67,17 @@ def yandex(url):
     items=first['samples']
     result=yandex_result(items,url)
     if result['search_index']=='confirmed':return {'http':200,**result}
-    offsets=list(range(100,min(count,1000),100))
-    with ThreadPoolExecutor(5) as pool:
+    offsets=list(range(100,min(count,3000),100))
+    with ThreadPoolExecutor(10) as pool:
         for status,doc in pool.map(page,offsets):
             if status==200:items.extend(doc['samples'])
+    try:
+        items=[{'url':x.get('url'),'last_access':x.get('last_access')} for x in items if isinstance(x,dict)]
+        with tempfile.NamedTemporaryFile(mode='w',dir=cache.parent,delete=False) as f:
+            json.dump({'at':time.time(),'count':count,'items':items},f)
+            tmp=f.name
+        os.replace(tmp,cache)
+    except Exception:pass
     # Samples are positive evidence only; even a full returned list can't prove absence.
     return {'http':200,'samples_checked':len(items),'sample_total':count,**yandex_result(items,url)}
 def inspect(url):
