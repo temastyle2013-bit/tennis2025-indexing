@@ -456,6 +456,10 @@ def main():
             ).encode("utf-8")
         ).hexdigest()
 
+        # Rendered video URLs can change without changes to the static graph.
+        sync = page.find("script", id="ts-video-url-sync-v1")
+        if sync and sync.string and "v.embedUrl" in sync.string:
+            fingerprint = hashlib.sha256((fingerprint + "\n" + sync.string.strip()).encode("utf-8")).hexdigest()
         if status != "live":
             fingerprint = status + ":" + fingerprint
         if state["pages"].get(url) == fingerprint:
