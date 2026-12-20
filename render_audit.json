@@ -2548,13 +2548,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-20T13:54:52Z",
-      "next_check": 1797778462,
+      "checked_at": "2026-12-20T15:27:57Z",
+      "next_check": 1797784067,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-20T13:54:52.341724+00:00",
+          "checked_at": "2026-12-20T15:27:56.879449+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -2577,7 +2577,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-20T13:54:46.422157+00:00",
+          "checked_at": "2026-12-20T15:27:50.695929+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-19T19:36:22.000+03:00",
@@ -4017,13 +4017,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-20T14:10:17Z",
-      "next_check": 1797779407,
+      "checked_at": "2026-12-20T15:28:07Z",
+      "next_check": 1797784067,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-20T14:10:17.441140+00:00",
+          "checked_at": "2026-12-20T15:28:07.589212+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -4046,7 +4046,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-20T14:10:11.284378+00:00",
+          "checked_at": "2026-12-20T15:28:00.919741+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-20T07:19:28.000+03:00",
@@ -5364,13 +5364,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-20T14:25:03Z",
-      "next_check": 1797780286,
+      "checked_at": "2026-12-20T15:28:18Z",
+      "next_check": 1797784067,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-20T14:25:02.317969+00:00",
+          "checked_at": "2026-12-20T15:28:18.495798+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -5378,34 +5378,31 @@
           "canonical_matches": true,
           "google_canonical": "https://tennis2025.ru/sharipov_moriya_2012",
           "user_canonical": "https://tennis2025.ru/sharipov_moriya_2012",
-          "last_crawl": "2026-12-20T06:59:59Z",
+          "last_crawl": "2026-12-20T14:25:43Z",
           "indexing_state": "INDEXING_ALLOWED",
           "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
           "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ]
+          "current_revision_status": "confirmed",
+          "pending_reasons": []
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-20T14:24:54.818130+00:00",
+          "checked_at": "2026-12-20T15:28:12.404356+00:00",
           "http": 200,
           "search_index": "confirmed",
-          "last_crawl": "2026-12-20T07:16:07.000+03:00",
+          "last_crawl": "2026-12-20T17:24:22.000+03:00",
           "exact_url_in_search": true,
           "source": "in_search_samples",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
           "canonical_status": "unavailable",
           "current_revision_status": "pending",
           "pending_reasons": [
-            "crawl_before_event",
             "canonical_unavailable"
           ]
         }
