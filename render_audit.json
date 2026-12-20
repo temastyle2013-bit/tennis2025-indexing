@@ -5464,13 +5464,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-20T14:56:52Z",
-      "next_check": 1797782183,
+      "checked_at": "2026-12-20T15:58:53Z",
+      "next_check": 1797785903,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-20T14:56:52.571785+00:00",
+          "checked_at": "2026-12-20T15:58:53.108479+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -5494,7 +5494,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-20T14:56:46.299341+00:00",
+          "checked_at": "2026-12-20T15:58:47.093905+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-20T16:38:47.000+03:00",
@@ -5568,13 +5568,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-20T14:56:43Z",
-      "next_check": 1797782183,
+      "checked_at": "2026-12-20T15:58:43Z",
+      "next_check": 1797785903,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-20T14:56:42.775992+00:00",
+          "checked_at": "2026-12-20T15:58:43.442985+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -5598,7 +5598,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-20T14:56:36.504110+00:00",
+          "checked_at": "2026-12-20T15:58:37.311358+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-20T16:50:23.000+03:00",
@@ -5724,13 +5724,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-20T14:56:33Z",
-      "next_check": 1797782183,
+      "checked_at": "2026-12-20T15:58:33Z",
+      "next_check": 1797785903,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-20T14:56:33.392175+00:00",
+          "checked_at": "2026-12-20T15:58:33.353778+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -5753,7 +5753,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-20T14:56:27.338565+00:00",
+          "checked_at": "2026-12-20T15:58:26.969184+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-20T16:09:14.000+03:00",
@@ -5827,13 +5827,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-20T14:57:02Z",
-      "next_check": 1797782183,
+      "checked_at": "2026-12-20T15:59:03Z",
+      "next_check": 1797785903,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-20T14:57:01.938964+00:00",
+          "checked_at": "2026-12-20T15:59:02.834030+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -5857,19 +5857,18 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-20T14:56:55.912642+00:00",
+          "checked_at": "2026-12-20T15:58:56.522051+00:00",
           "http": 200,
           "search_index": "confirmed",
-          "last_crawl": "2026-12-20T03:47:23.000+03:00",
+          "last_crawl": "2026-12-20T18:29:42.000+03:00",
           "exact_url_in_search": true,
           "source": "in_search_samples",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
           "canonical_status": "unavailable",
           "current_revision_status": "pending",
           "pending_reasons": [
-            "crawl_before_event",
             "canonical_unavailable"
           ]
         }
