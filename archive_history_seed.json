@@ -1,0 +1,7 @@
+[
+  {"channel":"google","url":"https://tennis2025.ru/gulin_tabacco_2012","fingerprint":"ended:d97aedeb1dde4285424b3c0178994a0109102f3a9ebc04ad9085386bcc7e9ef0","evidence":"Google API 200, audit run 50627884765, committed state 2840f96b71876d8e1fbea010b3acda2274e1427b"},
+  {"channel":"google","url":"https://tennis2025.ru/gulin_tabacco_2012","fingerprint":"ended:c0aeed39a63b290c21c182727c28ccdada3a170c96aad25a018a9cddd5dc0a8a","evidence":"render_audit.json 2026-12-20T13:08:42Z, HTTP 200"},
+  {"channel":"google","url":"https://tennis2025.ru/gulin_tabacco_2012","fingerprint":"ended:6f470f22d70c8990215bd49084a06b3ab56368e4ed10a1821ac8ea0ec8b730bd","evidence":"render_audit.json 2026-12-20T14:27:27Z, HTTP 200"},
+  {"channel":"yandex","url":"https://tennis2025.ru/gulin_tabacco_2012","fingerprint":"ended:25dc96d2d4b9c29119df83dd1086f6837469ea4b0ca5a6e33d1c8ce0f7e2a6a7","evidence":"render_audit.json 2026-12-20T13:08:42Z, HTTP 202"},
+  {"channel":"yandex","url":"https://tennis2025.ru/gulin_tabacco_2012","fingerprint":"ended:c293612216132d63a1cc136005ae355899800bde90aa82eac5e23542440bf77e","evidence":"render_audit.json 2026-12-20T14:27:27Z, HTTP 202"}
+]

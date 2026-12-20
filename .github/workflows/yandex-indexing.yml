@@ -60,6 +60,7 @@ jobs:
           from urllib.parse import urljoin, urlparse
           from requests.adapters import HTTPAdapter
           from urllib3.util.retry import Retry
+          from archive_history import remember, repeat, seed_yandex, seed_from_evidence, is_ended
 
           BASE = "https://tennis2025.ru"
           API = "https://api.webmaster.yandex.net/v4"
@@ -87,6 +88,10 @@ jobs:
                   state = json.load(f)
           except FileNotFoundError:
               state = {}
+          seed_yandex(state)
+          for channel in ("yandex", "indexnow"):
+              for warning in seed_from_evidence(state, channel):
+                  print("::warning::Archive seed:", warning)
 
           def save():
               with open(STATE + ".tmp", "w", encoding="utf-8") as f:
@@ -399,12 +404,15 @@ jobs:
                   if state.get(url) == fingerprint:
                       skipped += 1
                       continue
-                  if (rank == 3 and state.get(url, "").startswith("ended:")
-                          and (url, fingerprint) in recent_archives()):
-                      print("Skipped previously accepted archive version:", url)
-                      archive_repeats += 1
-                      skipped += 1
-                      continue
+                  if rank == 3 and is_ended(state.get(url)):
+                      if not repeat(state, "yandex", url, state.get(url), fingerprint):
+                          for old_url, old_fp in recent_archives():
+                              remember(state, "yandex", old_url, old_fp)
+                      if repeat(state, "yandex", url, state.get(url), fingerprint):
+                          print("Skipped previously accepted archive version:", url)
+                          archive_repeats += 1
+                          skipped += 1
+                          continue
                   pending.append((rank, url, fingerprint))
               except requests.RequestException as e:
                   print("Request error:", url, str(e))
@@ -415,7 +423,9 @@ jobs:
           pending.sort(key=lambda item: item[0])
           # IndexNow is optional and only handles changes outside the recrawl quota.
           overflow = pending[max(0, remaining):]
-          batch = [(u, fp) for _, u, fp in overflow if state.get("indexnow:" + u) != fp]
+          batch = [(u, fp) for _, u, fp in overflow
+                   if state.get("indexnow:" + u) != fp
+                   and not repeat(state, "indexnow", u, state.get("indexnow:" + u), fp)]
           if enable_indexnow and batch:
               key_url = BASE + "/" + key + ".txt"
               try:
@@ -430,6 +440,7 @@ jobs:
                       if answer.status_code == 200:
                           for u, fp in batch:
                               state["indexnow:" + u] = fp
+                              remember(state, "indexnow", u, fp)
                           save()
                       elif answer.status_code == 202:
                           print("IndexNow awaiting key verification")
@@ -454,6 +465,7 @@ jobs:
                       response = result.json()
                       remaining = min(remaining - 1, int(response.get("quota_remainder", remaining - 1)))
                       state[url] = fingerprint
+                      remember(state, "yandex", url, fingerprint)
                       save()
                       sent += 1
                       print("Task ID:", response.get("task_id"))
