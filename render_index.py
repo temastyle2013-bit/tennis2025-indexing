@@ -126,7 +126,10 @@ def public_watch_html(html, expected):
     canonical=page.select_one('link[rel="canonical"]')
     host=section.select_one('[data-ts-watch="primary"]') if section else None
     heading=section.select_one('h1') if section else None
-    template=host.find('template',attrs={'data-ts-stream':'main'}) if host else None
+    templates=host.select('template[data-ts-stream="main"],template[data-ts-stream="1"]') if host else []
+    template=templates[0] if len(templates)==1 else None
+    views=host.select('[data-ts-view="main"],[data-ts-view="1"]') if host else []
+    paired=template and len(views)==1 and views[0]['data-ts-view']==template['data-ts-stream']
     player=BeautifulSoup(template.decode_contents(),'html.parser').find('iframe') if template else None
     style=page.select_one('style#ts-watch-prominence')
     geo=page.select_one('script#ts-geo-v1')
@@ -139,7 +142,7 @@ def public_watch_html(html, expected):
         'canonical': bool(canonical and canonical.get('href')==expected['canonical']),
         'marker': bool(section and section.get('data-broadcast-status')==expected['marker']),
         'graph_exact': expected['graph'] in graphs,
-        'player_primary': bool(host and heading and heading.find_next_sibling() is host and host.select_one('[data-ts-view="main"]')),
+        'player_primary': bool(host and heading and heading.find_next_sibling() is host and paired),
         'embed_preserved': bool(player and player.get('src')==expected['main_embed'] and player.get('width') and player.get('height')),
         'reserved_view': bool(style and '56.25%' in style.get_text()),
         'geo_preserved': bool(geo and (geo.string or '').replace('\\r\\n','\\n')==expected['geo'].replace('\\r\\n','\\n')),
@@ -245,7 +248,7 @@ def followup_pass(work,git):
         if row.get('public_watch'):
             row['public_watch']['observation']=public_watch_read(row,sitemap)
             if row['public_watch']['observation']['status']=='pending':
-                row['inspection_followup']['next_check']=int(now+900)
+                row.setdefault('inspection_followup',{})['next_check']=int(now+900)
                 print('PUBLIC_WATCH_READ_ONLY',url,'pending',flush=True)
                 continue
         current=revision_state(work,url)
@@ -854,6 +857,13 @@ if __name__=="__main__":
         d["issue"]["body"]+="?bad"
         assert not event(d)
         test_watch_binding()
+        for key in ('1','main'):
+            fixture=f'<section data-broadcast-status="ended"><h1>x</h1><div data-ts-watch="primary"><template data-ts-stream="{key}"><iframe width="560" height="315" src="x"></iframe></template><div data-ts-view="{key}"></div></div></section>'
+            expected=dict(marker='ended',main_embed='x',visible_dates=[],graph={},geo='',canonical='',cover='')
+            checks=public_watch_html(fixture,expected)
+            assert checks['player_primary'] and checks['embed_preserved']
+            assert not public_watch_html(fixture.replace('data-ts-view=', 'wrong='),expected)['player_primary']
+        print('Primary player label tests passed')
         sample={'oid':-25,'vid':35,'live':2,'hls':'https://example.org/live'}
         assert vk_online(json.dumps(sample),'-25','35')
         assert not vk_online(json.dumps(sample),'-25','36')
