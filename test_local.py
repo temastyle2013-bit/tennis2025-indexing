@@ -136,25 +136,17 @@ print('GSC restricted OAuth tests passed')
 sp.run([m.sys.executable, "-m", "unittest", "test_archive_history"], check=True, cwd=m.ROOT)
 print("Archive history tests passed")
 
-def test_metadata():
-    from unittest.mock import Mock
-    a,b,c=['https://tennis2025.ru/'+v for v in 'abc']
-    def row(url,fp,code):
-        return dict(url=url,revision=dict(google=fp),engines=[dict(engine='google',api_acceptance='confirmed',http=[code])])
-    with tempfile.TemporaryDirectory() as d:
-        work=Path(d)
-        pages={a:'1',b:'2',c:'3'}
-        assert not m.metadata_targets(work,pages,c)
-        (work/'render_audit.json').write_text(json.dumps([row(b,'2',200),row(a,'1',200),row(c,'old',200),row(c,'3',403)]))
-        assert m.metadata_targets(work,pages,c)==[a,b]
-    get=Mock()
-    get.return_value.status_code=404
-    get.return_value.json.return_value={'error':{'status':'NOT_FOUND','message':'No notification found'}}
-    assert m.metadata_check(get,'dummy',a)==(404,'notification_missing')
-    assert get.call_args.kwargs['params']=={'url':a}
-    get.return_value.status_code=200
-    get.return_value.json.return_value=dict(url=a,latestUpdate=dict(url=a,type='URL_UPDATED',notifyTime='2026-12-20T12:00:00Z'))
-    assert m.metadata_check(get,'dummy',a)==(200,'update_verified')
-    assert m.metadata_check(get,'dummy',b)==(200,'no_matching_update')
-test_metadata()
-print("Google notification metadata checks passed")
+def test_receipt():
+    url="https://tennis2025.ru/test"
+    line="Google API: 200 "+url+"\n"
+    stamp="2026-12-20T14:37:23.123456789Z"
+    def record(lines):return m.engine_evidence(0,lines,url,0)
+    ok=line+"Google receipt: "+url+" "+stamp
+    assert record(ok)["notification_metadata"]["notifyTime"]==stamp
+    assert record(line)["notification_metadata"]["status"]=="unavailable"
+    assert record(line)["api_acceptance"]=="confirmed"
+    assert record(line+"Google receipt: "+url+"2 "+stamp)["notification_metadata"]["status"]=="unavailable"
+    assert "notification_metadata" not in record(ok.replace("200 ","403 "))
+    assert "notification_metadata" not in m.engine_evidence(1,ok,url,0)
+test_receipt()
+print("Google publish metadata tests passed")

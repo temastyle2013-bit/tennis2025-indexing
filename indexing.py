@@ -507,6 +507,19 @@ def main():
             print("Google API:", result.status_code, url)
 
             if result.status_code == 200:
+                # Preserve the publish receipt without another request or retry.
+                try:
+                    doc = result.json()
+                    item = doc.get("urlNotificationMetadata", doc)
+                    event = item.get("latestUpdate", {})
+                    stamp = event.get("notifyTime", "")
+                    if (item.get("url") == url and event.get("url", url) == url
+                            and event.get("type") == "URL_UPDATED"
+                            and re.fullmatch(r"[0-9T:.+Z-]{19,40}", stamp)
+                            and datetime.fromisoformat(stamp.replace("Z", "+00:00")).tzinfo):
+                        print("Google receipt:", url, stamp)
+                except (ValueError, TypeError, AttributeError):
+                    pass
                 previous = state["pages"].get(url, "")
                 if priority == 2 and previous.startswith("ended:"):
                     state.setdefault("previous_ended", {})[url] = previous
