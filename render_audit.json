@@ -5411,5 +5411,59 @@
         }
       ]
     }
+  },
+  {
+    "url": "https://tennis2025.ru/efremova_johnson_2012",
+    "recorded_at": "2026-12-20T14:26:01Z",
+    "revision": {
+      "google": "f0639e3edeff8ed38ecfaddcd66f1d2af50694875e9e94f27a932b591322ad37",
+      "yandex": "3e62acda6655ac47b850843eac049f937af35b267ee854ec37ee7246f7ad7395"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-20T14:25:59.219303+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "google_canonical": "https://tennis2025.ru/efremova_johnson_2012",
+          "user_canonical": "https://tennis2025.ru/efremova_johnson_2012",
+          "last_crawl": "2026-12-20T07:03:16Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-20T14:25:53.020109+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-20T16:38:47.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
