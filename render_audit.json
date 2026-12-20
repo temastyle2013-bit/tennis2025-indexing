@@ -4017,13 +4017,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-20T12:04:59Z",
-      "next_check": 1797771887,
+      "checked_at": "2026-12-20T13:07:16Z",
+      "next_check": 1797775625,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-20T12:04:58.160820+00:00",
+          "checked_at": "2026-12-20T13:07:14.961665+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -4046,7 +4046,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-20T12:04:51.961475+00:00",
+          "checked_at": "2026-12-20T13:07:08.541830+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-20T07:19:28.000+03:00",
@@ -4606,13 +4606,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-20T12:05:10Z",
-      "next_check": 1797771887,
+      "checked_at": "2026-12-20T13:07:27Z",
+      "next_check": 1797775625,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-20T12:05:10.161394+00:00",
+          "checked_at": "2026-12-20T13:07:26.537963+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -4626,16 +4626,17 @@
           "auth_source": "service_readonly",
           "crawl_comparison": "before_event",
           "crawl_is_fresh": false,
-          "revision_history_matches": true,
+          "revision_history_matches": false,
           "canonical_status": "confirmed",
           "current_revision_status": "pending",
           "pending_reasons": [
+            "history_mismatch",
             "crawl_before_event"
           ]
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-20T12:05:03.962430+00:00",
+          "checked_at": "2026-12-20T13:07:20.154367+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-20T12:55:05.000+03:00",
