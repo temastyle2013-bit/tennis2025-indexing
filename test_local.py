@@ -131,3 +131,7 @@ def test_gsc():
         raise AssertionError('unsafe scope')
 test_gsc()
 print('GSC restricted OAuth tests passed')
+
+# Exercise the packaged archive history during Render's offline build checks.
+sp.run([m.sys.executable, "-m", "unittest", "test_archive_history"], check=True, cwd=m.ROOT)
+print("Archive history tests passed")

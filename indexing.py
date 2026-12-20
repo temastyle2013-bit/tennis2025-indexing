@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo
 from urllib.parse import parse_qs, urljoin, urlparse
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
+from archive_history import remember, repeat, seed_google, seed_from_evidence
 
 BASE = "https://tennis2025.ru"
 API = "https://indexing.googleapis.com/v3/urlNotifications:publish"
@@ -52,6 +53,9 @@ except FileNotFoundError:
 state.setdefault("pages", {})
 state.setdefault("count", 0)
 state.setdefault("day", "")
+archive_history = seed_google(state)
+for warning in seed_from_evidence(archive_history, "google"):
+    print("::warning::Archive seed:", warning)
 
 today = datetime.now(
     ZoneInfo("America/Los_Angeles")
@@ -468,8 +472,8 @@ def main():
             continue
         # Ended broadcasts are only eligible for 24 hours. A stale cached version
         # can alternate with the current one. Never suppress a live transition.
-        if (status == "ended" and state["pages"].get(url, "").startswith("ended:")
-                and state.get("previous_ended", {}).get(url) == fingerprint):
+        if (status == "ended" and repeat(archive_history, "google", url,
+                                        state["pages"].get(url), fingerprint)):
             print("Skipped previously accepted archive version:", url)
             skipped += 1
             archive_repeats += 1
@@ -509,6 +513,7 @@ def main():
                 else:
                     state.get("previous_ended", {}).pop(url, None)
                 state["pages"][url] = fingerprint
+                remember(archive_history, "google", url, fingerprint)
                 sent += 1
                 save()
 
