@@ -91,6 +91,7 @@ def followup_result(evidence, row, current):
     # An indexed older copy is NOT verification of a new publication.
     from datetime import datetime
     result=dict(evidence)
+    result['video_index']='unverified_by_url_inspection'
     engine=evidence['engine']
     try:
         crawl=datetime.fromisoformat(evidence['last_crawl'].replace('Z','+00:00'))
@@ -178,12 +179,58 @@ def read_watch_sitemap():
         return {node.findtext('{*}loc'):node.findtext('{*}lastmod') for node in ElementTree.fromstring(response.content).findall('{*}url')}
     except Exception:return {}
 
+def video_search_report(urls, post, token, today):
+    from datetime import timedelta
+    from urllib.parse import quote
+    site='https://tennis2025.ru/'
+    targets={u for u in urls if re.fullmatch(r'https://tennis2025\.ru/[a-z0-9_-]{1,120}',u)}
+    if not targets:return {}
+    start=today-timedelta(days=3)
+    response=post('https://www.googleapis.com/webmasters/v3/sites/'+quote(site,safe='')+'/searchAnalytics/query',
+        headers={'Authorization':'Bearer '+token},timeout=12,allow_redirects=False,
+        json={'type':'video','dimensions':['page','date'],'startDate':start.isoformat(),
+              'endDate':today.isoformat(),'dataState':'all','rowLimit':25000})
+    counts={u:{} for u in sorted(targets)}
+    if response.status_code!=200:
+        print('VIDEO_SEARCH_HTTP',response.status_code,flush=True)
+        return {}
+    for row in response.json().get('rows',[]):
+        keys=row.get('keys',[])
+        if len(keys)!=2:continue
+        url,day=keys
+        if url in counts and start.isoformat()<=day<=today.isoformat() and row.get('impressions',0)>0:
+            counts[url][day]=row['impressions']
+    for url,days in counts.items():
+        print('VIDEO_SEARCH_GOOGLE',url,json.dumps({'impressions_pt':days,'video_id_verified':False,
+              'state':'url_seen_in_video_search' if days else 'no_evidence'}),flush=True)
+    return counts
+
+_video_daily=None
+def daily_video_probe(history):
+    global _video_daily
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    today=datetime.now(ZoneInfo('America/Los_Angeles')).date()
+    if _video_daily==today or not history:return
+    targets=[r['url'] for r in sorted(current_rows(history),key=lambda r:r.get('recorded_at',''),reverse=True)[:40]]
+    def probe():
+        try:
+            import requests
+            from inspect_index import service_token
+            video_search_report(targets,requests.post,service_token(),today)
+        except Exception as exc:
+            print('VIDEO_SEARCH_PENDING',type(exc).__name__,flush=True)
+    threading.Thread(target=probe,daemon=True).start()
+    _video_daily=today
+
 def followup_pass(work,git):
     # Durable read-only queue: latest event per URL, never the submission queue.
     # Store only observations in the existing audit journal. No URL submission or page writes.
     path=work/'render_audit.json'
     if not path.exists():return
     history=json.loads(path.read_text())
+    try:daily_video_probe(history)
+    except Exception as exc:print('VIDEO_SEARCH_PENDING',type(exc).__name__,flush=True)
     now=time.time()
     due=[]
     for row in current_rows(history):
