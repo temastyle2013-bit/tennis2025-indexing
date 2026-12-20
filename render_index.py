@@ -239,7 +239,8 @@ def run(url, accepted=None, retry=False, read_only=False):
             git("push","--dry-run","origin","HEAD:refs/heads/render-index-probe")
             print("INDEX_AUTH_V1 git_push_dry_run ok",flush=True)
             pages=json.loads((work/FILES[0]).read_text())["pages"]
-            return next((u for u in reversed(pages) if re.fullmatch(r"https://tennis2025\.ru/[a-z0-9_-]{1,120}",u)),None)
+            sample=next((u for u in reversed(pages) if re.fullmatch(r"https://tennis2025\.ru/[a-z0-9_-]{1,120}",u)),None)
+            return sample,metadata_targets(work,pages,sample)
         pending=work/"render_pending.json"
         queue=json.loads(pending.read_text()) if pending.exists() else {}
         def save():
@@ -392,16 +393,54 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             self.reply(503)
 
+def metadata_targets(work, pages, sample):
+    """Only check URLs with a confirmed update for the current revision."""
+    try:
+        rows=json.loads((work/"render_audit.json").read_text())
+    except (OSError,ValueError):
+        return []
+    targets=[]
+    for row in reversed(rows if isinstance(rows,list) else []):
+        if not isinstance(row,dict):continue
+        url=row.get("url")
+        if not isinstance(url,str) or not re.fullmatch(r"https://tennis2025\.ru/[a-z0-9_-]{1,120}",url):continue
+        revision=row.get("revision")
+        if not pages.get(url) or not isinstance(revision,dict) or revision.get("google")!=pages[url]:continue
+        if not any(isinstance(e,dict) and e.get("engine")=="google" and e.get("api_acceptance")=="confirmed"
+                   and e.get("http")==[200] for e in (row.get("engines") or [])):continue
+        if url not in targets:targets.append(url)
+        if len(targets)>=3 and sample in targets:break
+    return list(dict.fromkeys(targets[:1]+([sample] if sample in targets else [])+targets[1:3]))[:3]
+
+def metadata_check(get,access,url):
+    r=get("https://indexing.googleapis.com/v3/urlNotifications/metadata",
+          params={"url":url},headers={"Authorization":"Bearer "+access},timeout=8,allow_redirects=False)
+    try:doc=r.json()
+    except ValueError:doc={}
+    if not isinstance(doc,dict):doc={}
+    update=doc.get("latestUpdate") or {}
+    if r.status_code==200:
+        valid=(doc.get("url")==url and update.get("url",url)==url and update.get("type")=="URL_UPDATED"
+               and bool(update.get("notifyTime")))
+        return (200,"update_verified" if valid else "no_matching_update")
+    error=doc.get("error") or {}
+    status=error.get("status")
+    if status=="NOT_FOUND" and r.status_code==404:
+        msg=str(error.get("message","")).lower()
+        reason="notification_missing" if "notification" in msg and ("not found" in msg or "no " in msg) else "entity_missing"
+        return (404,reason)
+    return (r.status_code,status if status in ("PERMISSION_DENIED","UNAUTHENTICATED","RESOURCE_EXHAUSTED","INVALID_ARGUMENT") else "unexpected_response")
+
 def preflight():
     import requests
     def report(name, status):
         print("INDEX_AUTH_V1",name,status,flush=True)
     secret=ENV.get("INDEXING_WEBHOOK_SECRET","")
     report("webhook_format","outer_whitespace" if secret!=secret.strip() else "set" if secret else "missing")
-    match=None
+    match,targets=None,[]
     if ENV.get("INDEXING_GIT_TOKEN"):
         try:
-            match=run(None)
+            match,targets=run(None)
         except Exception as exc:
             report("git_probe",type(exc).__name__)
     if ENV.get("GOOGLE_SERVICE_ACCOUNT_JSON"):
@@ -415,10 +454,12 @@ def preflight():
             access=token()
             report("google_oauth","ok")
             stage="metadata"
-            r=requests.get("https://indexing.googleapis.com/v3/urlNotifications/metadata",
-                params={"url":match or "https://tennis2025.ru/"},headers={"Authorization":"Bearer "+access},
-                timeout=12,allow_redirects=False)
-            report("google_match_metadata" if match else "google_metadata",r.status_code)
+            if not targets:report("google_metadata","no_confirmed_revision")
+            for url in targets:
+                code,detail=metadata_check(requests.get,access,url)
+                report("google_match_metadata",f"{code} {detail} {url}")
+                if code not in (200,404):break
+                if code==200 and detail=="update_verified" and (match not in targets or url==match):break
         except Exception as exc:
             report("google_"+stage,type(exc).__name__)
     if ENV.get("YANDEX_OAUTH_TOKEN"):

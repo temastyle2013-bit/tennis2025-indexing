@@ -135,3 +135,26 @@ print('GSC restricted OAuth tests passed')
 # Exercise the packaged archive history during Render's offline build checks.
 sp.run([m.sys.executable, "-m", "unittest", "test_archive_history"], check=True, cwd=m.ROOT)
 print("Archive history tests passed")
+
+def test_metadata():
+    from unittest.mock import Mock
+    a,b,c=['https://tennis2025.ru/'+v for v in 'abc']
+    def row(url,fp,code):
+        return dict(url=url,revision=dict(google=fp),engines=[dict(engine='google',api_acceptance='confirmed',http=[code])])
+    with tempfile.TemporaryDirectory() as d:
+        work=Path(d)
+        pages={a:'1',b:'2',c:'3'}
+        assert not m.metadata_targets(work,pages,c)
+        (work/'render_audit.json').write_text(json.dumps([row(b,'2',200),row(a,'1',200),row(c,'old',200),row(c,'3',403)]))
+        assert m.metadata_targets(work,pages,c)==[a,b]
+    get=Mock()
+    get.return_value.status_code=404
+    get.return_value.json.return_value={'error':{'status':'NOT_FOUND','message':'No notification found'}}
+    assert m.metadata_check(get,'dummy',a)==(404,'notification_missing')
+    assert get.call_args.kwargs['params']=={'url':a}
+    get.return_value.status_code=200
+    get.return_value.json.return_value=dict(url=a,latestUpdate=dict(url=a,type='URL_UPDATED',notifyTime='2026-12-20T12:00:00Z'))
+    assert m.metadata_check(get,'dummy',a)==(200,'update_verified')
+    assert m.metadata_check(get,'dummy',b)==(200,'no_matching_update')
+test_metadata()
+print("Google notification metadata checks passed")
