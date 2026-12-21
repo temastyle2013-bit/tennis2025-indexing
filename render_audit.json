@@ -1974,13 +1974,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-21T00:16:52Z",
-      "next_check": 1797815802,
+      "checked_at": "2026-12-21T01:57:15Z",
+      "next_check": 1797821791,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-21T00:16:52.095119+00:00",
+          "checked_at": "2026-12-21T01:57:15.373674+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -2004,7 +2004,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-21T00:16:45.901954+00:00",
+          "checked_at": "2026-12-21T01:57:09.296983+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-19T18:01:38.000+03:00",
@@ -5376,13 +5376,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-21T00:01:21Z",
-      "next_check": 1797814870,
+      "checked_at": "2026-12-21T01:56:41Z",
+      "next_check": 1797821791,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-21T00:01:20.644941+00:00",
+          "checked_at": "2026-12-21T01:56:41.629690+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -5406,7 +5406,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-21T00:01:14.597713+00:00",
+          "checked_at": "2026-12-21T01:56:35.621607+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-20T17:24:22.000+03:00",
@@ -5740,13 +5740,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-21T00:01:30Z",
-      "next_check": 1797814870,
+      "checked_at": "2026-12-21T01:56:51Z",
+      "next_check": 1797821791,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-21T00:01:30.202752+00:00",
+          "checked_at": "2026-12-21T01:56:51.018366+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -5770,7 +5770,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-21T00:01:24.193370+00:00",
+          "checked_at": "2026-12-21T01:56:45.051563+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-20T16:09:14.000+03:00",
@@ -5845,38 +5845,31 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-21T00:01:39Z",
-      "next_check": 1797814870,
+      "checked_at": "2026-12-21T01:57:06Z",
+      "next_check": 1797821791,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-21T00:01:39.309135+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/alexandrova_garland_2012",
-          "user_canonical": "https://tennis2025.ru/alexandrova_garland_2012",
-          "last_crawl": "2026-12-20T14:33:38Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
+          "checked_at": "2026-12-21T01:57:06.043060+00:00",
+          "search_index": "unavailable",
+          "reason": "ReadTimeout",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
+          "crawl_comparison": "unavailable",
           "crawl_is_fresh": false,
           "revision_history_matches": false,
-          "canonical_status": "confirmed",
+          "canonical_status": "unavailable",
           "current_revision_status": "pending",
           "pending_reasons": [
             "history_mismatch",
-            "crawl_before_event"
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_unavailable"
           ]
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-21T00:01:33.277194+00:00",
+          "checked_at": "2026-12-21T01:56:54.503572+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-20T18:29:42.000+03:00",
