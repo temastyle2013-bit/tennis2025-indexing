@@ -6101,5 +6101,62 @@
         }
       ]
     }
+  },
+  {
+    "url": "https://tennis2025.ru/milovanova_desai_2212",
+    "recorded_at": "2026-12-21T13:11:54Z",
+    "revision": {
+      "google": "upcoming:0221fa2ea449d3ce080369404f3169a878c6601c67ae1fd8256b34ec43618971",
+      "yandex": "upcoming:fe592328c80a6019580fa682d81c9356e0926d74e02829cb1761a875dd759e61"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-21T13:11:52.575153+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-21T13:11:54.574064+00:00",
+          "http": 200,
+          "samples_checked": 2166,
+          "sample_total": 2166,
+          "search_index": "not_confirmed"
+        }
+      }
+    ]
   }
 ]
