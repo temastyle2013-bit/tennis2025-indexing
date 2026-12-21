@@ -2556,13 +2556,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-21T11:40:13Z",
-      "next_check": 1797856801,
+      "checked_at": "2026-12-21T12:42:15Z",
+      "next_check": 1797860526,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-21T11:40:13.115177+00:00",
+          "checked_at": "2026-12-21T12:42:15.010258+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -2586,7 +2586,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-21T11:40:06.954663+00:00",
+          "checked_at": "2026-12-21T12:42:09.016963+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-19T19:36:22.000+03:00",
@@ -5376,13 +5376,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-21T11:40:22Z",
-      "next_check": 1797856801,
+      "checked_at": "2026-12-21T12:42:24Z",
+      "next_check": 1797860526,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-21T11:40:22.729227+00:00",
+          "checked_at": "2026-12-21T12:42:24.506890+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -5390,7 +5390,7 @@
           "canonical_matches": true,
           "google_canonical": "https://tennis2025.ru/sharipov_moriya_2012",
           "user_canonical": "https://tennis2025.ru/sharipov_moriya_2012",
-          "last_crawl": "2026-12-20T14:25:43Z",
+          "last_crawl": "2026-12-21T12:01:02Z",
           "indexing_state": "INDEXING_ALLOWED",
           "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
@@ -5406,7 +5406,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-21T11:40:16.551017+00:00",
+          "checked_at": "2026-12-21T12:42:18.353338+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-20T17:24:22.000+03:00",
@@ -5740,13 +5740,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-21T11:40:32Z",
-      "next_check": 1797856801,
+      "checked_at": "2026-12-21T12:42:34Z",
+      "next_check": 1797860526,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-21T11:40:32.492945+00:00",
+          "checked_at": "2026-12-21T12:42:34.451168+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -5770,7 +5770,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-21T11:40:26.223081+00:00",
+          "checked_at": "2026-12-21T12:42:28.084703+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-21T12:54:04.000+03:00",
@@ -5844,13 +5844,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-21T11:40:42Z",
-      "next_check": 1797856801,
+      "checked_at": "2026-12-21T12:42:44Z",
+      "next_check": 1797860526,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-21T11:40:42.205617+00:00",
+          "checked_at": "2026-12-21T12:42:44.365395+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -5875,7 +5875,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-21T11:40:36.203645+00:00",
+          "checked_at": "2026-12-21T12:42:38.115058+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-21T12:21:07.000+03:00",
