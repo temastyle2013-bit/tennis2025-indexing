@@ -6158,5 +6158,63 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/bartone_nulkar_2212",
+    "recorded_at": "2026-12-21T13:12:23Z",
+    "revision": {
+      "google": "upcoming:c185de57dedfc0df1ca67ec1ec93f64399ce54c5fbd236b839a58969970bc5c6",
+      "yandex": "upcoming:b7bf49c81619a47741f2898ac35fc7a90f03aaf896ba45cf1dbbbce637281100"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-21T13:12:22.921569+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-21T13:12:14.171168+00:00",
+          "http": 200,
+          "samples_checked": 2166,
+          "sample_total": 2166,
+          "sample_cache_age_seconds": 19,
+          "search_index": "not_confirmed"
+        }
+      }
+    ]
   }
 ]
