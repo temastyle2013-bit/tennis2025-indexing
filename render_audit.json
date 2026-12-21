@@ -6216,5 +6216,63 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/kuharenko_seidel_2212",
+    "recorded_at": "2026-12-21T13:12:52Z",
+    "revision": {
+      "google": "upcoming:dd5857da06dec050f6ab64f13c454fb5129a70587207a5a423cd84b5c95f60a6",
+      "yandex": "upcoming:4eb67326066e00f847c4fc817430fdb4bdab0f199d04cec1dac715b5565c7681"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-21T13:12:52.136352+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-21T13:12:43.382535+00:00",
+          "http": 200,
+          "samples_checked": 2166,
+          "sample_total": 2166,
+          "sample_cache_age_seconds": 48,
+          "search_index": "not_confirmed"
+        }
+      }
+    ]
   }
 ]
