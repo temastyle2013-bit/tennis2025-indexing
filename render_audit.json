@@ -6157,7 +6157,61 @@
           "search_index": "not_confirmed"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "checked_at": "2026-12-21T13:13:31Z",
+      "next_check": 1797862402,
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-21T13:13:31.457365+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "different",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_different"
+          ]
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-21T13:13:23.781752+00:00",
+          "http": 200,
+          "samples_checked": 2166,
+          "sample_total": 2166,
+          "sample_cache_age_seconds": 89,
+          "search_index": "not_confirmed",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_unavailable"
+          ]
+        }
+      ]
+    }
   },
   {
     "url": "https://tennis2025.ru/bartone_nulkar_2212",
@@ -6215,7 +6269,61 @@
           "search_index": "not_confirmed"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "checked_at": "2026-12-21T13:13:42Z",
+      "next_check": 1797862402,
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-21T13:13:42.089230+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "different",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_different"
+          ]
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-21T13:13:34.274938+00:00",
+          "http": 200,
+          "samples_checked": 2166,
+          "sample_total": 2166,
+          "sample_cache_age_seconds": 99,
+          "search_index": "not_confirmed",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_unavailable"
+          ]
+        }
+      ]
+    }
   },
   {
     "url": "https://tennis2025.ru/kuharenko_seidel_2212",
@@ -6273,6 +6381,60 @@
           "search_index": "not_confirmed"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "checked_at": "2026-12-21T13:13:52Z",
+      "next_check": 1797862402,
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-21T13:13:52.018133+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "different",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_different"
+          ]
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-21T13:13:43.181469+00:00",
+          "http": 200,
+          "samples_checked": 2166,
+          "sample_total": 2166,
+          "sample_cache_age_seconds": 108,
+          "search_index": "not_confirmed",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_unavailable"
+          ]
+        }
+      ]
+    }
   }
 ]
