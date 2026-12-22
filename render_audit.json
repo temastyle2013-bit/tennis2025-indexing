@@ -1974,13 +1974,11 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-22T19:36:18Z",
-      "next_check": 1797971766,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-22T19:36:17.111871+00:00",
+          "checked_at": "2026-12-22T21:27:06.158500+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -2000,7 +1998,10 @@
           "current_revision_status": "pending",
           "pending_reasons": [
             "crawl_before_event"
-          ]
+          ],
+          "attempts": 2,
+          "followup_status": "scheduled",
+          "next_check": 1797978405
         },
         {
           "engine": "yandex",
@@ -2016,11 +2017,19 @@
           "revision_history_matches": true,
           "canonical_status": "unavailable",
           "current_revision_status": "pending",
-          "pending_reasons": [
+          "pending_reasons": [],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "search_confirmed_only",
+          "next_check": null,
+          "verification_gaps": [
             "canonical_unavailable"
           ]
         }
-      ]
+      ],
+      "checked_at": "2026-12-22T21:27:06Z",
+      "queue_status": "scheduled",
+      "next_check": 1797978405
     }
   },
   {
@@ -4058,7 +4067,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-22T20:04:11.860428+00:00",
+          "checked_at": "2026-12-22T21:27:26.560050+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -4079,9 +4088,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1797973439
+          "next_check": 1797978405
         },
         {
           "engine": "yandex",
@@ -4107,9 +4116,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-22T20:04:11Z",
+      "checked_at": "2026-12-22T21:27:26Z",
       "queue_status": "scheduled",
-      "next_check": 1797973439
+      "next_check": 1797978405
     }
   },
   {
@@ -5789,7 +5798,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-22T20:04:21.010644+00:00",
+          "checked_at": "2026-12-22T21:27:15.526424+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -5810,9 +5819,9 @@
           "pending_reasons": [
             "history_mismatch"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1797973439
+          "next_check": 1797978405
         },
         {
           "engine": "yandex",
@@ -5838,9 +5847,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-22T20:04:21Z",
+      "checked_at": "2026-12-22T21:27:15Z",
       "queue_status": "scheduled",
-      "next_check": 1797973439
+      "next_check": 1797978405
     }
   },
   {
@@ -5898,13 +5907,11 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-22T19:08:57Z",
-      "next_check": 1797970096,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-22T19:08:57.272282+00:00",
+          "checked_at": "2026-12-22T21:26:56.073476+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -5925,7 +5932,10 @@
           "pending_reasons": [
             "history_mismatch",
             "crawl_before_event"
-          ]
+          ],
+          "attempts": 2,
+          "followup_status": "scheduled",
+          "next_check": 1797978405
         },
         {
           "engine": "yandex",
@@ -5941,11 +5951,19 @@
           "revision_history_matches": true,
           "canonical_status": "unavailable",
           "current_revision_status": "pending",
-          "pending_reasons": [
+          "pending_reasons": [],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "search_confirmed_only",
+          "next_check": null,
+          "verification_gaps": [
             "canonical_unavailable"
           ]
         }
-      ]
+      ],
+      "checked_at": "2026-12-22T21:26:56Z",
+      "queue_status": "scheduled",
+      "next_check": 1797978405
     }
   },
   {
