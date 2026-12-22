@@ -7071,5 +7071,34 @@
         }
       ]
     }
+  },
+  {
+    "url": "https://tennis2025.ru/kuharenko_seidel_2212",
+    "recorded_at": "2026-12-22T12:08:45Z",
+    "revision": {
+      "google": "ended:48e5cc525fdba405ea3c610f4dbe64c9b711dd7ac8e77bca97fd235083757174",
+      "yandex": "ended:54c2aa040f4a5819a2e284059af889e467769f1a6f7ad49aa0a927204ebfba88"
+    },
+    "engines": [
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-22T12:08:38.635943+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-22T10:22:19.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
