@@ -265,11 +265,11 @@ def followup_pass(work,git):
 
 def missing_final(row,current,now):
     from datetime import datetime
-    if row.get('public_watch') or row.get('revision')!=current:return []
+    if row.get('public_watch') or not row.get('revision'):return []
     try:age=now-datetime.fromisoformat(row['recorded_at'].replace('Z','+00:00')).timestamp()
     except Exception:return []
     if not 0<=age<=86400:return []
-    return [i for i,k in enumerate(('google','yandex')) if re.fullmatch(r'(?:upcoming:)?[a-f0-9]{64}',current.get(k) or '')]
+    return [i for i,k in enumerate(('google','yandex')) if current.get(k)==row['revision'].get(k) and re.fullmatch(r'(?:upcoming:)?[a-f0-9]{64}',current.get(k) or '')]
 
 def public_final(url):
     import requests
@@ -297,7 +297,7 @@ def recovery_rows(work):
     path=work/'render_audit.json'
     if not path.exists():return []
     rows=current_rows(json.loads(path.read_text()))
-    return [(x['url'],x['revision']) for x in reversed(rows) if missing_final(x,revision_state(work,x['url']),time.time())][:8]
+    return [(x['url'],(current,engines)) for x in reversed(rows) if (engines:=missing_final(x,(current:=revision_state(work,x['url'])),time.time()))][:8]
 
 def watch_inspection():
     # Use existing Render service, not ChatGPT or Actions scheduling.
@@ -355,7 +355,7 @@ def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=No
         engines=previous if retry and isinstance(previous,list) else [0,1]
         if recover is not None:
             if url in queue or (url,recover) not in recovery_rows(work):return False
-            engines=[i for i,k in enumerate(('google','yandex')) if re.fullmatch(r'(?:upcoming:)?[a-f0-9]{64}',recover.get(k) or '')]
+            engines=recover[1]
             if not engines:return False
         queue[url]="inflight"
         save()
