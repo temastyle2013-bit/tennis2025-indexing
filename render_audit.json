@@ -7253,5 +7253,57 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/yashina_tzeng_2312",
+    "recorded_at": "2026-12-22T14:54:15Z",
+    "revision": {
+      "google": null,
+      "yandex": "cb364d9e9e0da4ca7014f3cee5fc38e11128cf6d3a4b06fc24b4655831d72cb2"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-22T14:54:15.269219+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-22T14:54:06.487376+00:00",
+          "http": 200,
+          "samples_checked": 2169,
+          "sample_total": 2169,
+          "sample_cache_age_seconds": 47,
+          "search_index": "not_confirmed"
+        }
+      }
+    ]
   }
 ]
