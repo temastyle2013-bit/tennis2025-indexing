@@ -5376,13 +5376,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-22T05:13:26Z",
-      "next_check": 1797919985,
+      "checked_at": "2026-12-22T06:15:11Z",
+      "next_check": 1797923697,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-22T05:13:25.975323+00:00",
+          "checked_at": "2026-12-22T06:15:10.997374+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -5406,7 +5406,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-22T05:13:19.488428+00:00",
+          "checked_at": "2026-12-22T06:15:04.893597+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-20T17:24:22.000+03:00",
@@ -6478,13 +6478,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-22T05:13:36Z",
-      "next_check": 1797919985,
+      "checked_at": "2026-12-22T06:15:20Z",
+      "next_check": 1797923697,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-22T05:13:36.166301+00:00",
+          "checked_at": "2026-12-22T06:15:20.346415+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -6509,7 +6509,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-22T05:13:29.549438+00:00",
+          "checked_at": "2026-12-22T06:15:14.739078+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-22T06:56:09.000+03:00",
@@ -6695,13 +6695,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-22T05:13:45Z",
-      "next_check": 1797919985,
+      "checked_at": "2026-12-22T06:15:43Z",
+      "next_check": 1797923697,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-22T05:13:45.556632+00:00",
+          "checked_at": "2026-12-22T06:15:43.186812+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -6726,7 +6726,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-22T05:13:39.395411+00:00",
+          "checked_at": "2026-12-22T06:15:36.745158+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-22T07:09:58.000+03:00",
@@ -6804,13 +6804,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-22T05:13:15Z",
-      "next_check": 1797919985,
+      "checked_at": "2026-12-22T06:15:32Z",
+      "next_check": 1797923697,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-22T05:13:14.861580+00:00",
+          "checked_at": "2026-12-22T06:15:32.260176+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -6835,20 +6835,19 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-22T05:13:08.787931+00:00",
+          "checked_at": "2026-12-22T06:15:25.762003+00:00",
           "http": 200,
           "search_index": "confirmed",
-          "last_crawl": "2026-12-22T07:08:17.000+03:00",
+          "last_crawl": "2026-12-22T08:11:09.000+03:00",
           "exact_url_in_search": true,
           "source": "in_search_samples",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
           "canonical_status": "unavailable",
           "current_revision_status": "pending",
           "pending_reasons": [
-            "crawl_before_event",
             "canonical_unavailable"
           ]
         }
