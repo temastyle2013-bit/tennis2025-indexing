@@ -376,16 +376,24 @@ def panel_url(header, data):
     if claims['event_name']!=allowed.get(claims['workflow_ref']): return
     return 'https://tennis2025.ru/'+slug
 
+def owner_live_feed(entries, now, ready_only=True):
+    """Raw observations protect scheduling; public start signals wait 60 seconds."""
+    ids=[v['id'] for v in entries.values()]
+    return {k:v for k,v in entries.items()
+            if type(v.get('first')) is int and type(v.get('checked')) is int
+            and 0<v['first']<=v['checked']<=now and now-v['checked']<22
+            and ids.count(v['id'])==1
+            and (not ready_only or now>=v['first']+60)}
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
     def reply(self,status):
         self.send_response(status)
         self.end_headers()
     def do_GET(self):
-        if self.path=='/ok-live.json':
+        if self.path in ('/ok-live.json','/ok-live-observed.json'):
             entries=OK_FEED.copy()
-            ids=[v['id'] for v in entries.values()]
-            body=json.dumps({k:v for k,v in entries.items() if time.time()-v['checked']<22 and ids.count(v['id'])==1}).encode()
+            body=json.dumps(owner_live_feed(entries,time.time(),self.path=='/ok-live.json')).encode()
             self.send_response(200)
             self.send_header('Content-Type','application/json')
             self.send_header('Cache-Control','no-store')
@@ -857,6 +865,15 @@ if __name__=="__main__":
         d["issue"]["body"]+="?bad"
         assert not event(d)
         test_watch_binding()
+        live={'a':dict(id='123456789',first=1000,checked=1059)}
+        assert owner_live_feed(live,1059.999)=={}
+        assert owner_live_feed(live,1060)==live
+        assert owner_live_feed(live,1059,False)==live
+        assert owner_live_feed(live,1081)=={}
+        assert owner_live_feed({**live,'b':dict(id='123456789',first=1000,checked=1060)},1060)=={}
+        repeated={'a':dict(id='123456789',first=1000,checked=1061)}
+        assert owner_live_feed(repeated,1061)==repeated
+        print('LIVE_2212 public deadline and raw priority tests passed')
         for key in ('1','main'):
             fixture=f'<section data-broadcast-status="ended"><h1>x</h1><div data-ts-watch="primary"><template data-ts-stream="{key}"><iframe width="560" height="315" src="x"></iframe></template><div data-ts-view="{key}"></div></div></section>'
             expected=dict(marker='ended',main_embed='x',visible_dates=[],graph={},geo='',canonical='',cover='')
