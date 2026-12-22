@@ -154,7 +154,7 @@ def yandex_result(samples,url):
     for item in samples:
         if item.get('url')==url:
             return {'search_index':'confirmed','last_crawl':item.get('last_access'),'exact_url_in_search':True,'source':'in_search_samples'}
-    return {'search_index':'not_confirmed'}
+    return {'search_index':'not_confirmed','source':'in_search_samples'}
 def yandex(url):
     # Share a short-lived list of public indexed URLs across separate event processes.
     # No tokens or response headers are stored. Cache is not evidence of absence.
@@ -183,8 +183,9 @@ def yandex(url):
                 result={'http':200,'source':'important_urls','search_index':'confirmed' if status['searchable'] else 'not_confirmed',
                         'last_crawl':status.get('last_access'),'robot_last_access':(item.get('indexing_status') or {}).get('access_date'),
                         'excluded_url_status':status.get('excluded_url_status'),'canonical_target':target}
-                if target:result['canonical_matches']=target==url
-                elif status.get('excluded_url_status') in ('NOT_CANONICAL','DUPLICATE','NOT_MAIN_MIRROR'):result['canonical_matches']=False
+                if status.get('excluded_url_status') in ('NOT_CANONICAL','DUPLICATE','NOT_MAIN_MIRROR'):
+                    result['canonical_matches']=False
+                elif target:result['canonical_matches']=target==url
                 return result
     except (requests.RequestException,ValueError,TypeError):pass
     endpoint=host+'/search-urls/in-search/samples'
@@ -210,12 +211,16 @@ def yandex(url):
     except Exception:pass
     # Samples are positive evidence only; even a full returned list can't prove absence.
     return {'http':200,'samples_checked':len(items),'sample_total':count,**yandex_result(items,url)}
-def inspect(url):
+def inspect(url, engines=('google','yandex')):
     if not VALID.fullmatch(url):raise ValueError('target')
-    def safe(engine):
-        try:result=engine(url)
+    readers={'google':google,'yandex':yandex}
+    if not engines or len(set(engines))!=len(engines) or not set(engines)<=readers.keys():
+        raise ValueError('engines')
+    def safe(name):
+        try:result=readers[name](url)
         except OAuthConfigError as exc:result={'search_index':'unavailable','reason':'oauth_config_'+str(exc)}
         except Exception as exc:result={'search_index':'unavailable','reason':type(exc).__name__}
-        return {'engine':engine.__name__,'checked_at':stamp(),**result}
-    with ThreadPoolExecutor(2) as pool:return list(pool.map(safe,(google,yandex)))
-if __name__=='__main__':print(json.dumps(inspect(sys.argv[1]),ensure_ascii=False))
+        return {'engine':name,'checked_at':stamp(),**result}
+    with ThreadPoolExecutor(2) as pool:return list(pool.map(safe,engines))
+if __name__=='__main__':
+    print(json.dumps(inspect(sys.argv[1],sys.argv[2:] or ('google','yandex')),ensure_ascii=False))

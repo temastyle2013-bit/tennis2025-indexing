@@ -64,15 +64,20 @@ def inspection_env():
         env['GSC_READONLY_OAUTH_JSON']=json.dumps({key:ENV.get('GSC_'+key.upper(),'') for key in keys})
     return env
 
-def inspect_search(url):
+SEARCH_ENGINES=('google','yandex')
+
+def inspect_search(url, engines=SEARCH_ENGINES):
+    if not engines or len(set(engines))!=len(engines) or not set(engines)<=set(SEARCH_ENGINES):
+        raise ValueError('engines')
     try:
-        result=subprocess.run([sys.executable,str(ROOT/'inspect_index.py'),url],capture_output=True,text=True,timeout=22,
+        result=subprocess.run([sys.executable,str(ROOT/'inspect_index.py'),url,*engines],capture_output=True,text=True,timeout=22,
             env=inspection_env())
         if result.returncode==0:
             data=json.loads(result.stdout)
-            if isinstance(data,list) and {i.get('engine') for i in data}=={'google','yandex'}:return data
+            if isinstance(data,list) and len(data)==len(engines) and {i.get('engine') for i in data}==set(engines):
+                return data
     except Exception:pass
-    return [{'engine':e,'search_index':'unavailable'} for e in ('google','yandex')]
+    return [{'engine':e,'search_index':'unavailable','checked_at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())} for e in engines]
 
 def append_audit(work,url,records):
     path=work/"render_audit.json"
@@ -101,7 +106,8 @@ def followup_result(evidence, row, current):
     except (KeyError,TypeError,ValueError,AttributeError):
         result['crawl_comparison']='unavailable'
         fresh=False
-    bound=bool(row.get('revision',{}).get(engine)) and row['revision'].get(engine)==current.get(engine)
+    revision=(row.get('revision') or {}).get(engine)
+    bound=bool(revision) and revision==current.get(engine)
     result['crawl_is_fresh']=fresh
     result['revision_history_matches']=bound
     result['canonical_status']='confirmed' if evidence.get('canonical_matches') is True else 'different' if evidence.get('canonical_matches') is False else 'unavailable'
@@ -111,6 +117,82 @@ def followup_result(evidence, row, current):
         ('index_not_confirmed',evidence.get('search_index')!='confirmed'),
         ('canonical_'+result['canonical_status'],result['canonical_status']!='confirmed')) if missing]
     return result
+
+YANDEX_MAX_CHECKS=8  # per publication, excluding the initial submission inspection
+
+def followup_status(result):
+    if result['current_revision_status']=='confirmed':
+        return 'revision_confirmed'
+    if result['engine']=='yandex':
+        exact=(result.get('source')=='in_search_samples' and result.get('exact_url_in_search') is True)
+        if ((exact or result.get('source')=='important_urls')
+                and result.get('search_index')=='confirmed'
+                and result['crawl_is_fresh'] and result['revision_history_matches']
+                and result['canonical_status']=='unavailable'
+                and not result.get('canonical_conflict_open')):
+            return 'search_confirmed_only'
+        if result['attempts']>=YANDEX_MAX_CHECKS:
+            return 'review_required'
+    return 'scheduled'
+
+def followup_delay(result):
+    if result['engine']=='google':
+        return 3600
+    if result.get('http') in (401,403,429) or result.get('canonical_conflict_open'):
+        base=6*3600
+    elif result.get('search_index')=='unavailable':
+        base=900
+    else:
+        base=3600
+    return min(86400,base*2**(result['attempts']-1))
+
+def plan_engine(evidence, row, current, previous, now=None):
+    """Reclassify saved evidence without advancing its clock, or record one new check."""
+    result=followup_result(evidence,row,current)
+    # Legacy journals retain one observation per engine, without a counter.
+    result.pop('verification_gaps',None)
+    result['attempts']=previous.get('attempts',1 if previous else 0)
+    if now is not None:
+        result['attempts']+=1
+    if result['engine']=='yandex':
+        canonical=result['canonical_status']
+        result['canonical_conflict_open']=(canonical=='different' or
+            (canonical=='unavailable' and (previous.get('canonical_conflict_open') is True
+                                          or previous.get('canonical_matches') is False)))
+    status=followup_status(result)
+    result['followup_status']=status
+    result['next_check']=None
+    if status=='scheduled':
+        result['next_check']=(previous.get('next_check') or 0) if now is None else int(now)+followup_delay(result)
+    elif status=='search_confirmed_only':
+        # The canonical remains unknown. It is a gap in proof, not a reason to poll.
+        result['pending_reasons']=[]
+        result['verification_gaps']=['canonical_unavailable']
+    return result
+
+def inspect_due(row, current, now):
+    previous=row.get('inspection_followup',{})
+    saved={e['engine']:e for e in previous.get('engines',[])}
+    results={name:plan_engine(saved[name],row,current,saved[name])
+             for name in SEARCH_ENGINES if name in saved}
+    due=tuple(name for name in SEARCH_ENGINES if name not in results or
+              (results[name]['next_check'] is not None and results[name]['next_check']<=now))
+    if due:
+        for item in inspect_search(row['url'],due):
+            name=item['engine']
+            results[name]=plan_engine(item,row,current,saved.get(name,{}),now)
+    engines=[results[name] for name in SEARCH_ENGINES]
+    deadlines=[e['next_check'] for e in engines if e['next_check'] is not None]
+    if row.get('public_watch'):
+        deadlines.append(int(now)+3600)
+    # Strict completion stays independent of whether more requests can help.
+    complete=not row.get('public_watch') and all(e['current_revision_status']=='confirmed' for e in engines)
+    report={'mode':'read_only','complete':complete,'engines':engines,
+            'checked_at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()) if due else previous.get('checked_at'),
+            'queue_status':'scheduled' if deadlines else 'closed'}
+    if deadlines:
+        report['next_check']=min(deadlines)
+    return report
 
 def current_rows(history):
     latest={}
@@ -238,7 +320,7 @@ def followup_pass(work,git):
     due=[]
     for row in current_rows(history):
         previous=row.get('inspection_followup',{})
-        if previous.get('complete') or previous.get('next_check',0)>now:continue
+        if previous.get('complete') or previous.get('queue_status')=='closed' or previous.get('next_check',0)>now:continue
         due.append(row)
     if not due:return
     ordered=sorted(due,key=lambda x:x.get('inspection_followup',{}).get('next_check',0))
@@ -253,9 +335,7 @@ def followup_pass(work,git):
                 print('PUBLIC_WATCH_READ_ONLY',url,'pending',flush=True)
                 continue
         current=revision_state(work,url)
-        results=[followup_result(item,row,current) for item in inspect_search(url)]
-        complete=not row.get('public_watch') and len(results)==2 and all(x['current_revision_status']=='confirmed' for x in results)
-        row['inspection_followup']={'mode':'read_only','checked_at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),'next_check':int(now+3600),'complete':complete,'engines':results}
+        row['inspection_followup']=inspect_due(row,current,now)
         print('INDEX_READ_ONLY',url,json.dumps(row['inspection_followup'],ensure_ascii=False),flush=True)
     path.write_text(json.dumps(history,ensure_ascii=False,indent=2)+'\n')
     git('add','--',path.name)
