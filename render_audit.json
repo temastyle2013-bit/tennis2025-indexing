@@ -6913,13 +6913,13 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-22T13:37:25Z",
-      "next_check": 1797950221,
+      "checked_at": "2026-12-22T14:55:03Z",
+      "next_check": 1797954862,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-22T13:37:25.235974+00:00",
+          "checked_at": "2026-12-22T14:55:02.975112+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -6944,8 +6944,11 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-22T13:37:18.970415+00:00",
+          "checked_at": "2026-12-22T14:54:54.087097+00:00",
           "http": 200,
+          "samples_checked": 2169,
+          "sample_total": 2169,
+          "sample_cache_age_seconds": 94,
           "search_index": "confirmed",
           "last_crawl": "2026-12-22T10:18:55.000+03:00",
           "exact_url_in_search": true,
@@ -7200,7 +7203,62 @@
           "search_index": "not_confirmed"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "checked_at": "2026-12-22T14:54:33Z",
+      "next_check": 1797954862,
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-22T14:54:32.885704+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "different",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "history_mismatch",
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_different"
+          ]
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-22T14:54:25.196059+00:00",
+          "http": 200,
+          "samples_checked": 2169,
+          "sample_total": 2169,
+          "sample_cache_age_seconds": 66,
+          "search_index": "not_confirmed",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_unavailable"
+          ]
+        }
+      ]
+    }
   },
   {
     "url": "https://tennis2025.ru/arifullina_pawlikowska_2312",
@@ -7252,7 +7310,62 @@
           "search_index": "not_confirmed"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "checked_at": "2026-12-22T14:54:43Z",
+      "next_check": 1797954862,
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-22T14:54:42.686930+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "different",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "history_mismatch",
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_different"
+          ]
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-22T14:54:34.989351+00:00",
+          "http": 200,
+          "samples_checked": 2169,
+          "sample_total": 2169,
+          "sample_cache_age_seconds": 75,
+          "search_index": "not_confirmed",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_unavailable"
+          ]
+        }
+      ]
+    }
   },
   {
     "url": "https://tennis2025.ru/yashina_tzeng_2312",
@@ -7304,6 +7417,61 @@
           "search_index": "not_confirmed"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "checked_at": "2026-12-22T14:54:53Z",
+      "next_check": 1797954862,
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-22T14:54:52.686414+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "different",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "history_mismatch",
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_different"
+          ]
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-22T14:54:44.992839+00:00",
+          "http": 200,
+          "samples_checked": 2169,
+          "sample_total": 2169,
+          "sample_cache_age_seconds": 85,
+          "search_index": "not_confirmed",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_unavailable"
+          ]
+        }
+      ]
+    }
   }
 ]
