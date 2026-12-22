@@ -2181,7 +2181,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-22T20:36:20.313162+00:00",
+          "checked_at": "2026-12-22T21:42:30.882717+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -2203,9 +2203,9 @@
             "history_mismatch",
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1797975370
+          "next_check": 1797979330
         },
         {
           "engine": "yandex",
@@ -2231,9 +2231,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-22T20:36:21Z",
+      "checked_at": "2026-12-22T21:42:31Z",
       "queue_status": "scheduled",
-      "next_check": 1797975370
+      "next_check": 1797979330
     }
   },
   {
@@ -2283,13 +2283,11 @@
     ],
     "inspection_followup": {
       "mode": "read_only",
-      "checked_at": "2026-12-22T19:36:29Z",
-      "next_check": 1797971766,
       "complete": false,
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-22T19:36:28.926201+00:00",
+          "checked_at": "2026-12-22T21:42:20.527673+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -2310,7 +2308,10 @@
           "pending_reasons": [
             "history_mismatch",
             "crawl_before_event"
-          ]
+          ],
+          "attempts": 2,
+          "followup_status": "scheduled",
+          "next_check": 1797979330
         },
         {
           "engine": "yandex",
@@ -2326,11 +2327,19 @@
           "revision_history_matches": true,
           "canonical_status": "unavailable",
           "current_revision_status": "pending",
-          "pending_reasons": [
+          "pending_reasons": [],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "search_confirmed_only",
+          "next_check": null,
+          "verification_gaps": [
             "canonical_unavailable"
           ]
         }
-      ]
+      ],
+      "checked_at": "2026-12-22T21:42:21Z",
+      "queue_status": "scheduled",
+      "next_check": 1797979330
     }
   },
   {
@@ -7435,7 +7444,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-22T20:36:51.629695+00:00",
+          "checked_at": "2026-12-22T21:42:49.995534+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -7456,9 +7465,9 @@
           "pending_reasons": [
             "history_mismatch"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1797975370
+          "next_check": 1797979330
         },
         {
           "engine": "yandex",
@@ -7484,9 +7493,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-22T20:36:51Z",
+      "checked_at": "2026-12-22T21:42:50Z",
       "queue_status": "scheduled",
-      "next_check": 1797975370
+      "next_check": 1797979330
     }
   },
   {
@@ -7546,7 +7555,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-22T20:36:41.304549+00:00",
+          "checked_at": "2026-12-22T21:42:40.885022+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -7567,9 +7576,9 @@
           "pending_reasons": [
             "history_mismatch"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1797975370
+          "next_check": 1797979330
         },
         {
           "engine": "yandex",
@@ -7595,9 +7604,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-22T20:36:41Z",
+      "checked_at": "2026-12-22T21:42:41Z",
       "queue_status": "scheduled",
-      "next_check": 1797975370
+      "next_check": 1797979330
     }
   }
 ]
