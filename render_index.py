@@ -241,7 +241,8 @@ def followup_pass(work,git):
         if previous.get('complete') or previous.get('next_check',0)>now:continue
         due.append(row)
     if not due:return
-    selected=sorted(due,key=lambda x:x.get('inspection_followup',{}).get('next_check',0))[:4]
+    ordered=sorted(due,key=lambda x:x.get('inspection_followup',{}).get('next_check',0))
+    selected=ordered[:2]+sorted(ordered[2:],key=lambda x:x.get('recorded_at',''),reverse=True)[:2]
     sitemap=read_watch_sitemap() if any(row.get('public_watch') for row in selected) else {}
     for row in selected:
         url=row['url']
@@ -262,17 +263,59 @@ def followup_pass(work,git):
         git('-c','user.name=Tennis2025','-c','user.email=bot@users.noreply.github.com','commit','-m','Record read-only index inspection follow-up')
         git('push','origin','HEAD:main')
 
+def missing_final(row,current,now):
+    from datetime import datetime
+    if row.get('public_watch') or row.get('revision')!=current:return []
+    try:age=now-datetime.fromisoformat(row['recorded_at'].replace('Z','+00:00')).timestamp()
+    except Exception:return []
+    if not 0<=age<=86400:return []
+    return [i for i,k in enumerate(('google','yandex')) if re.fullmatch(r'(?:upcoming:)?[a-f0-9]{64}',current.get(k) or '')]
+
+def public_final(url):
+    import requests
+    from bs4 import BeautifulSoup
+    from datetime import datetime
+    r=requests.get(url,timeout=(3,6),allow_redirects=False,headers={'Cache-Control':'no-cache'})
+    if r.status_code!=200:return False
+    doc=BeautifulSoup(r.content.decode('utf-8'),'html.parser')
+    if not doc.find('link',rel='canonical',href=url) or not doc.select_one('[data-broadcast-status="ended"]'):return False
+    if 'Матч завершён' not in doc.get_text(' ',strip=True):return False
+    for script in doc.select('script[type="application/ld+json"]'):
+        graph=json.loads(script.string or '{}')
+        if not isinstance(graph,dict):continue
+        nodes=graph.get('@graph',[])
+        ends=[n.get('endDate') for n in nodes if n.get('@type')=='SportsEvent']
+        for n in nodes:
+            if n.get('@type')!='VideoObject':continue
+            pub=n.get('publication') or {}
+            end=pub.get('endDate')
+            if pub.get('@type')=='BroadcastEvent' and end and ends==[end] and n.get('embedUrl'):
+                if datetime.fromisoformat(pub['startDate']).timestamp()<datetime.fromisoformat(end).timestamp()<=time.time():return True
+    return False
+
+def recovery_rows(work):
+    path=work/'render_audit.json'
+    if not path.exists():return []
+    rows=current_rows(json.loads(path.read_text()))
+    return [(x['url'],x['revision']) for x in reversed(rows) if missing_final(x,revision_state(work,x['url']),time.time())][:8]
+
 def watch_inspection():
     # Use existing Render service, not ChatGPT or Actions scheduling.
     time.sleep(10)
     while True:
         try:
-            if enabled():run(None,read_only=True)
+            if enabled():
+                for url,rev in run(None,scan=True):
+                    try:
+                        if public_final(url):
+                            print('FINAL_RECONCILE',url,run(url,recover=rev),flush=True)
+                    except Exception as exc:print('FINAL_PENDING',url,type(exc).__name__,flush=True)
+                run(None,read_only=True)
         except Exception as exc:
             print('INDEX_READ_ONLY pending',type(exc).__name__,flush=True)
         time.sleep(900)
 
-def run(url, accepted=None, retry=False, read_only=False):
+def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=None):
     with LOCK, tempfile.TemporaryDirectory() as tmp:
         base={"PATH":ENV["PATH"],"HOME":tmp,"LANG":"C.UTF-8"}
         ask=Path(tmp)/"ask"
@@ -287,6 +330,7 @@ def run(url, accepted=None, retry=False, read_only=False):
         for name in FILES[:2]:
             if not isinstance(json.loads((work/name).read_text()),dict):
                 raise ValueError()
+        if scan:return recovery_rows(work)
         if read_only:
             return followup_pass(work,git)
         if url is None:
@@ -309,6 +353,10 @@ def run(url, accepted=None, retry=False, read_only=False):
             return True
         previous=queue.get(url)
         engines=previous if retry and isinstance(previous,list) else [0,1]
+        if recover is not None:
+            if url in queue or (url,recover) not in recovery_rows(work):return False
+            engines=[i for i,k in enumerate(('google','yandex')) if re.fullmatch(r'(?:upcoming:)?[a-f0-9]{64}',recover.get(k) or '')]
+            if not engines:return False
         queue[url]="inflight"
         save()
         if accepted: accepted.set()
@@ -342,7 +390,7 @@ def run(url, accepted=None, retry=False, read_only=False):
             failed=[i for i,(success,_) in zip(engines,results) if not success]
             ok=not failed
         if ok: del queue[url]
-        else: queue[url]=failed if accepted else "retry"
+        else: queue[url]=failed if accepted or recover is not None else "retry"
         save()
         return ok
 
