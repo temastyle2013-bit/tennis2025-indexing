@@ -855,6 +855,20 @@ def cycle_monitor():
         time.sleep(12)
         cycle_event.clear()
 
+def started_broadcasts(page,base,now):
+    import datetime
+    started=set()
+    for row in page.select('.ts-match[data-ts-confirmed-live-until]'):
+        link=row.select_one('a.ts-link[href]')
+        clock=row.select_one('time[datetime]')
+        if not link or not clock or 'Матч начался' not in link.get_text(' ',strip=True):continue
+        slug=link['href'].removeprefix(base).lstrip('/')
+        if not re.fullmatch(r'[a-z0-9_-]{2,100}',slug):continue
+        try:age=now-datetime.datetime.fromisoformat(clock['datetime']).timestamp()
+        except (ValueError,TypeError,OverflowError):continue
+        if 0<=age<43200:started.add(slug)
+    return started
+
 def watch_ok():
     import requests,datetime
     from bs4 import BeautifulSoup
@@ -938,9 +952,12 @@ def watch_ok():
     refresh=0
     lastlog=0
     wake=0
-    def signal():
-        try:requests.get('https://tennis2025-turbo-gateway.onrender.com/healthz',timeout=12)
-        except Exception:pass
+    check_at=0
+    def signal(count=0):
+        try:
+            r=requests.get('https://tennis2025-turbo-gateway.onrender.com/healthz',timeout=12,allow_redirects=False)
+            if count:print('OKWATCH active gateway',count,r.status_code,flush=True)
+        except Exception as exc:print('OKWATCH gateway error',type(exc).__name__,flush=True)
     with ThreadPoolExecutor(8) as pool, ThreadPoolExecutor(1) as schedule_pool:
         schedule_future=None
         while True:
@@ -973,6 +990,11 @@ def watch_ok():
                         except (ValueError,TypeError):continue
                         if -43200<ts-time.time()<86400:active[slug]=ts
                     jobs=active
+                    if tick>=check_at:
+                        started=started_broadcasts(page,base,time.time())
+                        if started:
+                            pool.submit(signal,len(started))
+                            check_at=tick+240
                     if time.time()<1797714000:
                         for slug in pinned:jobs.setdefault(slug,0)
                     for key in list(OK_FEED):
@@ -996,6 +1018,10 @@ if __name__=="__main__":
         d["issue"]["body"]+="?bad"
         assert not event(d)
         test_watch_binding()
+        from bs4 import BeautifulSoup
+        sample='<div class="ts-match" data-ts-confirmed-live-until="x"><time datetime="2026-12-23T08:22:00+03:00"></time><a class="ts-link" href="/unit_test">Матч начался · Смотреть</a></div>'
+        for label,expected in [('Матч начался',{'unit_test'}),('Эфир завершён',set()),('Смотреть',set())]:
+            assert started_broadcasts(BeautifulSoup(sample.replace('Матч начался',label),'html.parser'),'https://tennis2025.ru/',1798009615)==expected
         live={'a':dict(id='123456789',first=1000,checked=1059)}
         assert owner_live_feed(live,1059.999)==live
         assert owner_live_feed(live,1058)=={}
