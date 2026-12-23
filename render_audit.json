@@ -8256,5 +8256,66 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/nepliy_goto_2412",
+    "recorded_at": "2026-12-23T15:21:33Z",
+    "revision": {
+      "google": "upcoming:870b3a026a9be8469d492ceef4390d3efec3233715060078f17e3536ac16502c",
+      "yandex": "upcoming:98ea673ebc050d9d2451b3b90f90168a7ef4231c75ff3846cae18c04a1468bf0"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-23T15:21:31.777167+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-23T15:21:18.484711+00:00",
+          "http": 200,
+          "samples_checked": 2173,
+          "sample_total": 2173,
+          "sample_cache_age_seconds": 110,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-23T18:16:48.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
