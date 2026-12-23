@@ -877,7 +877,13 @@ def watch_ok():
     cache={}
     targets={}
     def get(url):
-        r=requests.get(url,timeout=(3,5),allow_redirects=False)
+        try:
+            r=requests.get(url,timeout=(3,5),allow_redirects=False)
+        except requests.exceptions.Timeout:
+            # One bounded retry for read-only match and OK embed checks.
+            r=requests.get(url,timeout=(2,3),allow_redirects=False)
+            if r.status_code==200:
+                print('OKWATCH retry recovered', 'embed' if url.startswith('https://ok.ru/') else 'page',flush=True)
         if r.status_code!=200: raise ValueError('http'+str(r.status_code))
         page=BeautifulSoup(r.content,'html.parser')
         page._ts_raw=r.text
