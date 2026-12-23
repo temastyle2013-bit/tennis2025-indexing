@@ -2287,7 +2287,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-23T14:51:45.023399+00:00",
+          "checked_at": "2026-12-23T16:43:37.912947+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -2309,9 +2309,9 @@
             "history_mismatch",
             "crawl_before_event"
           ],
-          "attempts": 13,
+          "attempts": 14,
           "followup_status": "scheduled",
-          "next_check": 1798041094
+          "next_check": 1798047794
         },
         {
           "engine": "yandex",
@@ -2337,9 +2337,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-23T14:51:45Z",
+      "checked_at": "2026-12-23T16:43:38Z",
       "queue_status": "scheduled",
-      "next_check": 1798041094
+      "next_check": 1798047794
     }
   },
   {
@@ -4076,7 +4076,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-23T14:35:56.276036+00:00",
+          "checked_at": "2026-12-23T16:43:27.709972+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -4097,9 +4097,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 14,
+          "attempts": 15,
           "followup_status": "scheduled",
-          "next_check": 1798040144
+          "next_check": 1798047794
         },
         {
           "engine": "yandex",
@@ -4125,9 +4125,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-23T14:35:57Z",
+      "checked_at": "2026-12-23T16:43:28Z",
       "queue_status": "scheduled",
-      "next_check": 1798040144
+      "next_check": 1798047794
     }
   },
   {
@@ -8144,32 +8144,30 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-23T15:23:31.976188+00:00",
+          "checked_at": "2026-12-23T16:44:01.357343+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "google_canonical": "https://tennis2025.ru/bartone_yamalapalli_2412",
+          "user_canonical": "https://tennis2025.ru/bartone_yamalapalli_2412",
+          "last_crawl": "2026-12-23T16:10:59Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "different",
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
+          "revision_history_matches": false,
+          "canonical_status": "confirmed",
           "current_revision_status": "pending",
           "pending_reasons": [
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_different"
+            "history_mismatch"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798042998
+          "next_check": 1798047794
         },
         {
           "engine": "yandex",
@@ -8195,9 +8193,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-23T15:23:33Z",
+      "checked_at": "2026-12-23T16:44:02Z",
       "queue_status": "scheduled",
-      "next_check": 1798042998
+      "next_check": 1798047794
     }
   },
   {
@@ -8264,32 +8262,30 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-23T15:23:44.510976+00:00",
+          "checked_at": "2026-12-23T16:43:49.529001+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "google_canonical": "https://tennis2025.ru/milovanova_uchijima_2412",
+          "user_canonical": "https://tennis2025.ru/milovanova_uchijima_2412",
+          "last_crawl": "2026-12-23T16:10:59Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "different",
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
+          "revision_history_matches": false,
+          "canonical_status": "confirmed",
           "current_revision_status": "pending",
           "pending_reasons": [
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_different"
+            "history_mismatch"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798042998
+          "next_check": 1798047794
         },
         {
           "engine": "yandex",
@@ -8315,9 +8311,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-23T15:23:44Z",
+      "checked_at": "2026-12-23T16:43:49Z",
       "queue_status": "scheduled",
-      "next_check": 1798042998
+      "next_check": 1798047794
     }
   },
   {
