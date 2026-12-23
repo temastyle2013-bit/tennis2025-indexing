@@ -8197,5 +8197,64 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/arifullina_matsumoto_2412",
+    "recorded_at": "2026-12-23T15:20:49Z",
+    "revision": {
+      "google": "upcoming:212a7d3ed83cfe1cde10c10137644b96b815c0498f344fab2517f564501fdf0f",
+      "yandex": "upcoming:2ed2bcd3654e094519f00f2c79fef5d9799e80eee8a7f9259a2c8fc4cb857781"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-23T15:20:48.077080+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-23T15:20:38.378187+00:00",
+          "http": 200,
+          "samples_checked": 2173,
+          "sample_total": 2173,
+          "sample_cache_age_seconds": 70,
+          "search_index": "not_confirmed",
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
