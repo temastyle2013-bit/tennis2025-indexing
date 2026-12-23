@@ -8138,5 +8138,64 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/milovanova_uchijima_2412",
+    "recorded_at": "2026-12-23T15:20:06Z",
+    "revision": {
+      "google": "upcoming:b238dd275b5ac8ff603fb90bd2d6decf4896d2f83c4046e71ee2ebdb3920986a",
+      "yandex": "upcoming:30c065f4165039a574beef92590a2979cf03154c5ee3522abba704307c3d38a8"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-23T15:20:05.376876+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-23T15:19:55.979460+00:00",
+          "http": 200,
+          "samples_checked": 2173,
+          "sample_total": 2173,
+          "sample_cache_age_seconds": 28,
+          "search_index": "not_confirmed",
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
