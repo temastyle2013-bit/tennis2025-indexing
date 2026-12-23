@@ -505,13 +505,12 @@ def panel_url(header, data):
     return 'https://tennis2025.ru/'+slug
 
 def owner_live_feed(entries, now, ready_only=True):
-    """Raw observations protect scheduling; public start signals wait 60 seconds."""
+    """Publish a unique, fresh owner LIVE observation immediately."""
     ids=[v['id'] for v in entries.values()]
     return {k:v for k,v in entries.items()
             if type(v.get('first')) is int and type(v.get('checked')) is int
             and 0<v['first']<=v['checked']<=now and now-v['checked']<22
-            and ids.count(v['id'])==1
-            and (not ready_only or now>=v['first']+60)}
+            and ids.count(v['id'])==1}
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -957,6 +956,10 @@ def watch_ok():
                 if tick>=refresh and schedule_future is None:
                     refresh=tick+20
                     schedule_future=schedule_pool.submit(fetch_watch_schedule,get,base,time.time())
+                    if not jobs:
+                        # Consume a cold-start schedule immediately, without an extra poll interval.
+                        page=schedule_future.result()
+                        schedule_future=None
                 if page is not None:
                     if tick-lastlog>300:print('OKWATCH public script', 'checkOwnerStart' in str(page),flush=True)
                     active={}
@@ -983,7 +986,7 @@ def watch_ok():
                     pool.submit(signal)
                     wake=tick+25
             except Exception as e:print('OKWATCH loop',type(e).__name__,flush=True)
-            time.sleep(max(1,(6 if any(v[1] for v in cache.values()) else 10)-(time.monotonic()-tick)))
+            time.sleep(max(1,(3 if any(v[1] for v in cache.values()) else 10)-(time.monotonic()-tick)))
 
 if __name__=="__main__":
     scripts()
@@ -994,14 +997,16 @@ if __name__=="__main__":
         assert not event(d)
         test_watch_binding()
         live={'a':dict(id='123456789',first=1000,checked=1059)}
-        assert owner_live_feed(live,1059.999)=={}
+        assert owner_live_feed(live,1059.999)==live
+        assert owner_live_feed(live,1058)=={}
+        assert owner_live_feed({'a':dict(id='123456789',first=1000,checked=1000)},1000)
         assert owner_live_feed(live,1060)==live
         assert owner_live_feed(live,1059,False)==live
         assert owner_live_feed(live,1081)=={}
         assert owner_live_feed({**live,'b':dict(id='123456789',first=1000,checked=1060)},1060)=={}
         repeated={'a':dict(id='123456789',first=1000,checked=1061)}
         assert owner_live_feed(repeated,1061)==repeated
-        print('LIVE_2212 public deadline and raw priority tests passed')
+        print('LIVE_2312 immediate and raw priority tests passed')
         for key in ('1','main'):
             fixture=f'<section data-broadcast-status="ended"><h1>x</h1><div data-ts-watch="primary"><template data-ts-stream="{key}"><iframe width="560" height="315" src="x"></iframe></template><div data-ts-view="{key}"></div></div></section>'
             expected=dict(marker='ended',main_embed='x',visible_dates=[],graph={},geo='',canonical='',cover='')
