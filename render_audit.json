@@ -8080,5 +8080,63 @@
       "queue_status": "scheduled",
       "next_check": 1798040144
     }
+  },
+  {
+    "url": "https://tennis2025.ru/bartone_yamalapalli_2412",
+    "recorded_at": "2026-12-23T15:19:28Z",
+    "revision": {
+      "google": "upcoming:8ef58b606422313073d08ab93115eb2fc3980d970228bbd5c23b1f7d54780a5a",
+      "yandex": "upcoming:33a7a42b2166c94ec13097e47ebcf94d5d8cc74f9faa44f7b7bb515071bd694f"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-23T15:19:27.375165+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-23T15:19:27.785798+00:00",
+          "http": 200,
+          "samples_checked": 2173,
+          "sample_total": 2173,
+          "search_index": "not_confirmed",
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
