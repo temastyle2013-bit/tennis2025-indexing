@@ -72,11 +72,11 @@
     "https://tennis2025.ru/milovanova_desai_2212": "ended:4f30e84db01652561fbaa9a79a996d6bd02f1cfd3b36d7db005e38a1dbddee21",
     "https://tennis2025.ru/bartone_nulkar_2212": "ended:c9653bbc1eccd27b91a24603c17e8ee370afe551b24d6f5293b222f5eac6e9bc",
     "https://tennis2025.ru/kuharenko_seidel_2212": "ended:48e5cc525fdba405ea3c610f4dbe64c9b711dd7ac8e77bca97fd235083757174",
-    "https://tennis2025.ru/yashina_tzeng_2312": "ended:c7bb41b0d00982b94b30bbef8f25d4ea86a08ad6d9e16416ca82e840eac682cd",
+    "https://tennis2025.ru/yashina_tzeng_2312": "ended:d6637a1d3b02a670b68f1091e92aa5308ec0879be49c5a3c857e6551cd5e7119",
     "https://tennis2025.ru/nepliy_mundhe_2312": "fdcbc99b564b063c091c5481b3719e8f5a22a01a65c7e396d86f6b5896fef5f8",
     "https://tennis2025.ru/arifullina_pawlikowska_2312": "5305edb3f99a737f19a0d34f2f69438eea130ff09088c577bf8c6ef377f84eae"
   },
-  "count": 12,
+  "count": 13,
   "day": "2026-12-22",
   "previous_ended": {
     "https://tennis2025.ru/demin_honda_1412": "ended:28effbb8d3a7423982f66e89a9e68759382bf822291672871f3bb8ed0e080ad3",
@@ -100,7 +100,8 @@
     "https://tennis2025.ru/alexandrova_garland_2012": "ended:ef423af9a139d8fe618b72af15cb499755230cf655720c57454c36a9c4a3f7c5",
     "https://tennis2025.ru/bartone_nulkar_2212": "ended:83f688ee3d7cf73a76c560e7d8283bab60dd448182fca05e4c5ff9553b391676",
     "https://tennis2025.ru/milovanova_desai_2212": "ended:319d824ac8ebb62926f86620c5caac7bc34562e0b3083aacb2d7758e1bf5e279",
-    "https://tennis2025.ru/kuharenko_seidel_2212": "ended:dd3adee618e19959fc31c5811474ab085b99197e588fd81e3cbaafa616295aa8"
+    "https://tennis2025.ru/kuharenko_seidel_2212": "ended:dd3adee618e19959fc31c5811474ab085b99197e588fd81e3cbaafa616295aa8",
+    "https://tennis2025.ru/yashina_tzeng_2312": "ended:c7bb41b0d00982b94b30bbef8f25d4ea86a08ad6d9e16416ca82e840eac682cd"
   },
   "accepted_ended": {
     "accepted-ended:google:https://tennis2025.ru/osaka_anisimova_1212:ended:c23fd8b2b04a2af4d3ce0b70f37ff1410b4c2a6c831f409d28344655e4ae998f": "ended:c23fd8b2b04a2af4d3ce0b70f37ff1410b4c2a6c831f409d28344655e4ae998f",
@@ -197,6 +198,7 @@
     "accepted-ended:google:https://tennis2025.ru/milovanova_desai_2212:ended:4f30e84db01652561fbaa9a79a996d6bd02f1cfd3b36d7db005e38a1dbddee21": "ended:4f30e84db01652561fbaa9a79a996d6bd02f1cfd3b36d7db005e38a1dbddee21",
     "accepted-ended:google:https://tennis2025.ru/kuharenko_seidel_2212:ended:dd3adee618e19959fc31c5811474ab085b99197e588fd81e3cbaafa616295aa8": "ended:dd3adee618e19959fc31c5811474ab085b99197e588fd81e3cbaafa616295aa8",
     "accepted-ended:google:https://tennis2025.ru/kuharenko_seidel_2212:ended:48e5cc525fdba405ea3c610f4dbe64c9b711dd7ac8e77bca97fd235083757174": "ended:48e5cc525fdba405ea3c610f4dbe64c9b711dd7ac8e77bca97fd235083757174",
-    "accepted-ended:google:https://tennis2025.ru/yashina_tzeng_2312:ended:c7bb41b0d00982b94b30bbef8f25d4ea86a08ad6d9e16416ca82e840eac682cd": "ended:c7bb41b0d00982b94b30bbef8f25d4ea86a08ad6d9e16416ca82e840eac682cd"
+    "accepted-ended:google:https://tennis2025.ru/yashina_tzeng_2312:ended:c7bb41b0d00982b94b30bbef8f25d4ea86a08ad6d9e16416ca82e840eac682cd": "ended:c7bb41b0d00982b94b30bbef8f25d4ea86a08ad6d9e16416ca82e840eac682cd",
+    "accepted-ended:google:https://tennis2025.ru/yashina_tzeng_2312:ended:d6637a1d3b02a670b68f1091e92aa5308ec0879be49c5a3c857e6551cd5e7119": "ended:d6637a1d3b02a670b68f1091e92aa5308ec0879be49c5a3c857e6551cd5e7119"
   }
 }
