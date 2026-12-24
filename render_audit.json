@@ -9555,5 +9555,49 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/chwalinska_wang_xiyu_2512",
+    "recorded_at": "2026-12-24T15:14:51Z",
+    "revision": {
+      "google": "upcoming:9c5b5317eaac3b5cf2f5674672030f7e16cf6e47f6f09809f0420dbc45ae5e14",
+      "yandex": "upcoming:704b0d23540086c6dcf902ac2e6c7d18e56aace8e241855132995cd99e1c7a47"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "unavailable",
+        "inspection": {
+          "engine": "google",
+          "search_index": "unavailable",
+          "checked_at": "2026-12-24T15:14:51Z"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "unavailable",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "unavailable",
+          "checked_at": "2026-12-24T15:14:51Z"
+        }
+      }
+    ]
   }
 ]
