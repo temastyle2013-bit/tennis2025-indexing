@@ -1016,6 +1016,81 @@ def watch_ok():
             except Exception as e:print('OKWATCH loop',type(e).__name__,flush=True)
             time.sleep(max(1,(3 if any(v[1] for v in cache.values()) else 10)-(time.monotonic()-tick)))
 
+def quarter_rows(data):
+    import html
+    clean=re.sub(r'(?is)<(script|style)\b.*?</\1>', '', data)
+    rows=[]
+    for tr in re.findall(r'(?is)<tr\b[^>]*>(.*?)</tr>',clean):
+        cells=[' '.join(html.unescape(re.sub('<[^>]+>', ' ', c)).split())
+               for c in re.findall(r'(?is)<td\b[^>]*>(.*?)</td>',tr)]
+        if len(cells)>=2 and re.match(r'^\d+\.',cells[0]):
+            rows.append(' | '.join(cells))
+    return rows
+
+def economy_entry_watch():
+    # Temporary, read-only copy of observe48.quarters. No Tilda, AI, GitHub or messages.
+    from collections import Counter
+    from datetime import datetime, timezone
+    from urllib.request import build_opener, HTTPRedirectHandler, Request
+    UTC=timezone.utc
+    end=datetime.fromisoformat('2026-12-27T16:23:00+03:00').timestamp()
+    if time.time()>=end:return
+    class NoRedirect(HTTPRedirectHandler):
+        def redirect_request(self,*a,**k):return None
+    base='https://canaltenis.com/entry-list-'
+    feeds={k:base+k+'-2027/' for k in (
+        'atp-brisbane','atp-hong-kong','atp-adelaida','atp-auckland',
+        'wta-brisbane','wta-auckland','wta-125-canberra',
+        'atp-challenger-nottingham','atp-challenger-noumea',
+        'atp-challenger-los-angeles-chile','atp-challenger-canberra',
+        'atp-challenger-bengaluru')}
+    feeds.update(index='https://canaltenis.com/category/entrylist/',
+                 itf='https://www.toursharetennis.com/tracker')
+    print('TS15 read-only until 2026-12-27 16:23 MSK',flush=True)
+    last={}
+    cooldown={}
+    slot=-1
+    while time.time()<end:
+        now=time.time()
+        if int(now//900)==slot:
+            time.sleep(max(1,min(end,(slot+1)*900)-now))
+            continue
+        slot=int(now//900)
+        report={'slot':slot,'utc':datetime.now(UTC).isoformat(),'ok':0,'gaps':{},'changes':{}}
+        for key,url in feeds.items():
+            if time.time()>=end:break
+            if cooldown.get(key,0)>time.time():
+                report['gaps'][key]='cooldown'
+                continue
+            try:
+                with build_opener(NoRedirect()).open(Request(url,headers={'User-Agent':'Tennis2025-source-monitor/1.0'}),timeout=7) as resp:
+                    data=resp.read(768001)
+                    if len(data)>768000 or resp.status!=200:raise ValueError()
+                doc=data.decode('utf-8')
+                if key=='index':
+                    rows=sorted(set(re.findall(r'href=["\x27](https://canaltenis.com/entry-list-[^"\x27 ]+/)',doc)))
+                elif key=='itf':
+                    rows=sorted(set(re.findall(r'List[s]? published [^<]{1,55}UTC',doc)))+sorted(set(re.findall(r'/tracker/([mw]-itf-[a-z]+-\d{4}-\d{3})',doc)))
+                else:
+                    rows=quarter_rows(doc)
+                if len(rows)<(2 if key in ('index','itf') else 16):raise ValueError()
+                old=last.get(key)
+                if old and rows!=old:
+                    report['changes'][key]=[list((Counter(rows)-Counter(old)).elements())[:3],list((Counter(old)-Counter(rows)).elements())[:3]]
+                if old and len(rows)<len(old):
+                    report['gaps'][key]='shorter-review'
+                else:
+                    last[key]=rows
+                report['ok']+=1
+                time.sleep(1)
+            except Exception as exc:
+                status=getattr(exc,'code',type(exc).__name__)
+                report['gaps'][key]=status
+                if status in (403,429):
+                    delay=exc.headers.get('Retry-After','')
+                    cooldown[key]=time.time()+max(3600,int(delay) if delay.isdigit() else 86400)
+        print('TS15 shadow',json.dumps(report,ensure_ascii=False)[:3800],flush=True)
+
 if __name__=="__main__":
     scripts()
     if "--test" in sys.argv:
@@ -1066,5 +1141,6 @@ if __name__=="__main__":
         threading.Thread(target=watch_ok,daemon=True).start()
         threading.Thread(target=cycle_monitor,daemon=True).start()
         threading.Thread(target=watch_inspection,daemon=True).start()
+        threading.Thread(target=economy_entry_watch,daemon=True).start()
         ThreadingHTTPServer(("0.0.0.0",int(ENV.get("PORT","10000"))),Handler).serve_forever()
 
