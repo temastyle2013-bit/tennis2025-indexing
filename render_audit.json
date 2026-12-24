@@ -9436,7 +9436,70 @@
           "source": "in_search_samples"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-24T15:16:13.728049+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "different",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_different"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798128958
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-24T15:16:02.131009+00:00",
+          "http": 200,
+          "samples_checked": 2177,
+          "sample_total": 2176,
+          "sample_cache_age_seconds": 72,
+          "search_index": "not_confirmed",
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_unavailable"
+          ],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "scheduled",
+          "next_check": 1798128958
+        }
+      ],
+      "checked_at": "2026-12-24T15:16:15Z",
+      "queue_status": "scheduled",
+      "next_check": 1798128958
+    }
   },
   {
     "url": "https://tennis2025.ru/milovanova_bednarz_2512",
@@ -9495,7 +9558,70 @@
           "source": "in_search_samples"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-24T15:16:25.937846+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "different",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_different"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798128958
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-24T15:16:18.230788+00:00",
+          "http": 200,
+          "samples_checked": 2177,
+          "sample_total": 2176,
+          "sample_cache_age_seconds": 88,
+          "search_index": "not_confirmed",
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_unavailable"
+          ],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "scheduled",
+          "next_check": 1798128958
+        }
+      ],
+      "checked_at": "2026-12-24T15:16:26Z",
+      "queue_status": "scheduled",
+      "next_check": 1798128958
+    }
   },
   {
     "url": "https://tennis2025.ru/swiatek_paolini_2512",
@@ -9598,7 +9724,70 @@
           "checked_at": "2026-12-24T15:14:51Z"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-24T15:16:58.418815+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "different",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_different"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798128958
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-24T15:16:48.532136+00:00",
+          "http": 200,
+          "samples_checked": 2177,
+          "sample_total": 2176,
+          "sample_cache_age_seconds": 119,
+          "search_index": "not_confirmed",
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_unavailable"
+          ],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "scheduled",
+          "next_check": 1798128958
+        }
+      ],
+      "checked_at": "2026-12-24T15:16:58Z",
+      "queue_status": "scheduled",
+      "next_check": 1798128958
+    }
   },
   {
     "url": "https://tennis2025.ru/lys_wang_xinyu_2512",
@@ -9657,6 +9846,69 @@
           "source": "in_search_samples"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-24T15:16:43.128044+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "different",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_different"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798128958
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-24T15:16:32.456193+00:00",
+          "http": 200,
+          "samples_checked": 2177,
+          "sample_total": 2176,
+          "sample_cache_age_seconds": 102,
+          "search_index": "not_confirmed",
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_unavailable"
+          ],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "scheduled",
+          "next_check": 1798128958
+        }
+      ],
+      "checked_at": "2026-12-24T15:16:44Z",
+      "queue_status": "scheduled",
+      "next_check": 1798128958
+    }
   }
 ]
