@@ -9496,5 +9496,64 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/swiatek_paolini_2512",
+    "recorded_at": "2026-12-24T15:14:03Z",
+    "revision": {
+      "google": "upcoming:21507e7cf80a50cccb706e4c77dec387a7cce0d04fa98aef22477ac3b877d012",
+      "yandex": "upcoming:ea84b3f5703d4d19dd96d13f453fd3de4d32544e4778cca330552341a716aa67"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-24T15:14:02.775761+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-24T15:13:54.930018+00:00",
+          "http": 200,
+          "samples_checked": 2176,
+          "sample_total": 2176,
+          "sample_cache_age_seconds": 111,
+          "search_index": "not_confirmed",
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
