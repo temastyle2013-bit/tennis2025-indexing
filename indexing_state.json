@@ -78,9 +78,9 @@
     "https://tennis2025.ru/bartone_yamalapalli_2412": "ended:6d629cfe7335374ba7090b9527a0acc036e771882690465503131cfbeedf77ba",
     "https://tennis2025.ru/milovanova_uchijima_2412": "ended:48dcdce8cfce42ed701b05fb79052967faae2bb0e693d31bc566053df6a06e5d",
     "https://tennis2025.ru/arifullina_matsumoto_2412": "ended:2f3c7b78d7abbca8a444ca9f6b63e3c1ee482f0a0616d2ab74034b991050a2c3",
-    "https://tennis2025.ru/nepliy_goto_2412": "cd265c6ebd8e63c6d8c0cc541133d1583beb247b5859579615590979f05c9612"
+    "https://tennis2025.ru/nepliy_goto_2412": "ended:c266457b9ad33fa8cd5bdf0803c0a43fb09cf4fc19066ec42ce8e4c1e0df1a61"
   },
-  "count": 0,
+  "count": 1,
   "day": "2026-12-24",
   "previous_ended": {
     "https://tennis2025.ru/demin_honda_1412": "ended:28effbb8d3a7423982f66e89a9e68759382bf822291672871f3bb8ed0e080ad3",
@@ -216,6 +216,7 @@
     "accepted-ended:google:https://tennis2025.ru/milovanova_uchijima_2412:ended:5f65e2674b18c1563fcf17dcab79fbbace83464608f29f496dc54db45ef03636": "ended:5f65e2674b18c1563fcf17dcab79fbbace83464608f29f496dc54db45ef03636",
     "accepted-ended:google:https://tennis2025.ru/milovanova_uchijima_2412:ended:48dcdce8cfce42ed701b05fb79052967faae2bb0e693d31bc566053df6a06e5d": "ended:48dcdce8cfce42ed701b05fb79052967faae2bb0e693d31bc566053df6a06e5d",
     "accepted-ended:google:https://tennis2025.ru/arifullina_matsumoto_2412:ended:a7babac64ca25419d1bd5e78d494bc7e9aab85ca227e61b58c3a8df04fcdb64f": "ended:a7babac64ca25419d1bd5e78d494bc7e9aab85ca227e61b58c3a8df04fcdb64f",
-    "accepted-ended:google:https://tennis2025.ru/arifullina_matsumoto_2412:ended:2f3c7b78d7abbca8a444ca9f6b63e3c1ee482f0a0616d2ab74034b991050a2c3": "ended:2f3c7b78d7abbca8a444ca9f6b63e3c1ee482f0a0616d2ab74034b991050a2c3"
+    "accepted-ended:google:https://tennis2025.ru/arifullina_matsumoto_2412:ended:2f3c7b78d7abbca8a444ca9f6b63e3c1ee482f0a0616d2ab74034b991050a2c3": "ended:2f3c7b78d7abbca8a444ca9f6b63e3c1ee482f0a0616d2ab74034b991050a2c3",
+    "accepted-ended:google:https://tennis2025.ru/nepliy_goto_2412:ended:c266457b9ad33fa8cd5bdf0803c0a43fb09cf4fc19066ec42ce8e4c1e0df1a61": "ended:c266457b9ad33fa8cd5bdf0803c0a43fb09cf4fc19066ec42ce8e4c1e0df1a61"
   }
 }
