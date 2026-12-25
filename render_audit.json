@@ -10777,5 +10777,64 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/sabalenka_rybakina_2612",
+    "recorded_at": "2026-12-25T21:14:10Z",
+    "revision": {
+      "google": "upcoming:b9e27e761325b9bb63a00bc70342d61835a486ccf079f61911b30ce3ce7286d5",
+      "yandex": "upcoming:51d5610ae1afccc64426874482b2d0b0983d695387b6f03063bbd2f36fd98fcc"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-25T21:14:08.842270+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-25T21:13:59.140295+00:00",
+          "http": 200,
+          "samples_checked": 2827,
+          "sample_total": 2827,
+          "sample_cache_age_seconds": 75,
+          "search_index": "not_confirmed",
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
