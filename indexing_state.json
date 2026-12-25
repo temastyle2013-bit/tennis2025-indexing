@@ -80,13 +80,13 @@
     "https://tennis2025.ru/arifullina_matsumoto_2412": "ended:2f3c7b78d7abbca8a444ca9f6b63e3c1ee482f0a0616d2ab74034b991050a2c3",
     "https://tennis2025.ru/nepliy_goto_2412": "ended:a2ef02cb608a778fefd8d5380a07057367dc7d7f1f4c736d296b8822fe5fed99",
     "https://tennis2025.ru/sabalenka_osaka_2512": "ended:6e083b925f63ce82b0b0b19b0d189848b9000e232b1750048e7afa6cb825e907",
-    "https://tennis2025.ru/arifullina_sziedat_2512": "cd97663533117ae4b0bcbdb65442ede6ade4e11183082f0112dbd14a7806202d",
+    "https://tennis2025.ru/arifullina_sziedat_2512": "ended:718fd0ddf7921b590e6d3fd806ce715bc81468569594c719e356c623f031605b",
     "https://tennis2025.ru/milovanova_bednarz_2512": "ended:5bceff84103b790acea15735d0b135ab60c1fc13df42a9d7ba0c71e9f7235e58",
     "https://tennis2025.ru/swiatek_paolini_2512": "upcoming:fda01b11a5e07524ac08f8f86eb700858f626df8228dfc9dcb3a94ca7886ee43",
     "https://tennis2025.ru/lys_wang_xinyu_2512": "upcoming:d2d90e1d6d595bceacb9257c2a3e4c255f18724a86e3a02945d8c8dc5816f880",
     "https://tennis2025.ru/chwalinska_wang_xiyu_2512": "upcoming:8add95d7ec28ce18795977df1d2aa6ee37d515f81406e6a8d9cdbcf5bfc40450"
   },
-  "count": 2,
+  "count": 3,
   "day": "2026-12-25",
   "previous_ended": {
     "https://tennis2025.ru/demin_honda_1412": "ended:28effbb8d3a7423982f66e89a9e68759382bf822291672871f3bb8ed0e080ad3",
@@ -229,6 +229,7 @@
     "accepted-ended:google:https://tennis2025.ru/nepliy_goto_2412:ended:a2ef02cb608a778fefd8d5380a07057367dc7d7f1f4c736d296b8822fe5fed99": "ended:a2ef02cb608a778fefd8d5380a07057367dc7d7f1f4c736d296b8822fe5fed99",
     "accepted-ended:google:https://tennis2025.ru/sabalenka_osaka_2512:ended:6e083b925f63ce82b0b0b19b0d189848b9000e232b1750048e7afa6cb825e907": "ended:6e083b925f63ce82b0b0b19b0d189848b9000e232b1750048e7afa6cb825e907",
     "accepted-ended:google:https://tennis2025.ru/milovanova_bednarz_2512:ended:4ca0f9fabdd48689148fde86e0feb33cef21c12708b0930d2d415856271c46ab": "ended:4ca0f9fabdd48689148fde86e0feb33cef21c12708b0930d2d415856271c46ab",
-    "accepted-ended:google:https://tennis2025.ru/milovanova_bednarz_2512:ended:5bceff84103b790acea15735d0b135ab60c1fc13df42a9d7ba0c71e9f7235e58": "ended:5bceff84103b790acea15735d0b135ab60c1fc13df42a9d7ba0c71e9f7235e58"
+    "accepted-ended:google:https://tennis2025.ru/milovanova_bednarz_2512:ended:5bceff84103b790acea15735d0b135ab60c1fc13df42a9d7ba0c71e9f7235e58": "ended:5bceff84103b790acea15735d0b135ab60c1fc13df42a9d7ba0c71e9f7235e58",
+    "accepted-ended:google:https://tennis2025.ru/arifullina_sziedat_2512:ended:718fd0ddf7921b590e6d3fd806ce715bc81468569594c719e356c623f031605b": "ended:718fd0ddf7921b590e6d3fd806ce715bc81468569594c719e356c623f031605b"
   }
 }
