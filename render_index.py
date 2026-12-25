@@ -335,6 +335,55 @@ def daily_video_probe(history):
     threading.Thread(target=probe,daemon=True).start()
     _video_daily=today
 
+def push_receipt(git,work):
+    # Only reconcile already recorded local changes. No remote API replay.
+    for attempt in range(3):
+        try:
+            git("push","origin","HEAD:main")
+            return
+        except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
+            if attempt==2:raise
+            time.sleep(2**attempt)
+        git("fetch","origin","main")
+        head=git("rev-parse","HEAD").strip()
+        remote=git("rev-parse","FETCH_HEAD").strip()
+        if head==remote or git("merge-base","HEAD","FETCH_HEAD").strip()==head:
+            git("merge","--ff-only","FETCH_HEAD")
+            return
+        base=git("rev-parse","HEAD^").strip()
+        if base==remote:continue
+        if git("merge-base","HEAD","FETCH_HEAD").strip()!=base:
+            raise RuntimeError("unexpected indexing history")
+        paths=git("diff","--name-only","HEAD^","HEAD").decode().splitlines()
+        if not set(paths)<=set(FILES+["render_pending.json"]):raise RuntimeError("unexpected receipt path")
+        changes={}
+        for name in paths:
+            def read(ref):
+                return json.loads(git("show",ref+":"+name))
+            changes[name]=merge_receipt(read("HEAD^"),read("HEAD"),read("FETCH_HEAD"))
+        # This is an isolated disposable clone. Keep all unrelated remote changes.
+        git("switch","--detach","FETCH_HEAD")
+        for name,data in changes.items():
+            (work/name).write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n")
+        git("add","--",*paths)
+        if not git("diff","--cached","--name-only"):return
+        git("-c","user.name=Tennis2025","-c","user.email=bot@users.noreply.github.com","commit","-m","Reconcile indexing receipts")
+
+def merge_receipt(base,ours,theirs):
+    if ours==base:return theirs
+    if theirs==base or ours==theirs:return ours
+    if all(isinstance(v,dict) for v in (base,ours,theirs)):
+        missing=object()
+        out=dict(theirs)
+        for k in set(base)|set(ours):
+            value=merge_receipt(base.get(k,missing),ours.get(k,missing),theirs.get(k,missing))
+            if value is missing:out.pop(k,None)
+            else:out[k]=value
+        return out
+    if all(isinstance(v,list) for v in (base,ours,theirs)) and ours[:len(base)]==base and theirs[:len(base)]==base:
+        return theirs+[x for x in ours[len(base):] if x not in theirs]
+    raise RuntimeError("conflicting receipt; review required")
+
 def followup_pass(work,git):
     # Durable read-only queue: latest event per URL, never the submission queue.
     # Store only observations in the existing audit journal. No URL submission or page writes.
@@ -368,7 +417,7 @@ def followup_pass(work,git):
     git('add','--',path.name)
     if git('diff','--cached','--name-only'):
         git('-c','user.name=Tennis2025','-c','user.email=bot@users.noreply.github.com','commit','-m','Record read-only index inspection follow-up')
-        git('push','origin','HEAD:main')
+        push_receipt(git,work)
 
 def missing_final(row,current,now):
     from datetime import datetime
@@ -471,14 +520,7 @@ def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=No
             git("add","--",pending.name,*[f for f in FILES if (work/f).exists()])
             if git("diff","--cached","--name-only"):
                 git("-c","user.name=Tennis2025","-c","user.email=bot@users.noreply.github.com","commit","-m","Record indexing event and state")
-                # Retry only the same commit, never rerun a submission or force-push.
-            for attempt in range(3):
-                try:
-                    git("push","origin","HEAD:main")
-                    break
-                except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
-                    if attempt==2:raise
-                    time.sleep(2**attempt)
+                push_receipt(git,work)
         if queue.get(url)=="inflight" or (accepted and not retry and url in queue):
             raise RuntimeError("Review previous unconfirmed run")
         if retry and url not in queue:
