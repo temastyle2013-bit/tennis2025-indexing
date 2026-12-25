@@ -10718,5 +10718,64 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/milovanova_seidel_2612",
+    "recorded_at": "2026-12-25T21:13:31Z",
+    "revision": {
+      "google": "upcoming:1e299dd739368b802455cbd824051c1c3453994ce6ca75744e39866834a661db",
+      "yandex": "upcoming:61e965eefef241ddefd29169a2ae10b79b1aed83b928da87fda86ca26f02ab77"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-25T21:13:30.342918+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-25T21:13:18.450582+00:00",
+          "http": 200,
+          "samples_checked": 2827,
+          "sample_total": 2827,
+          "sample_cache_age_seconds": 34,
+          "search_index": "not_confirmed",
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
