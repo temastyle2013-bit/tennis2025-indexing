@@ -824,7 +824,7 @@ def cycle_read():
     base='https://tennis2025.ru/'
     zone=timezone(timedelta(hours=3))
     def get(url):
-        selector='.ts-match' if url in (base,base+'en') else '[data-broadcast-status],section[data-ts-ok-live]'
+        selector='.ts-match,h1#ts-schedule-h1' if url in (base,base+'en') else '[data-broadcast-status],section[data-ts-ok-live]'
         for target in (url,url+'?ts-watch='+str(int(time.time())//20)):
             r=requests.get(target,timeout=(3,6),allow_redirects=False,headers={'Cache-Control':'no-cache','User-Agent':'Tennis2025-public-verification/1.0'})
             if r.status_code!=200:continue
@@ -848,17 +848,28 @@ def cycle_read():
         return result
     today=datetime.now(zone).date()
     def audit(path):
+        for suffix in ('','?ts-watch='+str(int(time.time())//60)):
+            try:
+                response=requests.get(base+path+suffix,timeout=(3,6),allow_redirects=False,
+                    headers={'Cache-Control':'no-cache','User-Agent':'Tennis2025-public-verification/1.0'})
+                if response.status_code!=200:continue
+                doc=BeautifulSoup(response.content.decode('utf-8','replace'),'html.parser')
+                if doc.select_one('h1#ts-schedule-h1'):
+                    return schedule_audit(doc,path,today)
+            except Exception:pass
+        print('TS_SCHEDULE_PENDING',path,flush=True)
+        return False
+    with ThreadPoolExecutor(2) as pool:list(pool.map(audit,['tomorrow','live','russian-tennis']))
+    def verified_rows(path):
         try:
-            response=requests.get(base+path,timeout=(3,6),allow_redirects=False)
-            if response.status_code!=200:raise ValueError('schedule unavailable')
-            return schedule_audit(BeautifulSoup(response.content.decode('utf-8','replace'),'html.parser'),path,today)
+            page=get(base+path)
+            schedule_audit(page,path,today)
+            return rows(page)
         except Exception as exc:
             print('TS_SCHEDULE_PENDING',path or '/',type(exc).__name__,flush=True)
-            return False
-    with ThreadPoolExecutor(2) as pool:list(pool.map(audit,['','en','tomorrow','live','russian-tennis']))
-    ru=rows(get(base))
-    try:en=rows(get(base+'en'))
-    except Exception:en={}
+            return {}
+    ru=verified_rows('')
+    en=verified_rows('en')
     sitemap=read_watch_sitemap()
     if not sitemap:
         try:
