@@ -83,10 +83,10 @@
     "https://tennis2025.ru/arifullina_sziedat_2512": "ended:84e686f136eab1c826ac1ea9f9fd1f2d0b517742606bcdcc3b0957c4059f9e7a",
     "https://tennis2025.ru/milovanova_bednarz_2512": "ended:5bceff84103b790acea15735d0b135ab60c1fc13df42a9d7ba0c71e9f7235e58",
     "https://tennis2025.ru/swiatek_paolini_2512": "fda01b11a5e07524ac08f8f86eb700858f626df8228dfc9dcb3a94ca7886ee43",
-    "https://tennis2025.ru/lys_wang_xinyu_2512": "4eae5ae8288ca201b430a4cbd6a69d3539d0eb17eed19cc9478714d1e67ee95e",
+    "https://tennis2025.ru/lys_wang_xinyu_2512": "ended:e4a8732606dd34b52496b39619906445e39a80a927b5cbe65441e1dd01a7b71d",
     "https://tennis2025.ru/chwalinska_wang_xiyu_2512": "upcoming:8add95d7ec28ce18795977df1d2aa6ee37d515f81406e6a8d9cdbcf5bfc40450"
   },
-  "count": 8,
+  "count": 9,
   "day": "2026-12-25",
   "previous_ended": {
     "https://tennis2025.ru/demin_honda_1412": "ended:28effbb8d3a7423982f66e89a9e68759382bf822291672871f3bb8ed0e080ad3",
@@ -232,6 +232,7 @@
     "accepted-ended:google:https://tennis2025.ru/milovanova_bednarz_2512:ended:4ca0f9fabdd48689148fde86e0feb33cef21c12708b0930d2d415856271c46ab": "ended:4ca0f9fabdd48689148fde86e0feb33cef21c12708b0930d2d415856271c46ab",
     "accepted-ended:google:https://tennis2025.ru/milovanova_bednarz_2512:ended:5bceff84103b790acea15735d0b135ab60c1fc13df42a9d7ba0c71e9f7235e58": "ended:5bceff84103b790acea15735d0b135ab60c1fc13df42a9d7ba0c71e9f7235e58",
     "accepted-ended:google:https://tennis2025.ru/arifullina_sziedat_2512:ended:718fd0ddf7921b590e6d3fd806ce715bc81468569594c719e356c623f031605b": "ended:718fd0ddf7921b590e6d3fd806ce715bc81468569594c719e356c623f031605b",
-    "accepted-ended:google:https://tennis2025.ru/arifullina_sziedat_2512:ended:84e686f136eab1c826ac1ea9f9fd1f2d0b517742606bcdcc3b0957c4059f9e7a": "ended:84e686f136eab1c826ac1ea9f9fd1f2d0b517742606bcdcc3b0957c4059f9e7a"
+    "accepted-ended:google:https://tennis2025.ru/arifullina_sziedat_2512:ended:84e686f136eab1c826ac1ea9f9fd1f2d0b517742606bcdcc3b0957c4059f9e7a": "ended:84e686f136eab1c826ac1ea9f9fd1f2d0b517742606bcdcc3b0957c4059f9e7a",
+    "accepted-ended:google:https://tennis2025.ru/lys_wang_xinyu_2512:ended:e4a8732606dd34b52496b39619906445e39a80a927b5cbe65441e1dd01a7b71d": "ended:e4a8732606dd34b52496b39619906445e39a80a927b5cbe65441e1dd01a7b71d"
   }
 }
