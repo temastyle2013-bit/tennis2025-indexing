@@ -10894,5 +10894,64 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/rublev_chwalinska_bu_wang_2612",
+    "recorded_at": "2026-12-25T21:15:53Z",
+    "revision": {
+      "google": "upcoming:75c3f33c3b719ac1b8876d580c41d39be6919afd6c0af7bb5fc5ad7ba44f2e65",
+      "yandex": "upcoming:5488c3e8eba653c432adf9bdbb4ee7612e34b693b04a299854ba47c09af850e2"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-25T21:15:53.231749+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-25T21:15:41.347551+00:00",
+          "http": 200,
+          "samples_checked": 2830,
+          "sample_total": 2828,
+          "sample_cache_age_seconds": 39,
+          "search_index": "not_confirmed",
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
