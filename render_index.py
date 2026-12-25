@@ -255,14 +255,41 @@ def public_watch_read(row, sitemap):
     except Exception as exc:result['reason']=type(exc).__name__
     return result
 
+def parse_sitemap(raw):
+    from xml.etree import ElementTree as ET
+    import gzip
+    if raw.startswith(b'\x1f\x8b'):raw=gzip.decompress(raw)
+    if len(raw)>12000000 or b'<!DOCTYPE' in raw.upper():raise ValueError('invalid XML')
+    root=ET.fromstring(raw)
+    if root.tag.split('}')[-1]!='urlset':raise ValueError('not urlset')
+    urls={}
+    for row in root.findall('{*}url'):
+        loc=(row.findtext('{*}loc') or '').strip()
+        if loc.startswith('https://tennis2025.ru/'):
+            urls[loc]=(row.findtext('{*}lastmod') or '').strip()
+    if not urls:raise ValueError('no site URLs')
+    return urls
+
 def read_watch_sitemap():
     import requests
-    from xml.etree import ElementTree
-    try:
-        response=requests.get('https://tennis2025.ru/sitemap.xml',timeout=(3,6),allow_redirects=False,headers={'Cache-Control':'no-cache'})
-        response.raise_for_status()
-        return {node.findtext('{*}loc'):node.findtext('{*}lastmod') for node in ElementTree.fromstring(response.content).findall('{*}url')}
-    except Exception:return {}
+    base='https://tennis2025.ru/sitemap.xml'
+    errors=[]
+    for n,suffix in enumerate(('', '?ts-watch='+str(int(time.time())//60),'')):
+        try:
+            if n:time.sleep(n*2)
+            headers={'Accept':'application/xml, text/xml, */*','User-Agent':'Tennis2025-public-verification/1.0','Accept-Encoding':'gzip, deflate'}
+            if n:headers['Cache-Control']='no-cache'
+            response=requests.get(base+suffix,timeout=(4,10),allow_redirects=False,headers=headers)
+            if response.status_code!=200:
+                errors.append(str(response.status_code))
+                if response.status_code==429:break
+                continue
+            urls=parse_sitemap(response.content)
+            print('TS_SITEMAP_OK',len(urls),n+1,errors,flush=True)
+            return urls
+        except Exception as exc:errors.append(type(exc).__name__)
+    print('TS_SITEMAP_UNAVAILABLE',errors,flush=True)
+    return {}
 
 def video_search_report(urls, post, token, today):
     from datetime import timedelta
@@ -871,12 +898,6 @@ def cycle_read():
     ru=verified_rows('')
     en=verified_rows('en')
     sitemap=read_watch_sitemap()
-    if not sitemap:
-        try:
-            from xml.etree import ElementTree
-            r=requests.get(base+'sitemap.xml?ts-watch='+str(int(time.time())//60),timeout=(3,6),allow_redirects=False)
-            if r.status_code==200:sitemap={n.findtext('{*}loc') for n in ElementTree.fromstring(r.content).findall('{*}url')}
-        except Exception:pass
     def check(slug):
         url=base+slug
         try:
