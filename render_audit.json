@@ -10660,5 +10660,63 @@
       "queue_status": "scheduled",
       "next_check": 1798234675
     }
+  },
+  {
+    "url": "https://tennis2025.ru/lys_wang_xiyu_2612",
+    "recorded_at": "2026-12-25T21:12:44Z",
+    "revision": {
+      "google": "upcoming:653273180f72a77ffe33ec151043f7c8d86f11d32ba67abb7f7ef2cb780b8329",
+      "yandex": "upcoming:313bf115e2951a350aeba44eac48e331966617fd589fdd92ca69d96882d23955"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-25T21:12:39.439978+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-25T21:12:43.642253+00:00",
+          "http": 200,
+          "samples_checked": 2827,
+          "sample_total": 2827,
+          "search_index": "not_confirmed",
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
