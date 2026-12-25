@@ -10953,5 +10953,64 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/andreeva_swiatek_2612",
+    "recorded_at": "2026-12-25T21:16:38Z",
+    "revision": {
+      "google": "upcoming:3bb17d50fd2cc2cb99282873ca60f214cfa40203868c62bdb88257321da795a7",
+      "yandex": "upcoming:4daa2632444cdab30a7e559455aab9137fbfb9bb1044ddd56217f75169f98160"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-25T21:16:36.041325+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-25T21:16:25.551754+00:00",
+          "http": 200,
+          "samples_checked": 2830,
+          "sample_total": 2828,
+          "sample_cache_age_seconds": 83,
+          "search_index": "not_confirmed",
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
