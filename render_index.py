@@ -379,6 +379,19 @@ def recovery_rows(work):
     rows=current_rows(json.loads(path.read_text()))
     return [(x['url'],(current,engines)) for x in reversed(rows) if (engines:=missing_final(x,(current:=revision_state(work,x['url'])),time.time()))][:8]
 
+pending_checks={}
+def inspect_pending(target):
+    # A missing receipt is not a failed submission. Never replay it automatically.
+    now=time.monotonic()
+    count,due=pending_checks.get(target,(0,0))
+    if count>=3 or now<due:return
+    pending_checks[target]=(count+1,now+3600)
+    evidence=inspect_search(target)
+    status={x["engine"]:x["search_index"] for x in evidence}
+    if all(status.get(e)=="confirmed" for e in SEARCH_ENGINES):
+        pending_checks[target]=(3,now)
+    print("TS_PENDING_INSPECTION",target,json.dumps(status),flush=True)
+
 def watch_inspection():
     # Use existing Render service, not ChatGPT or Actions scheduling.
     time.sleep(10)
@@ -412,6 +425,11 @@ def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=No
                 raise ValueError()
         if scan:return recovery_rows(work)
         if read_only:
+            pending=work/"render_pending.json"
+            if pending.exists():
+                for target,state in json.loads(pending.read_text()).items():
+                    if state=="inflight" and re.fullmatch(r"https://tennis2025\.ru/[a-z0-9_-]{1,120}",target):
+                        inspect_pending(target)
             return followup_pass(work,git)
         if url is None:
             print("INDEX_AUTH_V1 git_history ok",flush=True)
@@ -426,7 +444,14 @@ def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=No
             git("add","--",pending.name,*[f for f in FILES if (work/f).exists()])
             if git("diff","--cached","--name-only"):
                 git("-c","user.name=Tennis2025","-c","user.email=bot@users.noreply.github.com","commit","-m","Record indexing event and state")
-                git("push","origin","HEAD:main")
+                # Retry only the same commit, never rerun a submission or force-push.
+            for attempt in range(3):
+                try:
+                    git("push","origin","HEAD:main")
+                    break
+                except (subprocess.CalledProcessError,subprocess.TimeoutExpired):
+                    if attempt==2:raise
+                    time.sleep(2**attempt)
         if queue.get(url)=="inflight" or (accepted and not retry and url in queue):
             raise RuntimeError("Review previous unconfirmed run")
         if retry and url not in queue:
@@ -571,12 +596,12 @@ class Handler(BaseHTTPRequestHandler):
             accepted=threading.Event()
             def process():
                 try:
+                    cycle_event.set()
                     if run(url,accepted):
-                        cycle_event.set()
                         return
                     print("Review delivery; no automatic repeat",url,flush=True)
                 except Exception:
-                    print("Review delivery",url,flush=True)
+                    print("Review delivery",url,type(sys.exc_info()[1]).__name__,flush=True)
             threading.Thread(target=process,daemon=False).start()
             self.reply(202 if accepted.wait(65 if self.path=="/publication" else 7) else 503)
         except Exception:
@@ -778,6 +803,20 @@ def cycle_dates(events,videos,visible):
                     and all(dt(v['publication']['endDate'])==end and v.get('uploadDate') for v in videos))
     except (ValueError,TypeError,KeyError,IndexError):return False
 
+def schedule_audit(page,path,day):
+    from datetime import timedelta
+    if path=="tomorrow":day+=timedelta(days=1)
+    names=("January February March April May June July August September October November December" if path=="en" else
+           "января февраля марта апреля мая июня июля августа сентября октября ноября декабря").split()
+    expected=f"{day.day} {names[day.month-1]} {day.year}"
+    fields={}
+    for key,sel in [('title','title'),('h1','h1#ts-schedule-h1'),('description','meta[name="description"]')]:
+        tag=page.select_one(sel)
+        value=(tag.get('content','') if key=='description' else tag.get_text(' ',strip=True)) if tag else ''
+        fields[key]=expected in ' '.join(value.split())
+    print('TS_SCHEDULE_SEO',path or '/',expected,json.dumps(fields),flush=True)
+    return all(fields.values())
+
 def cycle_read():
     import requests
     from bs4 import BeautifulSoup
@@ -807,6 +846,16 @@ def cycle_read():
             if clock.tzinfo and clock.astimezone(zone).date()==datetime.now(zone).date():
                 result.setdefault(slug,[]).append(clock)
         return result
+    today=datetime.now(zone).date()
+    def audit(path):
+        try:
+            response=requests.get(base+path,timeout=(3,6),allow_redirects=False)
+            if response.status_code!=200:raise ValueError('schedule unavailable')
+            return schedule_audit(BeautifulSoup(response.content.decode('utf-8','replace'),'html.parser'),path,today)
+        except Exception as exc:
+            print('TS_SCHEDULE_PENDING',path or '/',type(exc).__name__,flush=True)
+            return False
+    with ThreadPoolExecutor(2) as pool:list(pool.map(audit,['','en','tomorrow','live','russian-tennis']))
     ru=rows(get(base))
     try:en=rows(get(base+'en'))
     except Exception:en={}
@@ -835,7 +884,12 @@ def cycle_read():
                 def handle_starttag(self,tag,attrs):
                     if tag=='iframe' and dict(attrs).get('src'):frames.add(dict(attrs)['src'])
             Frames().feed(page._ts_raw)
-            result=dict(frames=len(frames),marker=section.get('data-broadcast-status') or ('live_start' if section.get('data-ts-ok-live') and any('/videoembed/'+section['data-ts-ok-live']+'?' in src for src in frames) else 'unknown'),ru=len(ru[slug]),en=len(en.get(slug,[])),
+            kw=page.select_one('meta[name="keywords"]')
+            result=dict(keywords=bool(kw and 0<len(kw.get('content','').strip())<=240),
+                alternatives='alternateName' in json.dumps(nodes),
+                video_fields=bool(videos) and all(v.get('thumbnailUrl') and v.get('uploadDate') and 'BroadcastEvent' in json.dumps(v.get('publication')) for v in videos),
+                focus='ts-watch-focus-v4' in page._ts_raw,url_sync='ts-video-url-sync-v1' in page._ts_raw,
+                frames=len(frames),marker=section.get('data-broadcast-status') or ('live_start' if section.get('data-ts-ok-live') and any('/videoembed/'+section['data-ts-ok-live']+'?' in src for src in frames) else 'unknown'),ru=len(ru[slug]),en=len(en.get(slug,[])),
                 clocks=ru[slug]==en.get(slug) and ru[slug][0]==datetime.fromisoformat(events[0]['startDate']),
                 dates=cycle_dates(events,videos,times),videos=len(videos),
                 embeds=bool(videos) and all(v.get('embedUrl') in frames for v in videos),
@@ -851,9 +905,11 @@ def cycle_monitor():
     while True:
         try:cycle_read()
         except Exception as exc:print('TS_CYCLE_PENDING',type(exc).__name__,flush=True)
-        cycle_event.wait()
-        time.sleep(12)
+        # Recheck at Moscow midnight even without a new publication.
+        now=time.time()
+        cycle_event.wait(86400-(now+10800)%86400+5)
         cycle_event.clear()
+        time.sleep(12)
 
 def started_broadcasts(page,base,now):
     import datetime
