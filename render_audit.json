@@ -12946,5 +12946,58 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/medvedev_musetti_2712",
+    "recorded_at": "2026-12-26T19:59:05Z",
+    "revision": {
+      "google": null,
+      "yandex": "42e05fab8b0fb4e1957c59da96932feb1ede5df37612f11410c0e5f80d7ef719"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-26T19:59:02.494350+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-26T19:58:54.495725+00:00",
+          "http": 200,
+          "samples_checked": 2837,
+          "sample_total": 2837,
+          "sample_cache_age_seconds": 17,
+          "search_index": "not_confirmed",
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
