@@ -198,7 +198,7 @@
   "accepted-ended:yandex:https://tennis2025.ru/arifullina_sziedat_2512:ended:1c4267f0da1012dfe4de94f342c34a0d84f61d77f6d4a4ddda5620a5a09fe524": "ended:1c4267f0da1012dfe4de94f342c34a0d84f61d77f6d4a4ddda5620a5a09fe524",
   "accepted-ended:yandex:https://tennis2025.ru/lys_wang_xinyu_2512:ended:1f03361c0f845940e1c06cec5f7ef73914e9c81fea5b34d7486d75f16c09444e": "ended:1f03361c0f845940e1c06cec5f7ef73914e9c81fea5b34d7486d75f16c09444e",
   "https://tennis2025.ru/lys_wang_xiyu_2612": "ended:aa519c74dfa206add0673d57c8a09ca949f15ec12bb3ca0b79bbcc1428202858",
-  "https://tennis2025.ru/milovanova_seidel_2612": "upcoming:61e965eefef241ddefd29169a2ae10b79b1aed83b928da87fda86ca26f02ab77",
+  "https://tennis2025.ru/milovanova_seidel_2612": "ended:8dc218648b19cdb22155e88bbfdea1ca8b2cd4505694ff7c0eadc6c4299e763a",
   "https://tennis2025.ru/sabalenka_rybakina_2612": "upcoming:51d5610ae1afccc64426874482b2d0b0983d695387b6f03063bbd2f36fd98fcc",
   "https://tennis2025.ru/bublik_bu_2612": "ended:3fd3f436a9012e133d561b32eff806e134eff5d45962dbc1cb95f067ca392caf",
   "https://tennis2025.ru/rublev_chwalinska_bu_wang_2612": "7b5a4baf13618a6479dd9e2773121a8f41e59f1caf8d2f3947981fbbf02bdd4a",
@@ -206,5 +206,6 @@
   "https://tennis2025.ru/rublev_zhang_2612": "ended:8df74b421f80e1f14ec18a0e7811b9419d008925305a0d2f6c7534c3cd34851b",
   "accepted-ended:yandex:https://tennis2025.ru/rublev_zhang_2612:ended:8df74b421f80e1f14ec18a0e7811b9419d008925305a0d2f6c7534c3cd34851b": "ended:8df74b421f80e1f14ec18a0e7811b9419d008925305a0d2f6c7534c3cd34851b",
   "accepted-ended:yandex:https://tennis2025.ru/lys_wang_xiyu_2612:ended:aa519c74dfa206add0673d57c8a09ca949f15ec12bb3ca0b79bbcc1428202858": "ended:aa519c74dfa206add0673d57c8a09ca949f15ec12bb3ca0b79bbcc1428202858",
-  "accepted-ended:yandex:https://tennis2025.ru/bublik_bu_2612:ended:3fd3f436a9012e133d561b32eff806e134eff5d45962dbc1cb95f067ca392caf": "ended:3fd3f436a9012e133d561b32eff806e134eff5d45962dbc1cb95f067ca392caf"
+  "accepted-ended:yandex:https://tennis2025.ru/bublik_bu_2612:ended:3fd3f436a9012e133d561b32eff806e134eff5d45962dbc1cb95f067ca392caf": "ended:3fd3f436a9012e133d561b32eff806e134eff5d45962dbc1cb95f067ca392caf",
+  "accepted-ended:yandex:https://tennis2025.ru/milovanova_seidel_2612:ended:8dc218648b19cdb22155e88bbfdea1ca8b2cd4505694ff7c0eadc6c4299e763a": "ended:8dc218648b19cdb22155e88bbfdea1ca8b2cd4505694ff7c0eadc6c4299e763a"
 }

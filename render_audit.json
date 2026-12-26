@@ -12070,5 +12070,34 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/milovanova_seidel_2612",
+    "recorded_at": "2026-12-26T09:06:00Z",
+    "revision": {
+      "google": "ended:269602e27ae0f29b584d57732f7fd4c24adc0dfb6e5d212b25891a751f888f97",
+      "yandex": "ended:8dc218648b19cdb22155e88bbfdea1ca8b2cd4505694ff7c0eadc6c4299e763a"
+    },
+    "engines": [
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-26T09:05:53.568750+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-26T09:56:27.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
