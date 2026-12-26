@@ -12682,5 +12682,58 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/rublev_bu_2712",
+    "recorded_at": "2026-12-26T19:56:47Z",
+    "revision": {
+      "google": null,
+      "yandex": "ee9dae7edf3d2c81eb457b1c55ee850cafd21992737df34890819119dc12e4e4"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-26T19:56:47.036002+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-26T19:56:39.405245+00:00",
+          "http": 200,
+          "samples_checked": 2834,
+          "sample_total": 2834,
+          "sample_cache_age_seconds": 26,
+          "search_index": "not_confirmed",
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
