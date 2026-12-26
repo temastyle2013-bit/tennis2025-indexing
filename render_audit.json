@@ -12788,5 +12788,58 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/milovanova_yamalapalli_2712",
+    "recorded_at": "2026-12-26T19:57:43Z",
+    "revision": {
+      "google": null,
+      "yandex": "4525a8add502d8f340957b36526cd7e971ab11a82b4c63a709341f58d8bb8995"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-26T19:57:43.007475+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-26T19:57:32.397915+00:00",
+          "http": 200,
+          "samples_checked": 2834,
+          "sample_total": 2834,
+          "sample_cache_age_seconds": 79,
+          "search_index": "not_confirmed",
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
