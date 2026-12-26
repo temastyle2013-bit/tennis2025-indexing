@@ -13548,5 +13548,57 @@
       "queue_status": "scheduled",
       "next_check": 1798319364
     }
+  },
+  {
+    "url": "https://tennis2025.ru/bu_zhang_rublev_bublik_2712",
+    "recorded_at": "2026-12-26T20:32:54Z",
+    "revision": {
+      "google": null,
+      "yandex": "afda7a1769ad72462eff9f050763b3c476b2b1f0722dba3d522f2a3c697ab930"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-26T20:32:52.495754+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-26T20:32:46.438526+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-26T22:58:45.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
