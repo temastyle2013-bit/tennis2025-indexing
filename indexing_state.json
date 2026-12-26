@@ -88,12 +88,12 @@
     "https://tennis2025.ru/rublev_zhang_2612": "ended:84ddb67db6d460bb764fbf1361a9020723684704e0d7fe322f2a57de6d672fc6",
     "https://tennis2025.ru/lys_wang_xiyu_2612": "ended:c8eb9783be5941b8ed11c1ec31a7bd0436cc613679f60e43abe08d9a9a495c1c",
     "https://tennis2025.ru/milovanova_seidel_2612": "269602e27ae0f29b584d57732f7fd4c24adc0dfb6e5d212b25891a751f888f97",
-    "https://tennis2025.ru/sabalenka_rybakina_2612": "218157e696c333bdd9392ba44468af878b3dfedde3dbb01b6e7930d1ee2e7ec4",
+    "https://tennis2025.ru/sabalenka_rybakina_2612": "ended:8aecb185d580faefafddb056203108a6d122c0c853eaffa9491764b4c53b9394",
     "https://tennis2025.ru/bublik_bu_2612": "337132d02a0df6d85bf609250bef14f03eb2343d1d0ed074ae9c26f870996d7e",
     "https://tennis2025.ru/rublev_chwalinska_bu_wang_2612": "upcoming:4fb35e10d2c2bdce4dbb2f4542fe5b0183c2797953c0a80a45327dfc528fe6c0",
     "https://tennis2025.ru/andreeva_swiatek_2612": "upcoming:ff8f311b8520e0eefd5494de719a28fd6c7c74ca8802543c79abce6c119befdf"
   },
-  "count": 52,
+  "count": 53,
   "day": "2026-12-25",
   "previous_ended": {
     "https://tennis2025.ru/demin_honda_1412": "ended:28effbb8d3a7423982f66e89a9e68759382bf822291672871f3bb8ed0e080ad3",
@@ -249,6 +249,7 @@
     "accepted-ended:google:https://tennis2025.ru/rublev_zhang_2612:ended:a4b12e12e5d645378dab4af93af909cd19555607ed5ab11d9181c1e259f7bb7a": "ended:a4b12e12e5d645378dab4af93af909cd19555607ed5ab11d9181c1e259f7bb7a",
     "accepted-ended:google:https://tennis2025.ru/rublev_zhang_2612:ended:84ddb67db6d460bb764fbf1361a9020723684704e0d7fe322f2a57de6d672fc6": "ended:84ddb67db6d460bb764fbf1361a9020723684704e0d7fe322f2a57de6d672fc6",
     "accepted-ended:google:https://tennis2025.ru/lys_wang_xiyu_2612:ended:784013ae4926e73eba5ed91f0c7fb6e56938a61433dbd4d5630a317552e326f7": "ended:784013ae4926e73eba5ed91f0c7fb6e56938a61433dbd4d5630a317552e326f7",
-    "accepted-ended:google:https://tennis2025.ru/lys_wang_xiyu_2612:ended:c8eb9783be5941b8ed11c1ec31a7bd0436cc613679f60e43abe08d9a9a495c1c": "ended:c8eb9783be5941b8ed11c1ec31a7bd0436cc613679f60e43abe08d9a9a495c1c"
+    "accepted-ended:google:https://tennis2025.ru/lys_wang_xiyu_2612:ended:c8eb9783be5941b8ed11c1ec31a7bd0436cc613679f60e43abe08d9a9a495c1c": "ended:c8eb9783be5941b8ed11c1ec31a7bd0436cc613679f60e43abe08d9a9a495c1c",
+    "accepted-ended:google:https://tennis2025.ru/sabalenka_rybakina_2612:ended:8aecb185d580faefafddb056203108a6d122c0c853eaffa9491764b4c53b9394": "ended:8aecb185d580faefafddb056203108a6d122c0c853eaffa9491764b4c53b9394"
   }
 }
