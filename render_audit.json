@@ -13836,5 +13836,63 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/andreeva_sabalenka_2712",
+    "recorded_at": "2026-12-26T21:15:42Z",
+    "revision": {
+      "google": "upcoming:71d6c4f43fe83e777e7a5587e0c2fe12e33f66acc834f31eddd429c1f36e46ec",
+      "yandex": "upcoming:0f88f272975986baa54cfa6f6d1cece4a35d4044e2c1ece7ca1e541d18153b9e"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-26T21:15:39.896750+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-26T21:15:32.098773+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-26T22:57:19.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
