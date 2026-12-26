@@ -12630,5 +12630,57 @@
       "queue_status": "scheduled",
       "next_check": 1798315581
     }
+  },
+  {
+    "url": "https://tennis2025.ru/bublik_zhang_2712",
+    "recorded_at": "2026-12-26T19:56:15Z",
+    "revision": {
+      "google": null,
+      "yandex": "6846fedc2b60761f8057eaf42b3589e53a58caeeb3426893b2ee65ad0ec14149"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "google",
+          "checked_at": "2026-12-26T19:56:08.695657+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_confirmed",
+        "inspection": {
+          "engine": "yandex",
+          "checked_at": "2026-12-26T19:56:13.795299+00:00",
+          "http": 200,
+          "samples_checked": 2834,
+          "sample_total": 2834,
+          "search_index": "not_confirmed",
+          "source": "in_search_samples"
+        }
+      }
+    ]
   }
 ]
