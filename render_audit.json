@@ -6146,7 +6146,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-26T19:22:16.062927+00:00",
+          "checked_at": "2026-12-27T00:16:00.023132+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -6167,9 +6167,9 @@
           "pending_reasons": [
             "history_mismatch"
           ],
-          "attempts": 47,
+          "attempts": 48,
           "followup_status": "scheduled",
-          "next_check": 1798316527
+          "next_check": 1798334148
         },
         {
           "engine": "yandex",
@@ -6195,9 +6195,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-26T19:22:16Z",
+      "checked_at": "2026-12-27T00:16:00Z",
       "queue_status": "scheduled",
-      "next_check": 1798316527
+      "next_check": 1798334148
     }
   },
   {
@@ -10606,7 +10606,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-26T19:22:42.678615+00:00",
+          "checked_at": "2026-12-27T00:16:14.040464+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -10628,9 +10628,9 @@
             "history_mismatch",
             "crawl_before_event"
           ],
-          "attempts": 29,
+          "attempts": 30,
           "followup_status": "scheduled",
-          "next_check": 1798316527
+          "next_check": 1798334148
         },
         {
           "engine": "yandex",
@@ -10656,9 +10656,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-26T19:22:42Z",
+      "checked_at": "2026-12-27T00:16:15Z",
       "queue_status": "scheduled",
-      "next_check": 1798316527
+      "next_check": 1798334148
     }
   },
   {
@@ -13726,33 +13726,30 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-26T23:11:14.730472+00:00",
+          "checked_at": "2026-12-27T00:16:42.540895+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "google_canonical": "https://tennis2025.ru/bublik_zhang_2712",
+          "user_canonical": "https://tennis2025.ru/bublik_zhang_2712",
+          "last_crawl": "2026-12-27T00:05:32Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": false,
-          "canonical_status": "different",
+          "canonical_status": "confirmed",
           "current_revision_status": "pending",
           "pending_reasons": [
-            "history_mismatch",
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_different"
+            "history_mismatch"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798330210
+          "next_check": 1798334148
         },
         {
           "engine": "yandex",
@@ -13778,9 +13775,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-26T23:11:14Z",
+      "checked_at": "2026-12-27T00:16:43Z",
       "queue_status": "scheduled",
-      "next_check": 1798330210
+      "next_check": 1798334148
     }
   },
   {
@@ -13846,33 +13843,30 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-26T23:10:58.940595+00:00",
+          "checked_at": "2026-12-27T00:16:27.042015+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "google_canonical": "https://tennis2025.ru/rublev_bu_2712",
+          "user_canonical": "https://tennis2025.ru/rublev_bu_2712",
+          "last_crawl": "2026-12-27T00:05:34Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": false,
-          "canonical_status": "different",
+          "canonical_status": "confirmed",
           "current_revision_status": "pending",
           "pending_reasons": [
-            "history_mismatch",
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_different"
+            "history_mismatch"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798330210
+          "next_check": 1798334148
         },
         {
           "engine": "yandex",
@@ -13898,9 +13892,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-26T23:11:01Z",
+      "checked_at": "2026-12-27T00:16:28Z",
       "queue_status": "scheduled",
-      "next_check": 1798330210
+      "next_check": 1798334148
     }
   },
   {
