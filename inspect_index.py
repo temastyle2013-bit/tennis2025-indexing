@@ -13,7 +13,13 @@ def google_result(doc,url):
     a=doc.get('inspectionResult',{}).get('indexStatusResult',{})
     verdict=a.get('verdict')
     return {'search_index':'confirmed' if verdict=='PASS' and a.get('googleCanonical')==url else 'not_confirmed',
-            'verdict':verdict,'canonical_matches':a.get('googleCanonical')==url,
+            'verdict':verdict,'canonical_matches':(a['googleCanonical']==url if a.get('googleCanonical') else None),
+            'coverage_state':str(a.get('coverageState') or '')[:180],
+            'robots_state':a.get('robotsTxtState'),
+            'sitemap_count':len(a.get('sitemap') or []),
+            'main_sitemap':SITE+'sitemap.xml' in (a.get('sitemap') or []),
+            'referrer_count':len(a.get('referringUrls') or []),
+            'from_home':SITE in (a.get('referringUrls') or []),
             'google_canonical':a.get('googleCanonical'),'user_canonical':a.get('userCanonical'),
             'last_crawl':a.get('lastCrawlTime'),'indexing_state':a.get('indexingState'),'fetch_state':a.get('pageFetchState')}
 def google_error(response):
