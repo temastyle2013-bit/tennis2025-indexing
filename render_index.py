@@ -754,6 +754,30 @@ def rank_schedule(page):
 # Emit only aggregate statistics, never raw searches or tokens.
 PRE_COOLDOWN={}
 PRE_DONE={}
+PRE_DISCOVERY={}
+def discovery_backoff(slug,info,version):
+    # Read-only, per publication. Never resubmit on timeouts or inferred absence.
+    if info.get('http') in (401,403,429) or info.get('search_index')=='confirmed':
+        PRE_DISCOVERY.pop(slug,None)
+        return
+    prev,count,_=PRE_DISCOVERY.get(slug,(None,0,0))
+    if prev!=version:count=0
+    unknown=info.get('coverage_state','').casefold()=='url is unknown to google'
+    transient=info.get('search_index')=='unavailable'
+    seconds=(600,1200,2400,3600)[min(3,count)] if (unknown or transient) else 3600
+    PRE_DISCOVERY[slug]=(version,count+1,seconds)
+    if unknown:
+        print('TS_GOOGLE_DISCOVERY '+slug+' unknown_url inspect_again_seconds='+str(seconds),flush=True)
+
+def read_pre_engine(url,engine):
+    info=inspect_search(url,(engine,))[0]
+    if (engine=='google' and info.get('search_index')=='unavailable' and
+            info.get('http') in (None,502,503,504) and
+            info.get('reason') in (None,'ConnectTimeout','ReadTimeout','ConnectionError')):
+        time.sleep(2)
+        info=inspect_search(url,(engine,))[0]
+        info['read_retry']=True
+    return info
 def pre_delay(events,now):
     future=[e['start']-now for e in events if e['start']>now]
     if not future:return 21600
@@ -775,7 +799,8 @@ def pre_index(slug,events):
         if PRE_COOLDOWN.get(engine,0)>now:continue
         old=PRE_DONE.get((slug,engine))
         if old and old[0]==version and now-old[1]<7200:continue
-        info=inspect_search(url,(engine,))[0]
+        info=read_pre_engine(url,engine)
+        if engine=='google':discovery_backoff(slug,info,version)
         if info.get('http') in (401,403,429):
             PRE_COOLDOWN[engine]=time.time()+21600
         stamp=time.time()
@@ -784,7 +809,7 @@ def pre_index(slug,events):
             PRE_DONE[slug,engine]=(version,stamp)
         fields={k:info[k] for k in ('checked_at','search_index','http','source','verdict','last_crawl',
                 'exact_url_in_search','google_canonical','fetch_state','indexing_state','reason',
-                'coverage_state','robots_state','sitemap_count','main_sitemap','referrer_count','from_home') if k in info}
+                'coverage_state','robots_state','sitemap_count','main_sitemap','referrer_count','from_home','read_retry') if k in info}
         print('TS_PRE_INDEX '+slug+' '+engine+' '+json.dumps(fields),flush=True)
 
 def pre_metric(rows,event,lang):
@@ -930,7 +955,12 @@ def google_sitemap_health():
                 doc=response.json()
                 result.update({k:doc.get(k) for k in ('lastSubmitted','lastDownloaded','isPending','errors','warnings','type')})
                 result['submitted']=sum(int(x.get('submitted',0)) for x in doc.get('contents',[]))
-                _gsc_map_due=time.time()+3600
+                last=doc.get('lastDownloaded')
+                try:lag=time.time()-RankTime.fromisoformat(last.replace('Z','+00:00')).timestamp()
+                except (ValueError,TypeError,AttributeError):lag=None
+                result['download_age_hours']=round(lag/3600,1) if lag is not None else None
+                result['review']=bool(int(doc.get('errors') or 0) or lag is None or lag>86400)
+                _gsc_map_due=time.time()+(900 if result['review'] else 3600)
             print('TS_GOOGLE_MAP '+json.dumps(result),flush=True)
             if response.status_code not in (403,404):break
     except Exception as exc:print('TS_GOOGLE_MAP_PENDING '+type(exc).__name__,flush=True)
@@ -968,7 +998,9 @@ def watch_positions():
                         if RANK_SEEN.get(slug) and now-RankTime.fromisoformat(RANK_SEEN[slug].replace('Z','+00:00')).timestamp()<2*86400:
                             RANK_PENDING.setdefault(slug,now+1800)
             for slug in list(RANK_TRACK):
-                if RANK_TRACK[slug]['expiry']<now:del RANK_TRACK[slug]
+                if RANK_TRACK[slug]['expiry']<now:
+                    del RANK_TRACK[slug]
+                    PRE_DISCOVERY.pop(slug,None)
             due=sorted((s for s,t in RANK_TRACK.items() if t['due']<=now),key=lambda s:(not any(e['start']>now for e in RANK_TRACK[s]['events']),RANK_TRACK[s]['due']))
             targets={s:RANK_TRACK[s]['events'] for s in due[:24]}
             if targets:
@@ -982,6 +1014,8 @@ def watch_positions():
                             print('TS_MATCH_ERROR '+k+' '+type(exc).__name__,flush=True)
                 for s in targets:
                     next_delay=pre_delay(targets[s],time.time())
+                    if s in PRE_DISCOVERY and next_delay<=3600:
+                        next_delay=min(next_delay,PRE_DISCOVERY[s][2])
                     if any(t>time.time() for t in retry.values()):next_delay=min(3600,next_delay)
                     RANK_TRACK[s]['due']=time.time()+next_delay
             with RANK_LOCK:
