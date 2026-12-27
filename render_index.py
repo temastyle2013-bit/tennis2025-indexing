@@ -607,10 +607,10 @@ def surname_query(query,slug):
     words=set(re.findall('[а-я]+',query.casefold().replace('ё','е')))
     return all(words.intersection(part.split('|')) for part in MATCH_QUERIES[slug].split())
 
-def position_summary(rows,slug):
+def position_summary(rows,slug,predicate=surname_query):
     buckets={}
     for day,query,position,shows,clicks in rows:
-        if not day or day<'2026-12-26' or not surname_query(query,slug):continue
+        if not day or day<'2026-12-26' or not predicate(query,slug):continue
         if not shows or shows<=0 or not position or position<1:continue
         a=buckets.setdefault(day,[0,0,0])
         a[0]+=position*shows
@@ -641,6 +641,10 @@ def match_positions(engine):
         user=fetch('GET',base,headers=headers)
         user.raise_for_status()
         endpoint=base+'/'+str(int(user.json()['user_id']))+'/hosts/https:tennis2025.ru:443/query-analytics/list'
+        control=fetch('POST',endpoint,headers=headers,json={'text_indicator':'URL','limit':100})
+        if control.status_code==200:
+            dates=[f['date'] for item in control.json().get('text_indicator_to_statistics',[]) for f in item.get('statistics',[]) if f['field']=='IMPRESSIONS' and f.get('value')]
+            print('TS_MATCH_LATEST yandex '+max(dates,default='unknown'),flush=True)
     for slug in MATCH_QUERIES:
         url=site+slug
         try:
@@ -667,18 +671,30 @@ def match_positions(engine):
                     doc=r.json()
                     total=doc['count']
                     data=doc.get('text_indicator_to_statistics',[])
+                    if not data and not total and payload['filters']['text_filters'][0]['operation']=='TEXT_MATCH':
+                        payload['filters']['text_filters'][0].update(operation='TEXT_CONTAINS',value='/'+slug)
+                        total=1
+                        continue
                     if not data:break
                     for row in data:
                         key=row['text_indicator']
                         page=row.get('popular_complementary_indicator') or {}
-                        if key['type']!='QUERY' or page.get('value',url) not in (url,'/'+slug):continue
+                        fallback=payload['filters']['text_filters'][0]['operation']=='TEXT_CONTAINS'
+                        address=page.get('value','' if fallback else url).rstrip('/')
+                        if key['type']!='QUERY' or address not in (url,'/'+slug,'tennis2025.ru/'+slug):continue
                         daily={}
                         for field in row['statistics']:
                             daily.setdefault(field['date'],{})[field['field']]=field['value']
                         for day,v in daily.items():
                             rows.append((day,key['value'],v.get('POSITION'),v.get('IMPRESSIONS'),v.get('CLICKS')))
                     payload['offset']+=len(data)
-            print('TS_MATCH_POSITION',engine,slug,total,json.dumps(position_summary(rows,slug)),flush=True)
+            def normalize(q):
+                import unicodedata
+                return ''.join(c for c in unicodedata.normalize('NFD',q.lower()) if not unicodedata.combining(c))
+            def latin_match(q,slug):
+                return set(slug.split('_')[:-1])<=set(re.findall('[a-z]+',normalize(q)))
+            by_language={'ru':position_summary(rows,slug),'latin':position_summary(rows,slug,latin_match)}
+            print('TS_MATCH_POSITION '+engine+' '+slug+' '+str(total)+' '+json.dumps(by_language),flush=True)
         except Exception as exc:
             status=getattr(getattr(exc,'response',None),'status_code',0)
             print('TS_MATCH_ERROR',engine,slug,status,type(exc).__name__,flush=True)
