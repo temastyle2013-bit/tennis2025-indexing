@@ -783,7 +783,8 @@ def pre_index(slug,events):
         if info.get('search_index')=='confirmed':
             PRE_DONE[slug,engine]=(version,stamp)
         fields={k:info[k] for k in ('checked_at','search_index','http','source','verdict','last_crawl',
-                'exact_url_in_search','google_canonical','fetch_state','indexing_state','reason') if k in info}
+                'exact_url_in_search','google_canonical','fetch_state','indexing_state','reason',
+                'coverage_state','robots_state','sitemap_count','main_sitemap','referrer_count','from_home') if k in info}
         print('TS_PRE_INDEX '+slug+' '+engine+' '+json.dumps(fields),flush=True)
 
 def pre_metric(rows,event,lang):
@@ -909,7 +910,34 @@ def match_positions(engine,targets):
             print('TS_MATCH_ERROR',engine,slug,status,type(exc).__name__,flush=True)
             if status in (400,401,403,429):raise
 
+_gsc_map_due=0
+def google_sitemap_health():
+    """Read the main sitemap's processing state once per hour, outside request handling."""
+    global _gsc_map_due
+    if time.time()<_gsc_map_due:return
+    _gsc_map_due=time.time()+600
+    try:
+        import requests
+        from inspect_index import service_token
+        from urllib.parse import quote
+        headers={'Authorization':'Bearer '+service_token()}
+        path=RANK_SITE+'sitemap.xml'
+        for prop in (RANK_SITE,'sc-domain:tennis2025.ru'):
+            endpoint='https://www.googleapis.com/webmasters/v3/sites/'+quote(prop,safe='')+'/sitemaps/'+quote(path,safe='')
+            response=requests.get(endpoint,headers=headers,timeout=(4,10),allow_redirects=False)
+            result={'site':prop,'http':response.status_code}
+            if response.status_code==200:
+                doc=response.json()
+                result.update({k:doc.get(k) for k in ('lastSubmitted','lastDownloaded','isPending','errors','warnings','type')})
+                result['submitted']=sum(int(x.get('submitted',0)) for x in doc.get('contents',[]))
+                _gsc_map_due=time.time()+3600
+            print('TS_GOOGLE_MAP '+json.dumps(result),flush=True)
+            if response.status_code not in (403,404):break
+    except Exception as exc:print('TS_GOOGLE_MAP_PENDING '+type(exc).__name__,flush=True)
+
 def pre_batch(targets):
+    if any(0<e['start']-time.time()<=86400 for events in targets.values() for e in events):
+        google_sitemap_health()
     for slug,events in targets.items():
         try:pre_index(slug,events)
         except Exception as exc:print('TS_PRE_RETRY '+slug+' '+type(exc).__name__,flush=True)
@@ -1411,6 +1439,8 @@ def cycle_read():
             page=BeautifulSoup(r.content,'html.parser')
             if page.select_one(selector):
                 page._ts_raw=r.content.decode('utf-8','replace')
+                page._ts_direct=target==url
+                page._ts_robots_header=r.headers.get('X-Robots-Tag','')[:200]
                 return page
         raise ValueError('markup unavailable')
     def rows(page):
@@ -1474,7 +1504,10 @@ def cycle_read():
             kw=page.select_one('meta[name="keywords"]')
             announcement=(section.get('data-broadcast-status')=='scheduled' and not videos and not frames
                           and not section.has_attr('data-ts-prelive') and 'Видеоплеер пока не добавлен.' in section.get_text(' ',strip=True))
-            result=dict(announcement=announcement,keywords=None if announcement else bool(kw and 0<len(kw.get('content','').strip())<=240),
+            rules=[x.get('content','') for x in page.select('meta[name]') if str(x.get('name','')).lower() in ('robots','googlebot')]
+            rules.append(page._ts_robots_header)
+            result=dict(direct=page._ts_direct,robots_block=any(re.search(r'\b(?:noindex|none)\b',v,re.I) for v in rules),
+                sitemap_lastmod=sitemap.get(url),announcement=announcement,keywords=None if announcement else bool(kw and 0<len(kw.get('content','').strip())<=240),
                 alternatives='alternateName' in json.dumps(nodes),
                 video_fields=bool(videos) and all(v.get('thumbnailUrl') and v.get('uploadDate') and 'BroadcastEvent' in json.dumps(v.get('publication')) for v in videos),
                 focus='ts-watch-focus-v4' in page._ts_raw,url_sync='ts-video-url-sync-v1' in page._ts_raw,
