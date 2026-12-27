@@ -16349,5 +16349,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/rublev_bu_2712",
+    "recorded_at": "2026-12-27T21:05:21Z",
+    "revision": {
+      "google": "ended:89200713662edd7ed6f7dff3b910c7d937e9078cd6c230e8f6f5f588ce7390b3",
+      "yandex": "ended:4cebe683bd49af9d307840664348724829e3bf4bc6f8dd9904f92df8900e3eb2"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
