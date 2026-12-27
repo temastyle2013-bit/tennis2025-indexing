@@ -16205,5 +16205,41 @@
       "checked_at": "2026-12-27T20:05:51Z",
       "queue_status": "closed"
     }
+  },
+  {
+    "url": "https://tennis2025.ru/medvedev_musetti_2712",
+    "recorded_at": "2026-12-27T21:04:02Z",
+    "revision": {
+      "google": "ended:a3f33a7d0d5a4422895ce924e53544918b17bf136525c4bdfa723eab6b6d8426",
+      "yandex": "ended:61b4c9dc7d49265adb5161542c9920d3a310a260f2c0963f7be0b74c74bc9119"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
