@@ -218,12 +218,25 @@ def inspect_due(row, current, now):
         report['next_check']=min(deadlines)
     return report
 
+# Explicit owner removals, bounded by the Tilda trash timestamps (UTC).
+# Keep receipts for audit and allow new publications that reuse an alias.
+REMOVED_THROUGH={
+    'https://tennis2025.ru/chwalinska_wang_xiyu_2512':1798209214,
+    'https://tennis2025.ru/lys_wang_xinyu_2512':1798212332,
+}
+def retired_receipt(row):
+    cutoff=REMOVED_THROUGH.get(row.get('url'))
+    if not cutoff:return False
+    from datetime import datetime
+    try:return datetime.fromisoformat(row['recorded_at'].replace('Z','+00:00')).timestamp()<=cutoff
+    except (KeyError,TypeError,ValueError,AttributeError):return False
+
 def current_rows(history):
     latest={}
     for row in history:
         if re.fullmatch(r"https://tennis2025\.ru/[a-z0-9_-]{1,120}",row.get('url','')):
             latest[row['url']]=row
-    return list(latest.values())
+    return [row for row in latest.values() if not retired_receipt(row)]
 
 def public_watch_html(html, expected):
     from bs4 import BeautifulSoup
