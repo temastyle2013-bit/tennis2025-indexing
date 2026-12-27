@@ -159,6 +159,7 @@ def followup_status(result):
 def followup_delay(result):
     if result['engine']=='google':
         if result.get('http') in (401,403,429):return 21600
+        if result.get('reason') in ('ReadTimeout','ConnectTimeout') and result['attempts']==1:return 600
         return (900,1800,3600,7200,14400,28800)[min(5,max(0,result['attempts']-1))]
     if result.get('http') in (401,403,429) or result.get('canonical_conflict_open'):
         base=6*3600
@@ -588,6 +589,110 @@ def inspect_pending(target):
     if all(status.get(e)=="confirmed" for e in SEARCH_ENGINES):
         pending_checks[target]=(3,now)
     print("TS_PENDING_INSPECTION",target,json.dumps(status),flush=True)
+
+
+# Read-only query performance for the 27 December card. No raw search terms in logs.
+MATCH_QUERIES = {
+ 'bublik_zhang_2712':'бублик чжан',
+ 'andreeva_sabalenka_2712':'андреева соболенко',
+ 'milovanova_yamalapalli_2712':'милованова ямалапалли|ямалапали',
+ 'zverev_ruud_2712':'зверев рууд',
+ 'rublev_bu_2712':'рублев бу',
+ 'bu_zhang_rublev_bublik_2712':'бу чжан рублев бублик',
+ 'chwalinska_wang_2712':'хвалинска|хвалинская ван',
+ 'medvedev_musetti_2712':'медведев музетти|мусетти'
+}
+
+def surname_query(query,slug):
+    words=set(re.findall('[а-я]+',query.casefold().replace('ё','е')))
+    return all(words.intersection(part.split('|')) for part in MATCH_QUERIES[slug].split())
+
+def position_summary(rows,slug):
+    buckets={}
+    for day,query,position,shows,clicks in rows:
+        if not day or day<'2026-12-26' or not surname_query(query,slug):continue
+        if not shows or shows<=0 or not position or position<1:continue
+        a=buckets.setdefault(day,[0,0,0])
+        a[0]+=position*shows
+        a[1]+=shows
+        a[2]+=clicks or 0
+    return {d:[round(s/n,2),int(n),int(c)] for d,(s,n,c) in buckets.items()}
+
+def match_positions(engine):
+    import requests
+    from datetime import datetime,timezone
+    from urllib.parse import quote
+    site='https://tennis2025.ru/'
+    def fetch(method,url,**kw):
+        for attempt in range(2):
+            try:
+                r=requests.request(method,url,timeout=(4,15),allow_redirects=False,**kw)
+                if r.status_code not in (502,503,504) or attempt:return r
+            except (requests.Timeout,requests.ConnectionError):
+                if attempt:raise
+            time.sleep(2)
+    if engine=='google':
+        from inspect_index import service_token
+        headers={'Authorization':'Bearer '+service_token()}
+        endpoint='https://www.googleapis.com/webmasters/v3/sites/'+quote(site,safe='')+'/searchAnalytics/query'
+    else:
+        headers={'Authorization':'OAuth '+ENV['YANDEX_OAUTH_TOKEN']}
+        base='https://api.webmaster.yandex.net/v4/user'
+        user=fetch('GET',base,headers=headers)
+        user.raise_for_status()
+        endpoint=base+'/'+str(int(user.json()['user_id']))+'/hosts/https:tennis2025.ru:443/query-analytics/list'
+    for slug in MATCH_QUERIES:
+        url=site+slug
+        try:
+            rows=[]
+            if engine=='google':
+                payload={'type':'web','dimensions':['page','query','date'],'startDate':'2026-12-26',
+                         'endDate':datetime.now(timezone.utc).date().isoformat(),'dataState':'all','rowLimit':25000,
+                         'dimensionFilterGroups':[{'filters':[{'dimension':'page','operator':'equals','expression':url}]}]}
+                r=fetch('POST',endpoint,headers=headers,json=payload)
+                r.raise_for_status()
+                data=r.json().get('rows',[])
+                for row in data:
+                    page,q,d=row['keys']
+                    if page==url:rows.append((d,q,row.get('position'),row.get('impressions'),row.get('clicks')))
+                total=len(data)
+            else:
+                payload={'text_indicator':'QUERY','device_type_indicator':'ALL','search_location':'WEB_LOCATION',
+                         'filters':{'text_filters':[{'text_indicator':'URL','operation':'TEXT_MATCH','value':url}]},
+                         'limit':500,'offset':0}
+                total=1
+                while payload['offset']<total and payload['offset']<5000:
+                    r=fetch('POST',endpoint,headers=headers,json=payload)
+                    r.raise_for_status()
+                    doc=r.json()
+                    total=doc['count']
+                    data=doc.get('text_indicator_to_statistics',[])
+                    if not data:break
+                    for row in data:
+                        key=row['text_indicator']
+                        page=row.get('popular_complementary_indicator') or {}
+                        if key['type']!='QUERY' or page.get('value',url) not in (url,'/'+slug):continue
+                        daily={}
+                        for field in row['statistics']:
+                            daily.setdefault(field['date'],{})[field['field']]=field['value']
+                        for day,v in daily.items():
+                            rows.append((day,key['value'],v.get('POSITION'),v.get('IMPRESSIONS'),v.get('CLICKS')))
+                    payload['offset']+=len(data)
+            print('TS_MATCH_POSITION',engine,slug,total,json.dumps(position_summary(rows,slug)),flush=True)
+        except Exception as exc:
+            status=getattr(getattr(exc,'response',None),'status_code',0)
+            print('TS_MATCH_ERROR',engine,slug,status,type(exc).__name__,flush=True)
+            if status in (400,401,403,429):break
+
+def watch_positions():
+    from datetime import datetime,timezone
+    while enabled() and datetime.now(timezone.utc).date().isoformat()<='2027-01-09':
+        with ThreadPoolExecutor(2) as pool:
+            tasks={k:pool.submit(match_positions,k) for k in SEARCH_ENGINES}
+            for k,t in tasks.items():
+                try:t.result()
+                except Exception as exc:print('TS_MATCH_ERROR',k,type(exc).__name__,flush=True)
+        time.sleep(21600)
 
 def watch_inspection():
     # Use existing Render service, not ChatGPT or Actions scheduling.
@@ -1403,6 +1508,7 @@ if __name__=="__main__":
         threading.Thread(target=preflight,daemon=True).start()
         threading.Thread(target=watch_ok,daemon=True).start()
         threading.Thread(target=cycle_monitor,daemon=True).start()
+        threading.Thread(target=watch_positions,daemon=True).start()
         threading.Thread(target=watch_inspection,daemon=True).start()
         threading.Thread(target=economy_entry_watch,daemon=True).start()
         ThreadingHTTPServer(("0.0.0.0",int(ENV.get("PORT","10000"))),Handler).serve_forever()
