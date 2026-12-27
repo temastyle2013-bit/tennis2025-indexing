@@ -16457,5 +16457,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/chwalinska_wang_2712",
+    "recorded_at": "2026-12-27T21:06:07Z",
+    "revision": {
+      "google": "ended:14905b709dd7fa1b58d8a6bb0ae350c4ca403a4e9e0227712d29909424c5e3f7",
+      "yandex": "ended:2287413f4a37197f54b836b83d9831b380976cf2428dc0425a7a3bf64b343c00"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
