@@ -16958,5 +16958,41 @@
       "queue_status": "scheduled",
       "next_check": 1798406500
     }
+  },
+  {
+    "url": "https://tennis2025.ru/zverev_djokovic_2812",
+    "recorded_at": "2026-12-27T21:26:29Z",
+    "revision": {
+      "google": null,
+      "yandex": "4c918112cb162cb1e0b2286094e5fce29d95426c71da97e8c744aa2af3b369f8"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
