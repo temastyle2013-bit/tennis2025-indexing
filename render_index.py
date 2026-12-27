@@ -1293,7 +1293,7 @@ def test_watch_binding():
     print('OKWATCH binding tests passed',flush=True)
 
 OK_FEED={}
-def cycle_dates(events,videos,visible):
+def cycle_dates(events,videos,visible,announcement=False):
     from datetime import datetime
     def dt(s):
         v=datetime.fromisoformat(s)
@@ -1302,6 +1302,8 @@ def cycle_dates(events,videos,visible):
     try:
         start=dt(events[0]['startDate'])
         end=dt(events[-1]['endDate'])
+        if announcement and not videos:
+            return bool(len(events)==1 and len(visible)>=2 and end>start and start==dt(visible[0]) and end==dt(visible[-1]))
         return bool(videos and end>start and start==dt(visible[0]) and end==dt(visible[-1])
                     and all(dt(v['publication']['endDate'])==end and v.get('uploadDate') for v in videos))
     except (ValueError,TypeError,KeyError,IndexError):return False
@@ -1395,16 +1397,20 @@ def cycle_read():
                     if tag=='iframe' and dict(attrs).get('src'):frames.add(dict(attrs)['src'])
             Frames().feed(page._ts_raw)
             kw=page.select_one('meta[name="keywords"]')
-            result=dict(keywords=bool(kw and 0<len(kw.get('content','').strip())<=240),
+            announcement=(section.get('data-broadcast-status')=='scheduled' and not videos and not frames
+                          and not section.has_attr('data-ts-prelive') and 'Видеоплеер пока не добавлен.' in section.get_text(' ',strip=True))
+            result=dict(announcement=announcement,keywords=None if announcement else bool(kw and 0<len(kw.get('content','').strip())<=240),
                 alternatives='alternateName' in json.dumps(nodes),
                 video_fields=bool(videos) and all(v.get('thumbnailUrl') and v.get('uploadDate') and 'BroadcastEvent' in json.dumps(v.get('publication')) for v in videos),
                 focus='ts-watch-focus-v4' in page._ts_raw,url_sync='ts-video-url-sync-v1' in page._ts_raw,
                 frames=len(frames),marker=section.get('data-broadcast-status') or ('live_start' if section.get('data-ts-ok-live') and any('/videoembed/'+section['data-ts-ok-live']+'?' in src for src in frames) else 'unknown'),ru=len(ru[slug]),en=len(en.get(slug,[])),
                 clocks=ru[slug]==en.get(slug) and ru[slug][0]==datetime.fromisoformat(events[0]['startDate']),
-                dates=cycle_dates(events,videos,times),videos=len(videos),
+                dates=cycle_dates(events,videos,times,announcement),videos=len(videos),
                 embeds=bool(videos) and all(v.get('embedUrl') in frames for v in videos),
                 geo=bool(page.select_one('script#ts-geo-v1')),sitemap=(url in sitemap if sitemap else None),
                 canonical=[a.get('href') for a in page.select('link[rel="canonical"]')]==[url])
+            if announcement:
+                for field in ('video_fields','focus','url_sync','embeds'):result[field]=None
         except Exception as exc:result={'pending':type(exc).__name__}
         print('TS_CYCLE',slug,json.dumps(result),flush=True)
     with ThreadPoolExecutor(2) as pool:list(pool.map(check,list(ru)[:60]))
