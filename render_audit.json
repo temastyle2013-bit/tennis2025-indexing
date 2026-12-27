@@ -7024,7 +7024,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-26T19:53:46.203332+00:00",
+          "checked_at": "2026-12-27T01:04:55.570796+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -7046,9 +7046,9 @@
             "history_mismatch",
             "crawl_before_event"
           ],
-          "attempts": 49,
+          "attempts": 50,
           "followup_status": "scheduled",
-          "next_check": 1798318417
+          "next_check": 1798337083
         },
         {
           "engine": "yandex",
@@ -7074,9 +7074,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-26T19:53:46Z",
+      "checked_at": "2026-12-27T01:04:56Z",
       "queue_status": "scheduled",
-      "next_check": 1798318417
+      "next_check": 1798337083
     }
   },
   {
@@ -11666,7 +11666,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-26T19:54:14.112150+00:00",
+          "checked_at": "2026-12-27T01:05:10.680763+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -11687,9 +11687,9 @@
           "pending_reasons": [
             "history_mismatch"
           ],
-          "attempts": 15,
+          "attempts": 16,
           "followup_status": "scheduled",
-          "next_check": 1798318417
+          "next_check": 1798337083
         },
         {
           "engine": "yandex",
@@ -11715,9 +11715,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-26T19:54:14Z",
+      "checked_at": "2026-12-27T01:05:11Z",
       "queue_status": "scheduled",
-      "next_check": 1798318417
+      "next_check": 1798337083
     }
   },
   {
@@ -13960,33 +13960,30 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-27T00:00:18.340384+00:00",
+          "checked_at": "2026-12-27T01:05:38.981768+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "google_canonical": "https://tennis2025.ru/milovanova_yamalapalli_2712",
+          "user_canonical": "https://tennis2025.ru/milovanova_yamalapalli_2712",
+          "last_crawl": "2026-12-27T00:05:32Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": false,
-          "canonical_status": "different",
+          "canonical_status": "confirmed",
           "current_revision_status": "pending",
           "pending_reasons": [
-            "history_mismatch",
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_different"
+            "history_mismatch"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798333161
+          "next_check": 1798337083
         },
         {
           "engine": "yandex",
@@ -14012,9 +14009,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-27T00:00:20Z",
+      "checked_at": "2026-12-27T01:05:39Z",
       "queue_status": "scheduled",
-      "next_check": 1798333161
+      "next_check": 1798337083
     }
   },
   {
@@ -14080,33 +14077,30 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-27T00:00:02.257652+00:00",
+          "checked_at": "2026-12-27T01:05:23.380807+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "google_canonical": "https://tennis2025.ru/andreeva_sabalenka_2712",
+          "user_canonical": "https://tennis2025.ru/andreeva_sabalenka_2712",
+          "last_crawl": "2026-12-27T00:05:35Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": false,
-          "canonical_status": "different",
+          "canonical_status": "confirmed",
           "current_revision_status": "pending",
           "pending_reasons": [
-            "history_mismatch",
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_different"
+            "history_mismatch"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798333161
+          "next_check": 1798337083
         },
         {
           "engine": "yandex",
@@ -14132,9 +14126,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-27T00:00:03Z",
+      "checked_at": "2026-12-27T01:05:24Z",
       "queue_status": "scheduled",
-      "next_check": 1798333161
+      "next_check": 1798337083
     }
   },
   {
