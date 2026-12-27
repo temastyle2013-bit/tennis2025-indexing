@@ -16241,5 +16241,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/bublik_zhang_2712",
+    "recorded_at": "2026-12-27T21:04:28Z",
+    "revision": {
+      "google": "ended:4b19ff2a88dc51bb20aa4772fc71bbaf32fdfa8fadf52f2946dc54aa970f6647",
+      "yandex": "ended:3d3db9584d22f49f6e34d95455f4bb4a5e70d29cf406165060f002f82d57ce66"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
