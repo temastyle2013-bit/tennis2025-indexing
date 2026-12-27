@@ -85,6 +85,9 @@ def append_audit(work,url,records):
     if not isinstance(history,list):
         raise ValueError("Invalid index audit")
     history.append({"url":url,"recorded_at":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"revision":revision_state(work,url),"engines":records})
+    if not history[-1]['revision'].get('google') and not any(r.get('url')==url for r in history[:-1]):
+        history[-1]['discovery']='announcement_v1'
+        queue_map(history[-1])
     rank_notice(url,history[-1]["recorded_at"])
     path.write_text(json.dumps(history[-400:],ensure_ascii=False,indent=2)+"\n")
 
@@ -621,6 +624,111 @@ RANK_PENDING={}
 RANK_TRACK={}
 RANK_SEEN={}
 
+
+# An announcement has no eligible Google Indexing API payload. Submit only
+# the existing first-party sitemap; never treat a sitemap receipt as indexing.
+MAP_URL=RANK_SITE+'sitemap.xml'
+MAP_WAKE=threading.Event()
+MAP_JOBS={}
+MAP_DONE=set()
+
+def queue_map(row):
+    url=row.get('url','')
+    if row.get('discovery')!='announcement_v1' or not re.fullmatch(r'https://tennis2025\.ru/[a-z0-9_-]{1,120}',url):return
+    stamp=RankTime.fromisoformat(row['recorded_at'].replace('Z','+00:00')).timestamp()
+    if not -60<=time.time()-stamp<86400:return
+    with RANK_LOCK:
+        if url in MAP_DONE or url in MAP_JOBS:return
+        MAP_JOBS[url]=(stamp,0,0)
+    MAP_WAKE.set()
+
+def map_access():
+    import requests
+    from inspect_index import service_token
+    from urllib.parse import quote
+    headers={'Authorization':'Bearer '+service_token()}
+    for prop in (RANK_SITE,'sc-domain:tennis2025.ru'):
+        site='https://www.googleapis.com/webmasters/v3/sites/'+quote(prop,safe='')
+        r=requests.get(site,headers=headers,timeout=5,allow_redirects=False)
+        level=r.json().get('permissionLevel') if r.status_code==200 else r.status_code
+        print('TS_ANNOUNCE_ACCESS',prop,level,flush=True)
+        if level in ('siteOwner','siteFullUser'):
+            return site+'/sitemaps/'+quote(MAP_URL,safe=''),headers
+    raise PermissionError('sitemap access unavailable')
+
+def put_main_map(endpoint):
+    import requests
+    from google.oauth2.service_account import Credentials
+    from google.auth.transport.requests import Request
+    info=json.loads(ENV['GOOGLE_SERVICE_ACCOUNT_JSON'])
+    if info.get('token_uri')!='https://oauth2.googleapis.com/token':raise ValueError('token endpoint')
+    cred=Credentials.from_service_account_info(info,scopes=['https://www.googleapis.com/auth/webmasters'])
+    transport=Request()
+    def bounded(*args,**kwargs):
+        kwargs['timeout']=6
+        return transport(*args,**kwargs)
+    cred.refresh(bounded)
+    return requests.put(endpoint,headers={'Authorization':'Bearer '+cred.token},timeout=8,allow_redirects=False).status_code
+
+def map_pass(jobs):
+    import requests
+    from bs4 import BeautifulSoup
+    urls=read_watch_sitemap()
+    ready=set()
+    for url in jobs:
+        if url not in urls:continue
+        try:
+            page=requests.get(url,timeout=(3,6),allow_redirects=False)
+            if page.status_code!=200:continue
+            raw=page.content.decode('utf-8','replace')
+            soup=BeautifulSoup(raw,'html.parser')
+            if [x.get('href') for x in soup.select('link[rel="canonical"]')]!=[url]:continue
+            rules=[page.headers.get('X-Robots-Tag','')]+[m.get('content','') for m in soup.select('meta[name]') if m['name'].lower() in ('robots','googlebot')]
+            if re.search(r'\b(noindex|none)\b',' '.join(rules),re.I):continue
+            if not any(e['start']>time.time() for e in rank_parse(raw,url[len(RANK_SITE):])):continue
+            ready.add(url)
+        except Exception as exc:print('TS_ANNOUNCE_CHECK',url,type(exc).__name__,flush=True)
+    if not ready:return set()
+    endpoint,headers=map_access()
+    r=requests.get(endpoint,headers=headers,timeout=6,allow_redirects=False)
+    if r.status_code not in (200,404):raise ValueError('map read '+str(r.status_code))
+    doc=r.json() if r.status_code==200 else {}
+    if doc.get('isPending'):return set()
+    def epoch(key):
+        return RankTime.fromisoformat(doc[key].replace('Z','+00:00')).timestamp() if doc.get(key) else 0
+    sent=epoch('lastSubmitted')
+    if not int(doc.get('errors') or 0) and max(sent,epoch('lastDownloaded'))>=max(jobs[u][0] for u in ready):
+        print('TS_ANNOUNCE_MAP_ALREADY_CURRENT',sorted(ready),flush=True)
+        return ready
+    if time.time()-sent<300:return set()
+    status=put_main_map(endpoint)
+    print('TS_ANNOUNCE_MAP_PUT',status,sorted(ready),flush=True)
+    return ready if status in (200,204) else set()
+
+def watch_announcements():
+    if not enabled():return
+    try:map_access()
+    except Exception as exc:print('TS_ANNOUNCE_PERMISSION_CHECK',type(exc).__name__,flush=True)
+    while enabled():
+        MAP_WAKE.clear()
+        with RANK_LOCK:
+            jobs={u:j for u,j in MAP_JOBS.items() if j[1]<=time.time()}
+            delay=min([600]+[j[1]-time.time() for j in MAP_JOBS.values()])
+        if not jobs:
+            MAP_WAKE.wait(max(1,delay))
+            continue
+        done=set()
+        try:done=map_pass(jobs)
+        except Exception as exc:print('TS_ANNOUNCE_MAP_RETRY',type(exc).__name__,flush=True)
+        with RANK_LOCK:
+            for url,(stamp,_,n) in jobs.items():
+                if url in done or time.time()-stamp>=86400:
+                    if url not in done:print('TS_ANNOUNCE_MAP_EXPIRED',url,flush=True)
+                    MAP_JOBS.pop(url,None)
+                    MAP_DONE.add(url)
+                else:
+                    MAP_JOBS[url]=(stamp,time.time()+(60,300,900,3600)[min(n,3)],n+1)
+
 def rank_notice(url,stamp):
     if not isinstance(url,str) or not re.fullmatch(r'https://tennis2025\.ru/[a-z0-9_-]{1,120}',url):return
     slug=url[len(RANK_SITE):]
@@ -634,6 +742,7 @@ def rank_restore(history):
     floor=time.time()-14*86400
     for row in reversed(current_rows(history)):
         try:
+            queue_map(row)
             stamp=row['recorded_at']
             if RankTime.fromisoformat(stamp.replace('Z','+00:00')).timestamp()>=floor:
                 rank_notice(row['url'],stamp)
@@ -1854,6 +1963,7 @@ if __name__=="__main__":
         threading.Thread(target=preflight,daemon=True).start()
         threading.Thread(target=watch_ok,daemon=True).start()
         threading.Thread(target=cycle_monitor,daemon=True).start()
+        threading.Thread(target=watch_announcements,daemon=True).start()
         threading.Thread(target=watch_positions,daemon=True).start()
         threading.Thread(target=watch_inspection,daemon=True).start()
         threading.Thread(target=economy_entry_watch,daemon=True).start()
