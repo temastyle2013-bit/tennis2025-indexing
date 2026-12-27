@@ -182,6 +182,14 @@ def test_recovery_boundaries():
             assert json.loads(q.read_text())=={} and m.holds(w)[url]['phase']=='live'
             m.reconcile(w,fixture)
             assert len(m.holds(w))==1
+            other=url+'_archived'
+            q.write_text(json.dumps({other:'inflight'}))
+            m.public_phase=lambda u:None
+            m.reconcile(w,fixture)
+            assert other in json.loads(q.read_text())
+            (w/m.FILES[0]).write_text(json.dumps({'pages':{other:'ended:'+new}}))
+            m.reconcile(w,fixture)
+            assert not json.loads(q.read_text()) and m.holds(w)[other]['phase_source']=='history_only'
         finally:m.public_phase=original
 test_recovery_boundaries()
 print('Recovery deduplication, lifecycle and retry bounds passed')
