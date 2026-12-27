@@ -15852,7 +15852,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-27T14:39:06.391956+00:00",
+          "checked_at": "2026-12-27T18:43:45.274023+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -15873,9 +15873,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 5,
+          "attempts": 6,
           "followup_status": "scheduled",
-          "next_check": 1798396736
+          "next_check": 1798425815
         },
         {
           "engine": "yandex",
@@ -15901,9 +15901,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-27T14:39:07Z",
+      "checked_at": "2026-12-27T18:43:45Z",
       "queue_status": "scheduled",
-      "next_check": 1798396736
+      "next_check": 1798425815
     }
   },
   {
