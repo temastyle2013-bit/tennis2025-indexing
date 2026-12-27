@@ -460,13 +460,18 @@ def main():
             ).encode("utf-8")
         ).hexdigest()
 
-        # Rendered video URLs can change without changes to the static graph.
+        # Use the shared main-branch digest when the sync wrapper is a no-op.
+        # Keep the legacy signature for an actual runtime player URL rewrite.
         sync = page.find("script", id="ts-video-url-sync-v1")
+        legacy = None
         if sync and sync.string and "v.embedUrl" in sync.string:
-            fingerprint = hashlib.sha256((fingerprint + "\n" + sync.string.strip()).encode("utf-8")).hexdigest()
-        if status != "live":
-            fingerprint = status + ":" + fingerprint
-        if state["pages"].get(url) == fingerprint:
+            legacy = hashlib.sha256((fingerprint + "\n" + sync.string.strip()).encode("utf-8")).hexdigest()
+            if any("autoplay=0" in f.get("src", "") for f in page.select("template[data-ts-stream] iframe[src]")):
+                fingerprint = legacy
+        prefix = "" if status == "live" else status + ":"
+        fingerprint = prefix + fingerprint
+        saved = state["pages"].get(url)
+        if saved == fingerprint or (legacy and saved == prefix + legacy):
             print("Already submitted:", url)
             skipped += 1
             continue
@@ -580,3 +585,4 @@ if __name__ == "__main__":
         save()
 
     raise SystemExit(exit_code)
+
