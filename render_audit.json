@@ -16313,5 +16313,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/milovanova_yamalapalli_2712",
+    "recorded_at": "2026-12-27T21:05:03Z",
+    "revision": {
+      "google": "ended:b5d57720824c42e90f7d5a5ac37063ec0cbaa5f417e82e7458035b01ac628f05",
+      "yandex": "ended:a4c4500f84b3b3e6a5d4f7694c7ae7eda025b3ddea77e4aab0f22ecfee483ea4"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
