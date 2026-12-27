@@ -16994,5 +16994,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/alcaraz_musetti_2812",
+    "recorded_at": "2026-12-27T21:26:52Z",
+    "revision": {
+      "google": null,
+      "yandex": "4e4065f5e8913de8e3839b0af384591907f9b7431f43645785967145535dc19f"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
