@@ -131,10 +131,13 @@ def followup_result(evidence, row, current):
     bound=bool(revision) and revision==current.get(engine)
     result['crawl_is_fresh']=fresh
     result['revision_history_matches']=bound
+    if engine=='google' and 'google_canonical' in evidence and not evidence['google_canonical']:
+        evidence=dict(evidence,canonical_matches=None)
+        result['canonical_matches']=None
     result['canonical_status']='confirmed' if evidence.get('canonical_matches') is True else 'different' if evidence.get('canonical_matches') is False else 'unavailable'
     result['current_revision_status']='confirmed' if fresh and bound and evidence.get('search_index')=='confirmed' and result['canonical_status']=='confirmed' else 'pending'
     result['pending_reasons']=[reason for reason,missing in (
-        ('history_mismatch',not bound),('crawl_'+result['crawl_comparison'],not fresh),
+        ('history_mismatch' if revision or current.get(engine) else 'revision_unavailable',not bound),('crawl_'+result['crawl_comparison'],not fresh),
         ('index_not_confirmed',evidence.get('search_index')!='confirmed'),
         ('canonical_'+result['canonical_status'],result['canonical_status']!='confirmed')) if missing]
     return result
@@ -747,6 +750,67 @@ def rank_schedule(page):
                 RANK_PENDING[slug]=0
             RANK_WAKE.set()
 
+# Before-start observations are independent of video submission receipts.
+# Emit only aggregate statistics, never raw searches or tokens.
+PRE_COOLDOWN={}
+PRE_DONE={}
+def pre_delay(events,now):
+    future=[e['start']-now for e in events if e['start']>now]
+    if not future:return 21600
+    remaining=min(future)
+    if remaining>86400:return min(21600,max(600,remaining-86400))
+    if remaining>10800:return min(3600,max(600,remaining-10800))
+    return 1200
+
+def pre_index(slug,events):
+    now=time.time()
+    if not any(0<e['start']-now<=86400 for e in events):return
+    url=RANK_SITE+slug
+    version=RANK_SEEN.get(slug)
+    # Expire per-URL notes, and discard evidence when the publication changes.
+    for key in list(PRE_DONE):
+        if key[0] not in RANK_TRACK or PRE_DONE[key][0]!=RANK_SEEN.get(key[0]):
+            PRE_DONE.pop(key,None)
+    for engine in SEARCH_ENGINES:
+        if PRE_COOLDOWN.get(engine,0)>now:continue
+        old=PRE_DONE.get((slug,engine))
+        if old and old[0]==version and now-old[1]<7200:continue
+        info=inspect_search(url,(engine,))[0]
+        if info.get('http') in (401,403,429):
+            PRE_COOLDOWN[engine]=time.time()+21600
+        stamp=time.time()
+        if not any(e['start']>stamp for e in events):continue
+        if info.get('search_index')=='confirmed':
+            PRE_DONE[slug,engine]=(version,stamp)
+        fields={k:info[k] for k in ('checked_at','search_index','http','source','verdict','last_crawl',
+                'exact_url_in_search','google_canonical','fetch_state','indexing_state','reason') if k in info}
+        print('TS_PRE_INDEX '+slug+' '+engine+' '+json.dumps(fields),flush=True)
+
+def pre_metric(rows,event,lang):
+    n=clicks=exact_n=0
+    weighted=exact=0.
+    parts=event[lang]
+    for day,q,pos,shows,c in rows:
+        if not shows or shows<1 or not pos or pos<1 or not rank_match(q,parts):continue
+        weighted+=pos*shows
+        n+=shows
+        clicks+=c or 0
+        words=rank_words(q)
+        if sum(max((len(f) for f in choices if any(words[j:j+len(f)]==f for j in range(len(words)))),default=0)
+               for choices in parts)==len(words):
+            exact+=pos*shows
+            exact_n+=shows
+    return dict(impressions=int(n),clicks=int(clicks),avg=round(weighted/n,2) if n else None,
+                top10_avg=weighted<=10*n if n else None,exact_impressions=int(exact_n),
+                exact_avg=round(exact/exact_n,2) if exact_n else None,exact_top10_avg=exact<=10*exact_n if exact_n else None)
+
+def pre_report(engine,slug,i,event,rows):
+    now=time.time()
+    if not now<event['start']<=now+86400:return
+    result={lang:pre_metric(rows,event,lang) for lang in ('ru','latin')}
+    result.update(as_of=int(now),start=int(event['start']),scope='available_before_start')
+    print('TS_PRE_POSITION '+slug+' '+engine+' '+str(i)+' '+json.dumps(result),flush=True)
+
 def match_positions(engine,targets):
     import requests
     from datetime import datetime,timezone
@@ -818,6 +882,7 @@ def match_positions(engine,targets):
                             rows.append((day,key['value'],v.get('POSITION'),v.get('IMPRESSIONS'),v.get('CLICKS')))
                     payload['offset']+=len(data)
             for i,event in enumerate(events):
+                pre_report(engine,slug,i,event,rows)
                 result={lang:position_summary(rows,event,lang) for lang in ('ru','latin')}
                 if engine=='yandex':
                     result['pre_day']={lang:position_summary(rows,event,lang,True) for lang in ('ru','latin')}
@@ -843,6 +908,11 @@ def match_positions(engine,targets):
             status=getattr(getattr(exc,'response',None),'status_code',0)
             print('TS_MATCH_ERROR',engine,slug,status,type(exc).__name__,flush=True)
             if status in (400,401,403,429):raise
+
+def pre_batch(targets):
+    for slug,events in targets.items():
+        try:pre_index(slug,events)
+        except Exception as exc:print('TS_PRE_RETRY '+slug+' '+type(exc).__name__,flush=True)
 
 def watch_positions():
     import requests
@@ -871,24 +941,29 @@ def watch_positions():
                             RANK_PENDING.setdefault(slug,now+1800)
             for slug in list(RANK_TRACK):
                 if RANK_TRACK[slug]['expiry']<now:del RANK_TRACK[slug]
-            due=sorted((s for s,t in RANK_TRACK.items() if t['due']<=now),key=lambda s:RANK_TRACK[s]['due'])
+            due=sorted((s for s,t in RANK_TRACK.items() if t['due']<=now),key=lambda s:(not any(e['start']>now for e in RANK_TRACK[s]['events']),RANK_TRACK[s]['due']))
             targets={s:RANK_TRACK[s]['events'] for s in due[:24]}
             if targets:
-                with ThreadPoolExecutor(2) as pool:
+                with ThreadPoolExecutor(3) as pool:
+                    pool.submit(pre_batch,targets)
                     tasks={k:pool.submit(match_positions,k,targets) for k in SEARCH_ENGINES if now>=retry.get(k,0)}
                     for k,t in tasks.items():
                         try:t.result()
                         except Exception as exc:
                             retry[k]=time.time()+3600
                             print('TS_MATCH_ERROR '+k+' '+type(exc).__name__,flush=True)
-                for s in targets:RANK_TRACK[s]['due']=time.time()+(3600 if any(t>time.time() for t in retry.values()) else 21600)
+                for s in targets:
+                    next_delay=pre_delay(targets[s],time.time())
+                    if any(t>time.time() for t in retry.values()):next_delay=min(3600,next_delay)
+                    RANK_TRACK[s]['due']=time.time()+next_delay
             with RANK_LOCK:
                 for s,stamp in list(RANK_SEEN.items()):
                     if s not in RANK_TRACK and s not in RANK_PENDING and now-RankTime.fromisoformat(stamp.replace('Z','+00:00')).timestamp()>15*86400:
                         del RANK_SEEN[s]
             if len(due)>24 or len(batch)==24:continue
         except Exception as exc:print('TS_MATCH_RETRY '+type(exc).__name__,flush=True)
-        RANK_WAKE.wait(600)
+        pause=min((t['due']-time.time() for t in RANK_TRACK.values()),default=600)
+        RANK_WAKE.wait(min(600,max(30,pause)))
 
 def watch_inspection():
     # Use existing Render service, not ChatGPT or Actions scheduling.
