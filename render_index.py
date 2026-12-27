@@ -85,6 +85,7 @@ def append_audit(work,url,records):
     if not isinstance(history,list):
         raise ValueError("Invalid index audit")
     history.append({"url":url,"recorded_at":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"revision":revision_state(work,url),"engines":records})
+    rank_notice(url,history[-1]["recorded_at"])
     path.write_text(json.dumps(history[-400:],ensure_ascii=False,indent=2)+"\n")
 
 # Verified pairs for the legacy sync wrapper on unchanged autoplay=1 embeds.
@@ -510,6 +511,8 @@ def followup_pass(work,git):
     path=work/'render_audit.json'
     if not path.exists():return
     history=json.loads(path.read_text())
+    try:rank_restore(history)
+    except Exception as exc:print("TS_MATCH_RESTORE",type(exc).__name__,flush=True)
     try:daily_video_probe(history)
     except Exception as exc:print('VIDEO_SEARCH_PENDING',type(exc).__name__,flush=True)
     now=time.time()
@@ -591,34 +594,147 @@ def inspect_pending(target):
     print("TS_PENDING_INSPECTION",target,json.dumps(status),flush=True)
 
 
-# Read-only query performance for the 27 December card. No raw search terms in logs.
-MATCH_QUERIES = {
- 'bublik_zhang_2712':'бублик чжан',
- 'andreeva_sabalenka_2712':'андреева соболенко',
- 'milovanova_yamalapalli_2712':'милованова ямалапалли|ямалапали',
- 'zverev_ruud_2712':'зверев рууд',
- 'rublev_bu_2712':'рублев бу',
- 'bu_zhang_rublev_bublik_2712':'бу чжан рублев бублик',
- 'chwalinska_wang_2712':'хвалинска|хвалинская ван',
- 'medvedev_musetti_2712':'медведев музетти|мусетти'
-}
+# Read-only discovery from the existing publication feed and static schedule.
+# No new service, cron, paid API, or public endpoint.
+from datetime import datetime as RankTime, timedelta as RankDelta, timezone as RankZone
+import unicodedata as _ud
+RANK_SITE='https://tennis2025.ru/'
+RANK_LOCK=threading.Lock()
+RANK_WAKE=threading.Event()
+RANK_PENDING={}
+RANK_TRACK={}
+RANK_SEEN={}
 
-def surname_query(query,slug):
-    words=set(re.findall('[а-я]+',query.casefold().replace('ё','е')))
-    return all(words.intersection(part.split('|')) for part in MATCH_QUERIES[slug].split())
+def rank_notice(url,stamp):
+    if not isinstance(url,str) or not re.fullmatch(r'https://tennis2025\.ru/[a-z0-9_-]{1,120}',url):return
+    slug=url[len(RANK_SITE):]
+    with RANK_LOCK:
+        if RANK_SEEN.get(slug,'')>=stamp:return
+        RANK_SEEN[slug]=stamp
+        RANK_PENDING[slug]=0
+    RANK_WAKE.set()
 
-def position_summary(rows,slug,predicate=surname_query):
+def rank_restore(history):
+    floor=time.time()-14*86400
+    for row in reversed(current_rows(history)):
+        try:
+            stamp=row['recorded_at']
+            if RankTime.fromisoformat(stamp.replace('Z','+00:00')).timestamp()>=floor:
+                rank_notice(row['url'],stamp)
+        except (TypeError,KeyError,ValueError,AttributeError):continue
+
+def rank_words(text):
+    text=text.casefold().replace('ё','е').replace('ł','l').replace('ø','o').replace('đ','d').replace('ı','i')
+    text=''.join(c for c in _ud.normalize('NFD',text.replace('й','\ue000')) if not _ud.combining(c))
+    return re.findall('[a-zа-я]+',text.replace('\ue000','й').lower())
+
+def rank_family(label,variants,explicit=None):
+    if explicit and isinstance(explicit,str) and label.endswith(' '+explicit):return explicit
+    words=label.split()
+    if not words:return ''
+    splits=[' '.join(words[i:]) for i in range(1,len(words)) if ' '.join(words[i:]+words[:i]) in variants]
+    if len(splits)==1:return splits[0]
+    if len(words)<=2:return words[-1]
+    return label
+
+def rank_event(event):
+    start=RankTime.fromisoformat(event['startDate'].replace('Z','+00:00'))
+    if not start.tzinfo:raise ValueError('missing zone')
+    people=event.get('competitor') or event.get('performer') or []
+    if isinstance(people,dict):people=[people]
+    players=[]
+    for p in people:
+        members=p.get('athlete') or p.get('member') or [p]
+        players.extend(members if isinstance(members,list) else [members])
+    if not players:
+        players=[{'name':x.strip()} for x in re.split(r'\s+(?:—|–|/)\s+',event.get('name',''))]
+    if len(players) not in (2,4):raise ValueError('unresolved competitors')
+    ru=[];latin=[]
+    for p in players:
+        name=p['name'].strip()
+        variants=p.get('alternateName') or []
+        if isinstance(variants,str):variants=[variants]
+        variants=[x for x in variants if isinstance(x,str)]
+        choices=[name]+variants
+        for dest,pattern in ((ru,'[а-яё]'),(latin,'[a-z]')):
+            label=next((x for x in choices if re.search(pattern,x,re.I) and '.' not in x),'')
+            fam=rank_family(label,choices,p.get('familyName'))
+            if dest is latin and label.split()[:1] in (['Wang'],['Zhang'],['Bu']) and len(label.split())==2:
+                fam=label.split()[0]
+            forms=[rank_words(fam)]
+            if dest is ru:
+                alias={'хвалинска':'хвалинская','ямалапалли':'ямалапали','музетти':'мусетти'}.get(fam.casefold())
+                if alias:forms.append(rank_words(alias))
+                for alt in variants:
+                    if ' ' in label and alt.startswith(label.rsplit(' ',1)[0]+' ') and '.' not in alt and len(alt.split())==len(label.split())==2:
+                        forms.append(rank_words(alt.split()[-1]))
+            dest.append([x for x in forms if x])
+    if not all(ru) and not all(latin):raise ValueError('missing names')
+    return dict(ru=ru,latin=latin,start=start.timestamp())
+
+def rank_parse(raw,slug):
+    url=RANK_SITE+slug
+    records=[]
+    for doc in re.findall(r'<script\b[^>]*\btype=["\x27]application/ld\+json["\x27][^>]*>(.*?)</script>',raw,re.S|re.I):
+        try:data=json.loads(doc)
+        except ValueError:continue
+        for n in data if isinstance(data,list) else data.get('@graph',[data]) if isinstance(data,dict) else []:
+            if isinstance(n,dict) and n.get('@type')=='SportsEvent' and (n.get('url')==url or str(n.get('@id','')).startswith(url+'#')):
+                records.append(n)
+    if not records:raise ValueError('event not available')
+    events=[]
+    for n in records:
+        for event in n.get('subEvent') or [n]:
+            if not isinstance(event,dict):continue
+            try:events.append(rank_event(event))
+            except (ValueError,KeyError,TypeError,AttributeError):continue
+    if not events:raise ValueError('participants pending')
+    return events
+
+def rank_match(q,parts):
+    words=rank_words(q)
+    for choices in parts:
+        found=False
+        for form in choices:
+            for i in range(len(words)-len(form)+1):
+                if words[i:i+len(form)]==form:
+                    del words[i:i+len(form)]
+                    found=True
+                    break
+            if found:break
+        if not found:return False
+    return bool(parts)
+
+def position_summary(rows,event,lang,prior=False):
     buckets={}
     for day,query,position,shows,clicks in rows:
-        if not day or day<'2026-12-26' or not predicate(query,slug):continue
-        if not shows or shows<=0 or not position or position<1:continue
+        if not day or not shows or shows<=0 or not position or position<1:continue
+        if prior and (RankTime.fromisoformat(day).replace(tzinfo=RankZone(RankDelta(hours=3)))+RankDelta(days=1)).timestamp()>event['start']:continue
+        if not rank_match(query,event[lang]):continue
         a=buckets.setdefault(day,[0,0,0])
         a[0]+=position*shows
         a[1]+=shows
         a[2]+=clicks or 0
     return {d:[round(s/n,2),int(n),int(c)] for d,(s,n,c) in buckets.items()}
 
-def match_positions(engine):
+def rank_schedule(page):
+    now=time.time()
+    for row in page.select('.ts-match'):
+        a=row.select_one('a.ts-link[href]')
+        clock=row.select_one('time[datetime]')
+        if not a or not clock:continue
+        slug=a['href'].removeprefix(RANK_SITE).lstrip('/')
+        if not re.fullmatch('[a-z0-9_-]{1,120}',slug):continue
+        try:dt=RankTime.fromisoformat(clock['datetime'])
+        except (TypeError,ValueError):continue
+        if dt.tzinfo and now-86400<dt.timestamp()<now+7*86400:
+            with RANK_LOCK:
+                if slug in RANK_SEEN:continue
+                RANK_SEEN[slug]=RankTime.now(RankZone.utc).isoformat()
+                RANK_PENDING[slug]=0
+            RANK_WAKE.set()
+
+def match_positions(engine,targets):
     import requests
     from datetime import datetime,timezone
     from urllib.parse import quote
@@ -645,12 +761,12 @@ def match_positions(engine):
         if control.status_code==200:
             dates=[f['date'] for item in control.json().get('text_indicator_to_statistics',[]) for f in item.get('statistics',[]) if f['field']=='IMPRESSIONS' and f.get('value')]
             print('TS_MATCH_LATEST yandex '+max(dates,default='unknown'),flush=True)
-    for slug in MATCH_QUERIES:
+    for slug,events in targets.items():
         url=site+slug
         try:
             rows=[]
             if engine=='google':
-                payload={'type':'web','dimensions':['page','query','date'],'startDate':'2026-12-26',
+                payload={'type':'web','dimensions':['page','query','date'],'startDate':(datetime.now(timezone.utc)-RankDelta(days=14)).date().isoformat(),
                          'endDate':datetime.now(timezone.utc).date().isoformat(),'dataState':'all','rowLimit':25000,
                          'dimensionFilterGroups':[{'filters':[{'dimension':'page','operator':'equals','expression':url}]}]}
                 r=fetch('POST',endpoint,headers=headers,json=payload)
@@ -688,27 +804,78 @@ def match_positions(engine):
                         for day,v in daily.items():
                             rows.append((day,key['value'],v.get('POSITION'),v.get('IMPRESSIONS'),v.get('CLICKS')))
                     payload['offset']+=len(data)
-            def normalize(q):
-                import unicodedata
-                return ''.join(c for c in unicodedata.normalize('NFD',q.lower()) if not unicodedata.combining(c))
-            def latin_match(q,slug):
-                return set(slug.split('_')[:-1])<=set(re.findall('[a-z]+',normalize(q)))
-            by_language={'ru':position_summary(rows,slug),'latin':position_summary(rows,slug,latin_match)}
-            print('TS_MATCH_POSITION '+engine+' '+slug+' '+str(total)+' '+json.dumps(by_language),flush=True)
+            for i,event in enumerate(events):
+                result={lang:position_summary(rows,event,lang) for lang in ('ru','latin')}
+                if engine=='yandex':
+                    result['pre_day']={lang:position_summary(rows,event,lang,True) for lang in ('ru','latin')}
+                print('TS_MATCH_POSITION '+engine+' '+slug+' '+str(i)+' '+str(total)+' '+json.dumps(result),flush=True)
+            if engine=='google' and rows and min(e['start'] for e in events)>time.time()-9*86400:
+                hourly=dict(payload,dimensions=['page','query','hour'],dataState='hourly_all',
+                            startDate=(datetime.now(timezone.utc)-RankDelta(days=9)).date().isoformat())
+                hr=fetch('POST',endpoint,headers=headers,json=hourly)
+                if hr.status_code!=200:
+                    print('TS_MATCH_HOUR_PENDING '+slug+' '+str(hr.status_code),flush=True)
+                    continue
+                for i,event in enumerate(events):
+                    before=[]
+                    for row in hr.json().get('rows',[]):
+                        page,q,h=row['keys']
+                        if page!=url:continue
+                        try:dt=RankTime.fromisoformat(h.replace('Z','+00:00'))
+                        except ValueError:continue
+                        if dt.tzinfo and dt.timestamp()+3600<=min(event['start'],time.time()):
+                            before.append((h,q,row.get('position'),row.get('impressions'),row.get('clicks')))
+                    print('TS_MATCH_PRE_HOUR '+slug+' '+str(i)+' '+json.dumps({lang:position_summary(before,event,lang) for lang in ('ru','latin')}),flush=True)
         except Exception as exc:
             status=getattr(getattr(exc,'response',None),'status_code',0)
             print('TS_MATCH_ERROR',engine,slug,status,type(exc).__name__,flush=True)
-            if status in (400,401,403,429):break
+            if status in (400,401,403,429):raise
 
 def watch_positions():
-    from datetime import datetime,timezone
-    while enabled() and datetime.now(timezone.utc).date().isoformat()<='2027-01-09':
-        with ThreadPoolExecutor(2) as pool:
-            tasks={k:pool.submit(match_positions,k) for k in SEARCH_ENGINES}
-            for k,t in tasks.items():
-                try:t.result()
-                except Exception as exc:print('TS_MATCH_ERROR',k,type(exc).__name__,flush=True)
-        time.sleep(21600)
+    import requests
+    retry={}
+    while enabled():
+        RANK_WAKE.clear()
+        try:
+            now=time.time()
+            with RANK_LOCK:
+                batch=[s for s,t in RANK_PENDING.items() if t<=now][:24]
+                for s in batch:RANK_PENDING.pop(s,None)
+            for slug in batch:
+                try:
+                    r=requests.get(RANK_SITE+slug,timeout=(3,7),allow_redirects=False)
+                    if r.status_code!=200:raise ValueError('page HTTP')
+                    events=rank_parse(r.content.decode('utf-8','replace'),slug)
+                    expiry=max(e['start'] for e in events)+14*86400
+                    if expiry>=now:
+                        previous=RANK_TRACK.get(slug,{})
+                        RANK_TRACK[slug]=dict(events=events,expiry=expiry,due=previous.get('due',0) if events==previous.get('events') else 0)
+                        print('TS_MATCH_TRACK '+slug+' '+str(len(events)),flush=True)
+                except Exception as exc:
+                    print('TS_MATCH_PENDING '+slug+' '+type(exc).__name__,flush=True)
+                    with RANK_LOCK:
+                        if RANK_SEEN.get(slug) and now-RankTime.fromisoformat(RANK_SEEN[slug].replace('Z','+00:00')).timestamp()<2*86400:
+                            RANK_PENDING.setdefault(slug,now+1800)
+            for slug in list(RANK_TRACK):
+                if RANK_TRACK[slug]['expiry']<now:del RANK_TRACK[slug]
+            due=sorted((s for s,t in RANK_TRACK.items() if t['due']<=now),key=lambda s:RANK_TRACK[s]['due'])
+            targets={s:RANK_TRACK[s]['events'] for s in due[:24]}
+            if targets:
+                with ThreadPoolExecutor(2) as pool:
+                    tasks={k:pool.submit(match_positions,k,targets) for k in SEARCH_ENGINES if now>=retry.get(k,0)}
+                    for k,t in tasks.items():
+                        try:t.result()
+                        except Exception as exc:
+                            retry[k]=time.time()+3600
+                            print('TS_MATCH_ERROR '+k+' '+type(exc).__name__,flush=True)
+                for s in targets:RANK_TRACK[s]['due']=time.time()+(3600 if any(t>time.time() for t in retry.values()) else 21600)
+            with RANK_LOCK:
+                for s,stamp in list(RANK_SEEN.items()):
+                    if s not in RANK_TRACK and s not in RANK_PENDING and now-RankTime.fromisoformat(stamp.replace('Z','+00:00')).timestamp()>15*86400:
+                        del RANK_SEEN[s]
+            if len(due)>24 or len(batch)==24:continue
+        except Exception as exc:print('TS_MATCH_RETRY '+type(exc).__name__,flush=True)
+        RANK_WAKE.wait(600)
 
 def watch_inspection():
     # Use existing Render service, not ChatGPT or Actions scheduling.
@@ -1177,6 +1344,7 @@ def cycle_read():
                     headers={'Cache-Control':'no-cache','User-Agent':'Tennis2025-public-verification/1.0'})
                 if response.status_code!=200:continue
                 doc=BeautifulSoup(response.content.decode('utf-8','replace'),'html.parser')
+                if path=='tomorrow':rank_schedule(doc)
                 if doc.select_one('h1#ts-schedule-h1'):
                     return schedule_audit(doc,path,today)
             except Exception:pass
@@ -1186,6 +1354,7 @@ def cycle_read():
     def verified_rows(path):
         try:
             page=get(base+path)
+            if not path:rank_schedule(page)
             schedule_audit(page,path,today)
             return rows(page)
         except Exception as exc:
