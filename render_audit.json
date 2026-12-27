@@ -17150,5 +17150,47 @@
       "queue_status": "scheduled",
       "next_check": 1798407781
     }
+  },
+  {
+    "url": "https://tennis2025.ru/zverev_ruud_2712",
+    "recorded_at": "2026-12-27T21:36:06Z",
+    "revision": {
+      "google": "ended:857a169edff33cd55366cd64c69578277b7d94ae8a2080a2a7252c999436a9ed",
+      "yandex": "ended:c5becb4469e8c48e8aa573d010f3f252a246cc0100992f1a3c2623b8994bbcb4"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
