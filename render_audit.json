@@ -15431,5 +15431,47 @@
       "queue_status": "scheduled",
       "next_check": 1798356903
     }
+  },
+  {
+    "url": "https://tennis2025.ru/andreeva_sabalenka_2712",
+    "recorded_at": "2026-12-27T07:08:47Z",
+    "revision": {
+      "google": "ended:68a185ed2458051688daf044969890aee2ba8f2b34284c61e5874c3cec839603",
+      "yandex": "ended:74ffccdf8e794f0fefa8327d843da4488d017c414a2ce8a567de0a81a5bfbf76"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
