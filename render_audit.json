@@ -15605,5 +15605,47 @@
       "checked_at": "2026-12-27T08:50:12Z",
       "queue_status": "closed"
     }
+  },
+  {
+    "url": "https://tennis2025.ru/bu_zhang_rublev_bublik_2712",
+    "recorded_at": "2026-12-27T09:06:33Z",
+    "revision": {
+      "google": "481ef2f8dfa896110e2420d3d3c63da648b2f8541ce109f0735a9d64a796181b",
+      "yandex": "bdbaa2bd0f1a21c792d3e8f833005055f3177bceb91ae2f3dbacbceba8da98df"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
