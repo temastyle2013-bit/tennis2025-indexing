@@ -5807,7 +5807,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-26T19:53:55.128422+00:00",
+          "checked_at": "2026-12-27T00:49:01.644775+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -5828,9 +5828,9 @@
           "pending_reasons": [
             "history_mismatch"
           ],
-          "attempts": 49,
+          "attempts": 50,
           "followup_status": "scheduled",
-          "next_check": 1798318417
+          "next_check": 1798336112
         },
         {
           "engine": "yandex",
@@ -5856,9 +5856,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-26T19:53:55Z",
+      "checked_at": "2026-12-27T00:49:03Z",
       "queue_status": "scheduled",
-      "next_check": 1798318417
+      "next_check": 1798336112
     }
   },
   {
@@ -5920,7 +5920,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-26T19:38:00.623705+00:00",
+          "checked_at": "2026-12-27T00:48:45.644618+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -5941,9 +5941,9 @@
           "pending_reasons": [
             "history_mismatch"
           ],
-          "attempts": 46,
+          "attempts": 47,
           "followup_status": "scheduled",
-          "next_check": 1798317470
+          "next_check": 1798336112
         },
         {
           "engine": "yandex",
@@ -5969,9 +5969,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-26T19:38:00Z",
+      "checked_at": "2026-12-27T00:48:47Z",
       "queue_status": "scheduled",
-      "next_check": 1798317470
+      "next_check": 1798336112
     }
   },
   {
@@ -14200,33 +14200,30 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-26T23:43:57.145968+00:00",
+          "checked_at": "2026-12-27T00:49:31.847413+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "google_canonical": "https://tennis2025.ru/chwalinska_wang_2712",
+          "user_canonical": "https://tennis2025.ru/chwalinska_wang_2712",
+          "last_crawl": "2026-12-27T00:05:33Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": false,
-          "canonical_status": "different",
+          "canonical_status": "confirmed",
           "current_revision_status": "pending",
           "pending_reasons": [
-            "history_mismatch",
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_different"
+            "history_mismatch"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798332181
+          "next_check": 1798336112
         },
         {
           "engine": "yandex",
@@ -14252,9 +14249,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-26T23:43:57Z",
+      "checked_at": "2026-12-27T00:49:32Z",
       "queue_status": "scheduled",
-      "next_check": 1798332181
+      "next_check": 1798336112
     }
   },
   {
@@ -14320,33 +14317,30 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-26T23:43:43.340044+00:00",
+          "checked_at": "2026-12-27T00:49:17.041538+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "google_canonical": "https://tennis2025.ru/bu_zhang_rublev_bublik_2712",
+          "user_canonical": "https://tennis2025.ru/bu_zhang_rublev_bublik_2712",
+          "last_crawl": "2026-12-27T00:05:31Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": false,
-          "canonical_status": "different",
+          "canonical_status": "confirmed",
           "current_revision_status": "pending",
           "pending_reasons": [
-            "history_mismatch",
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_different"
+            "history_mismatch"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798332181
+          "next_check": 1798336112
         },
         {
           "engine": "yandex",
@@ -14372,9 +14366,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-26T23:43:44Z",
+      "checked_at": "2026-12-27T00:49:19Z",
       "queue_status": "scheduled",
-      "next_check": 1798332181
+      "next_check": 1798336112
     }
   },
   {
