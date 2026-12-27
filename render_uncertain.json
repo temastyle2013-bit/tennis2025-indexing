@@ -1,15 +1,4 @@
 {
-  "https://tennis2025.ru/andreeva_sabalenka_2712": {
-    "claimed": 1798347686,
-    "last_known": {
-      "google": "478942cd4c5037fa9d812141a22b637ad82f4541d2e76c1c0764583c1e2f9603",
-      "yandex": "upcoming:0f88f272975986baa54cfa6f6d1cece4a35d4044e2c1ece7ca1e541d18153b9e"
-    },
-    "phase": "live",
-    "previous": "inflight",
-    "quarantined": 1798353715,
-    "reason": "missing_receipt"
-  },
   "https://tennis2025.ru/arifullina_pawlikowska_2312": {
     "claimed": 1798289293,
     "last_known": {
