@@ -150,3 +150,38 @@ def test_receipt():
     assert "notification_metadata" not in m.engine_evidence(1,ok,url,0)
 test_receipt()
 print("Google publish metadata tests passed")
+
+
+def test_recovery_boundaries():
+    old,new=next(iter(m.LEGACY_VIDEOS.items()))
+    assert m.standard_google('ended:'+old)=='ended:'+new
+    assert m.standard_google('upcoming:'+old)!='ended:'+new
+    assert not m.advanced('live','live') and not m.advanced('live',None)
+    assert m.advanced('live','ended') and m.advanced('upcoming','live')
+    assert not m.advanced('ended','live')
+    assert m.followup_status(dict(engine='google',attempts=12,current_revision_status='pending'))=='review_required'
+    assert m.followup_delay(dict(engine='google',attempts=1))==900
+    with tempfile.TemporaryDirectory() as tmp:
+        w=Path(tmp)
+        url='https://tennis2025.ru/sample'
+        q=w/'render_pending.json'
+        q.write_text(json.dumps({url:'inflight'}))
+        (w/'render_audit.json').write_text('[]')
+        for name in m.FILES[:2]:(w/name).write_text('{}')
+        age=30
+        def fixture(*args):
+            if args[0]=='log':return str(int(m.time.time())-age).encode()
+            return b''
+        original=m.public_phase
+        try:
+            m.public_phase=lambda u:'live'
+            m.reconcile(w,fixture)
+            assert json.loads(q.read_text())[url]=='inflight'
+            age=1800
+            m.reconcile(w,fixture)
+            assert json.loads(q.read_text())=={} and m.holds(w)[url]['phase']=='live'
+            m.reconcile(w,fixture)
+            assert len(m.holds(w))==1
+        finally:m.public_phase=original
+test_recovery_boundaries()
+print('Recovery deduplication, lifecycle and retry bounds passed')
