@@ -2000,8 +2000,8 @@
             "crawl_before_event"
           ],
           "attempts": 50,
-          "followup_status": "scheduled",
-          "next_check": 1798345924
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -2028,8 +2028,7 @@
         }
       ],
       "checked_at": "2026-12-27T03:32:20Z",
-      "queue_status": "scheduled",
-      "next_check": 1798345924
+      "queue_status": "closed"
     }
   },
   {
@@ -2204,8 +2203,8 @@
             "crawl_before_event"
           ],
           "attempts": 50,
-          "followup_status": "scheduled",
-          "next_check": 1798346910
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -2232,8 +2231,7 @@
         }
       ],
       "checked_at": "2026-12-27T03:48:44Z",
-      "queue_status": "scheduled",
-      "next_check": 1798346910
+      "queue_status": "closed"
     }
   },
   {
@@ -4098,8 +4096,8 @@
             "crawl_before_event"
           ],
           "attempts": 50,
-          "followup_status": "scheduled",
-          "next_check": 1798352783
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -4126,8 +4124,7 @@
         }
       ],
       "checked_at": "2026-12-27T05:26:37Z",
-      "queue_status": "scheduled",
-      "next_check": 1798352783
+      "queue_status": "closed"
     }
   },
   {
@@ -5456,8 +5453,8 @@
             "history_mismatch"
           ],
           "attempts": 49,
-          "followup_status": "scheduled",
-          "next_check": 1798347891
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -5484,8 +5481,7 @@
         }
       ],
       "checked_at": "2026-12-27T04:05:05Z",
-      "queue_status": "scheduled",
-      "next_check": 1798347891
+      "queue_status": "closed"
     }
   },
   {
@@ -5829,8 +5825,8 @@
             "history_mismatch"
           ],
           "attempts": 51,
-          "followup_status": "scheduled",
-          "next_check": 1798353751
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -5857,8 +5853,7 @@
         }
       ],
       "checked_at": "2026-12-27T05:42:45Z",
-      "queue_status": "scheduled",
-      "next_check": 1798353751
+      "queue_status": "closed"
     }
   },
   {
@@ -5942,8 +5937,8 @@
             "history_mismatch"
           ],
           "attempts": 48,
-          "followup_status": "scheduled",
-          "next_check": 1798353751
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -5970,8 +5965,7 @@
         }
       ],
       "checked_at": "2026-12-27T05:42:58Z",
-      "queue_status": "scheduled",
-      "next_check": 1798353751
+      "queue_status": "closed"
     }
   },
   {
@@ -6167,8 +6161,8 @@
             "history_mismatch"
           ],
           "attempts": 49,
-          "followup_status": "scheduled",
-          "next_check": 1798351811
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -6195,8 +6189,7 @@
         }
       ],
       "checked_at": "2026-12-27T05:10:24Z",
-      "queue_status": "scheduled",
-      "next_check": 1798351811
+      "queue_status": "closed"
     }
   },
   {
@@ -7046,8 +7039,8 @@
             "crawl_before_event"
           ],
           "attempts": 51,
-          "followup_status": "scheduled",
-          "next_check": 1798354721
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -7074,8 +7067,7 @@
         }
       ],
       "checked_at": "2026-12-27T05:58:52Z",
-      "queue_status": "scheduled",
-      "next_check": 1798354721
+      "queue_status": "closed"
     }
   },
   {
