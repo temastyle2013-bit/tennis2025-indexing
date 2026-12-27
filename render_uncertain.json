@@ -21,6 +21,18 @@
     "quarantined": 1798353715,
     "reason": "missing_receipt"
   },
+  "https://tennis2025.ru/sabalenka_osaka_2512": {
+    "claimed": 1798291193,
+    "last_known": {
+      "google": "ended:6e083b925f63ce82b0b0b19b0d189848b9000e232b1750048e7afa6cb825e907",
+      "yandex": null
+    },
+    "phase": "ended",
+    "phase_source": "public",
+    "previous": "inflight",
+    "quarantined": 1798353834,
+    "reason": "missing_receipt"
+  },
   "https://tennis2025.ru/sabalenka_rybakina_2612": {
     "claimed": 1798289293,
     "last_known": {
