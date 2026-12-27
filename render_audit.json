@@ -14072,63 +14072,12 @@
       }
     ],
     "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T06:31:45.680890+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/andreeva_sabalenka_2712",
-          "user_canonical": "https://tennis2025.ru/andreeva_sabalenka_2712",
-          "last_crawl": "2026-12-27T05:37:18Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch"
-          ],
-          "attempts": 9,
-          "followup_status": "scheduled",
-          "next_check": 1798356657
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T22:54:18.965544+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-27T01:49:09.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 2,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T06:31:47Z",
-      "queue_status": "scheduled",
-      "next_check": 1798356657
+      "next_check": 0,
+      "queue_status": "scheduled"
+    },
+    "observed_google_live": {
+      "digest": "478942cd4c5037fa9d812141a22b637ad82f4541d2e76c1c0764583c1e2f9603",
+      "at": "2026-12-27T06:41:55Z"
     }
   },
   {
@@ -14326,15 +14275,13 @@
           "video_index": "unverified_by_url_inspection",
           "crawl_comparison": "at_or_after_event",
           "crawl_is_fresh": true,
-          "revision_history_matches": false,
+          "revision_history_matches": true,
           "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch"
-          ],
+          "current_revision_status": "confirmed",
+          "pending_reasons": [],
           "attempts": 9,
-          "followup_status": "scheduled",
-          "next_check": 1798356657
+          "followup_status": "revision_confirmed",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -14362,7 +14309,11 @@
       ],
       "checked_at": "2026-12-27T06:31:35Z",
       "queue_status": "scheduled",
-      "next_check": 1798356657
+      "next_check": 0
+    },
+    "legacy_equivalence": {
+      "google": "upcoming:8dc62af6eb2a518b19399f288b70312910e64740bb2bb10553f9fb61c9bc577a",
+      "verified_at": 1798353715
     }
   },
   {
@@ -14443,15 +14394,13 @@
           "video_index": "unverified_by_url_inspection",
           "crawl_comparison": "at_or_after_event",
           "crawl_is_fresh": true,
-          "revision_history_matches": false,
+          "revision_history_matches": true,
           "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch"
-          ],
+          "current_revision_status": "confirmed",
+          "pending_reasons": [],
           "attempts": 9,
-          "followup_status": "scheduled",
-          "next_check": 1798355683
+          "followup_status": "revision_confirmed",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -14479,7 +14428,11 @@
       ],
       "checked_at": "2026-12-27T06:15:36Z",
       "queue_status": "scheduled",
-      "next_check": 1798355683
+      "next_check": 0
+    },
+    "legacy_equivalence": {
+      "google": "upcoming:57b877a4894a4c07a9c8cbcaeb71b4fb4d1167a702b4a96da40ded801ccb01df",
+      "verified_at": 1798353715
     }
   },
   {
@@ -14560,15 +14513,13 @@
           "video_index": "unverified_by_url_inspection",
           "crawl_comparison": "at_or_after_event",
           "crawl_is_fresh": true,
-          "revision_history_matches": false,
+          "revision_history_matches": true,
           "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch"
-          ],
+          "current_revision_status": "confirmed",
+          "pending_reasons": [],
           "attempts": 9,
-          "followup_status": "scheduled",
-          "next_check": 1798355683
+          "followup_status": "revision_confirmed",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -14596,7 +14547,11 @@
       ],
       "checked_at": "2026-12-27T06:15:22Z",
       "queue_status": "scheduled",
-      "next_check": 1798355683
+      "next_check": 0
+    },
+    "legacy_equivalence": {
+      "google": "upcoming:9d99b99996f95bc4a7bfa1da84c949c7e976dc8a9241fde81d7faf5282acb034",
+      "verified_at": 1798353715
     }
   },
   {
@@ -15031,16 +14986,15 @@
           "video_index": "unverified_by_url_inspection",
           "crawl_comparison": "before_event",
           "crawl_is_fresh": false,
-          "revision_history_matches": false,
+          "revision_history_matches": true,
           "canonical_status": "confirmed",
           "current_revision_status": "pending",
           "pending_reasons": [
-            "history_mismatch",
             "crawl_before_event"
           ],
           "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798353751
+          "next_check": 0
         },
         {
           "engine": "yandex",
@@ -15068,7 +15022,11 @@
       ],
       "checked_at": "2026-12-27T05:43:22Z",
       "queue_status": "scheduled",
-      "next_check": 1798353751
+      "next_check": 0
+    },
+    "legacy_equivalence": {
+      "google": "ended:14905b709dd7fa1b58d8a6bb0ae350c4ca403a4e9e0227712d29909424c5e3f7",
+      "verified_at": 1798353715
     }
   },
   {
@@ -15149,16 +15107,15 @@
           "video_index": "unverified_by_url_inspection",
           "crawl_comparison": "before_event",
           "crawl_is_fresh": false,
-          "revision_history_matches": false,
+          "revision_history_matches": true,
           "canonical_status": "confirmed",
           "current_revision_status": "pending",
           "pending_reasons": [
-            "history_mismatch",
             "crawl_before_event"
           ],
           "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798353751
+          "next_check": 0
         },
         {
           "engine": "yandex",
@@ -15186,7 +15143,11 @@
       ],
       "checked_at": "2026-12-27T05:43:09Z",
       "queue_status": "scheduled",
-      "next_check": 1798353751
+      "next_check": 0
+    },
+    "legacy_equivalence": {
+      "google": "9fbe922ca8a4752af42e5a42cf357fa7830069348409cbc69401a67a2bb4001a",
+      "verified_at": 1798353715
     }
   },
   {
@@ -15245,7 +15206,16 @@
           "source": "in_search_samples"
         }
       }
-    ]
+    ],
+    "legacy_equivalence": {
+      "google": "1b9da85698958f93035976e2354adbf2ba9c5e6ef8a6c122dcc77814cbfb89ae",
+      "verified_at": 1798353715
+    },
+    "inspection_followup": {
+      "queue_status": "scheduled",
+      "next_check": 0,
+      "complete": false
+    }
   },
   {
     "url": "https://tennis2025.ru/rublev_bu_2712",
@@ -15303,6 +15273,15 @@
           "source": "in_search_samples"
         }
       }
-    ]
+    ],
+    "legacy_equivalence": {
+      "google": "ended:89200713662edd7ed6f7dff3b910c7d937e9078cd6c230e8f6f5f588ce7390b3",
+      "verified_at": 1798353715
+    },
+    "inspection_followup": {
+      "queue_status": "scheduled",
+      "next_check": 0,
+      "complete": false
+    }
   }
 ]

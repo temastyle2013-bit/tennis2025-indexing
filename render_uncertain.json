@@ -1,0 +1,46 @@
+{
+  "https://tennis2025.ru/andreeva_sabalenka_2712": {
+    "claimed": 1798347686,
+    "last_known": {
+      "google": "478942cd4c5037fa9d812141a22b637ad82f4541d2e76c1c0764583c1e2f9603",
+      "yandex": "upcoming:0f88f272975986baa54cfa6f6d1cece4a35d4044e2c1ece7ca1e541d18153b9e"
+    },
+    "phase": "live",
+    "previous": "inflight",
+    "quarantined": 1798353715,
+    "reason": "missing_receipt"
+  },
+  "https://tennis2025.ru/arifullina_pawlikowska_2312": {
+    "claimed": 1798289293,
+    "last_known": {
+      "google": "ended:1ea2eddbc801e4975e94034d70b281c76783662d1ad96f7ceb571d3eea313080",
+      "yandex": "bd757a5236966799af1c11e455d0debdd7d68f61da5a240b8bcd4c55dda93d68"
+    },
+    "phase": "ended",
+    "previous": "inflight",
+    "quarantined": 1798353715,
+    "reason": "missing_receipt"
+  },
+  "https://tennis2025.ru/sabalenka_rybakina_2612": {
+    "claimed": 1798289293,
+    "last_known": {
+      "google": "ended:8aecb185d580faefafddb056203108a6d122c0c853eaffa9491764b4c53b9394",
+      "yandex": "upcoming:51d5610ae1afccc64426874482b2d0b0983d695387b6f03063bbd2f36fd98fcc"
+    },
+    "phase": "ended",
+    "previous": "inflight",
+    "quarantined": 1798353715,
+    "reason": "missing_receipt"
+  },
+  "https://tennis2025.ru/swiatek_paolini_2512": {
+    "claimed": 1798289293,
+    "last_known": {
+      "google": "ended:f9fdbc3a3c4981f0674256402167169017872b201a279565220a9866f1a98f15",
+      "yandex": "upcoming:ea84b3f5703d4d19dd96d13f453fd3de4d32544e4778cca330552341a716aa67"
+    },
+    "phase": "ended",
+    "previous": "inflight",
+    "quarantined": 1798353715,
+    "reason": "missing_receipt"
+  }
+}
