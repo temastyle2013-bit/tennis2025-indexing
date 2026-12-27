@@ -6055,8 +6055,8 @@
             "history_mismatch"
           ],
           "attempts": 48,
-          "followup_status": "scheduled",
-          "next_check": 1798341993
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -6083,8 +6083,7 @@
         }
       ],
       "checked_at": "2026-12-27T02:27:02Z",
-      "queue_status": "scheduled",
-      "next_check": 1798341993
+      "queue_status": "closed"
     }
   },
   {
@@ -8048,8 +8047,8 @@
             "crawl_before_event"
           ],
           "attempts": 50,
-          "followup_status": "scheduled",
-          "next_check": 1798340029
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -8076,8 +8075,7 @@
         }
       ],
       "checked_at": "2026-12-27T01:54:05Z",
-      "queue_status": "scheduled",
-      "next_check": 1798340029
+      "queue_status": "closed"
     }
   },
   {
@@ -10275,8 +10273,8 @@
             "history_mismatch"
           ],
           "attempts": 23,
-          "followup_status": "scheduled",
-          "next_check": 1798346910
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -10303,8 +10301,7 @@
         }
       ],
       "checked_at": "2026-12-27T03:48:59Z",
-      "queue_status": "scheduled",
-      "next_check": 1798346910
+      "queue_status": "closed"
     }
   },
   {
@@ -10393,8 +10390,8 @@
             "crawl_before_event"
           ],
           "attempts": 26,
-          "followup_status": "scheduled",
-          "next_check": 1798344945
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -10421,8 +10418,7 @@
         }
       ],
       "checked_at": "2026-12-27T03:16:15Z",
-      "queue_status": "scheduled",
-      "next_check": 1798344945
+      "queue_status": "closed"
     }
   },
   {
@@ -10629,8 +10625,8 @@
             "crawl_before_event"
           ],
           "attempts": 31,
-          "followup_status": "scheduled",
-          "next_check": 1798351811
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -10657,8 +10653,7 @@
         }
       ],
       "checked_at": "2026-12-27T05:10:37Z",
-      "queue_status": "scheduled",
-      "next_check": 1798351811
+      "queue_status": "closed"
     }
   },
   {
@@ -10982,8 +10977,8 @@
             "history_mismatch"
           ],
           "attempts": 23,
-          "followup_status": "scheduled",
-          "next_check": 1798352783
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -11010,8 +11005,7 @@
         }
       ],
       "checked_at": "2026-12-27T05:26:50Z",
-      "queue_status": "scheduled",
-      "next_check": 1798352783
+      "queue_status": "closed"
     }
   },
   {
@@ -11805,8 +11799,8 @@
             "history_mismatch"
           ],
           "attempts": 16,
-          "followup_status": "scheduled",
-          "next_check": 1798350824
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -11833,8 +11827,7 @@
         }
       ],
       "checked_at": "2026-12-27T04:54:10Z",
-      "queue_status": "scheduled",
-      "next_check": 1798350824
+      "queue_status": "closed"
     }
   },
   {
@@ -12158,8 +12151,8 @@
             "crawl_before_event"
           ],
           "attempts": 14,
-          "followup_status": "scheduled",
-          "next_check": 1798342977
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -12186,8 +12179,7 @@
         }
       ],
       "checked_at": "2026-12-27T02:43:24Z",
-      "queue_status": "scheduled",
-      "next_check": 1798342977
+      "queue_status": "closed"
     }
   },
   {
