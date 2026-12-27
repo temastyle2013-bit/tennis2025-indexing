@@ -87,10 +87,25 @@ def append_audit(work,url,records):
     history.append({"url":url,"recorded_at":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime()),"revision":revision_state(work,url),"engines":records})
     path.write_text(json.dumps(history[-400:],ensure_ascii=False,indent=2)+"\n")
 
+# Verified pairs for the legacy sync wrapper on unchanged autoplay=1 embeds.
+# Only the format of the digest differs. Preserve lifecycle prefixes.
+LEGACY_VIDEOS={'e130b379aeb9e10192ea8174cbd65a7b9536d4492e07eed1ab97343e0221d7ba': '1b9da85698958f93035976e2354adbf2ba9c5e6ef8a6c122dcc77814cbfb89ae',
+'71d6c4f43fe83e777e7a5587e0c2fe12e33f66acc834f31eddd429c1f36e46ec': '478942cd4c5037fa9d812141a22b637ad82f4541d2e76c1c0764583c1e2f9603',
+'ecb2234d96e65fb07041a30370b31859578552bcecc7ca31b52821c85278c283': '9fbe922ca8a4752af42e5a42cf357fa7830069348409cbc69401a67a2bb4001a',
+'bf8387e79680708b988f4934aaf36e8d11237443443a3e2424321100142a2aa5': '9d99b99996f95bc4a7bfa1da84c949c7e976dc8a9241fde81d7faf5282acb034',
+'26c4af096e04a4fb5f71b9de366852231a5d2c92887de9de957735b4d0a2aef1': '89200713662edd7ed6f7dff3b910c7d937e9078cd6c230e8f6f5f588ce7390b3',
+'729c0ddc2f189cd44e102de14291ec716bf84a8e5355cdf272bdc0f643db5aba': '8dc62af6eb2a518b19399f288b70312910e64740bb2bb10553f9fb61c9bc577a',
+'de37a2faf48ef7604f607572539e5c5590c82e5d1e6e2ba34947062c1644cb4a': '14905b709dd7fa1b58d8a6bb0ae350c4ca403a4e9e0227712d29909424c5e3f7',
+'c4a8d23d1b955b120d1bbc93b720d2ac1887a1bdc6d813a7b00ab8b71d646405': '57b877a4894a4c07a9c8cbcaeb71b4fb4d1167a702b4a96da40ded801ccb01df'}
+def standard_google(value):
+    if not isinstance(value,str):return value
+    prefix,sep,digest=value.rpartition(':')
+    return prefix+sep+LEGACY_VIDEOS.get(digest,digest)
+
 def revision_state(work,url):
     google=json.loads((work/FILES[0]).read_text()).get('pages',{}).get(url)
     yandex=json.loads((work/FILES[1]).read_text()).get(url)
-    return {'google':google,'yandex':yandex}
+    return {'google':standard_google(google),'yandex':yandex}
 
 def followup_result(evidence, row, current):
     # An indexed older copy is NOT verification of a new publication.
@@ -98,6 +113,10 @@ def followup_result(evidence, row, current):
     result=dict(evidence)
     result['video_index']='unverified_by_url_inspection'
     engine=evidence['engine']
+    observation=row.get('observed_google_live') if engine=='google' else None
+    if observation and observation['digest']==current.get(engine):
+        row=dict(row,recorded_at=observation['at'],revision={engine:observation['digest']})
+        result['revision_source']='observed_state_not_receipt'
     try:
         crawl=datetime.fromisoformat(evidence['last_crawl'].replace('Z','+00:00'))
         minimum=datetime.fromisoformat(row['recorded_at'].replace('Z','+00:00'))
@@ -107,6 +126,7 @@ def followup_result(evidence, row, current):
         result['crawl_comparison']='unavailable'
         fresh=False
     revision=(row.get('revision') or {}).get(engine)
+    if engine=='google':revision=standard_google(revision)
     bound=bool(revision) and revision==current.get(engine)
     result['crawl_is_fresh']=fresh
     result['revision_history_matches']=bound
@@ -133,11 +153,13 @@ def followup_status(result):
             return 'search_confirmed_only'
         if result['attempts']>=YANDEX_MAX_CHECKS:
             return 'review_required'
+    if result['engine']=='google' and result.get('attempts',0)>=12:return 'review_required'
     return 'scheduled'
 
 def followup_delay(result):
     if result['engine']=='google':
-        return 3600
+        if result.get('http') in (401,403,429):return 21600
+        return (900,1800,3600,7200,14400,28800)[min(5,max(0,result['attempts']-1))]
     if result.get('http') in (401,403,429) or result.get('canonical_conflict_open'):
         base=6*3600
     elif result.get('search_index')=='unavailable':
@@ -323,7 +345,8 @@ def daily_video_probe(history):
     from datetime import datetime
     from zoneinfo import ZoneInfo
     today=datetime.now(ZoneInfo('America/Los_Angeles')).date()
-    if _video_daily==today or not history:return
+    slot=(today,int(time.time()//21600))
+    if _video_daily==slot or not history:return
     targets=[r['url'] for r in sorted(current_rows(history),key=lambda r:r.get('recorded_at',''),reverse=True)[:40]]
     def probe():
         try:
@@ -333,7 +356,7 @@ def daily_video_probe(history):
         except Exception as exc:
             print('VIDEO_SEARCH_PENDING',type(exc).__name__,flush=True)
     threading.Thread(target=probe,daemon=True).start()
-    _video_daily=today
+    _video_daily=slot
 
 def push_receipt(git,work):
     # Only reconcile already recorded local changes. No remote API replay.
@@ -355,12 +378,19 @@ def push_receipt(git,work):
         if git("merge-base","HEAD","FETCH_HEAD").strip()!=base:
             raise RuntimeError("unexpected indexing history")
         paths=git("diff","--name-only","HEAD^","HEAD").decode().splitlines()
-        if not set(paths)<=set(FILES+["render_pending.json"]):raise RuntimeError("unexpected receipt path")
+        if not set(paths)<=set(FILES+["render_pending.json",HOLD]):raise RuntimeError("unexpected receipt path")
         changes={}
         for name in paths:
             def read(ref):
+                if name==HOLD and not git("ls-tree","--name-only",ref,"--",name).strip():return {}
                 return json.loads(git("show",ref+":"+name))
-            changes[name]=merge_receipt(read("HEAD^"),read("HEAD"),read("FETCH_HEAD"))
+            before,local,upstream=read("HEAD^"),read("HEAD"),read("FETCH_HEAD")
+            if name==FILES[0] and before.get('day')==local.get('day')==upstream.get('day'):
+                delta=local.get('count',0)-before.get('count',0)
+                if delta>0 and upstream.get('count',0)>before.get('count',0):
+                    local['count']=before['count']
+                    upstream['count']+=delta
+            changes[name]=merge_receipt(before,local,upstream)
         # This is an isolated disposable clone. Keep all unrelated remote changes.
         git("switch","--detach","FETCH_HEAD")
         for name,data in changes.items():
@@ -384,6 +414,89 @@ def merge_receipt(base,ours,theirs):
         return theirs+[x for x in ours[len(base):] if x not in theirs]
     raise RuntimeError("conflicting receipt; review required")
 
+HOLD='render_uncertain.json'
+def holds(work):
+    path=work/HOLD
+    return json.loads(path.read_text()) if path.exists() else {}
+
+def public_phase(url):
+    if not re.fullmatch(r'https://tennis2025\.ru/[a-z0-9_-]{1,120}',url):return None
+    try:
+        import requests
+        from bs4 import BeautifulSoup
+        r=requests.get(url,timeout=(3,5),allow_redirects=False,headers={'Cache-Control':'no-cache'})
+        if r.status_code!=200:return None
+        doc=BeautifulSoup(r.content.decode('utf-8'),'html.parser')
+        if not doc.find('link',rel='canonical',href=url):return None
+        if doc.select_one('[data-broadcast-status="ended"]'):return 'ended'
+        if doc.select_one('[data-ts-ok-live]') or doc.select_one('[data-ts-start-label]'):return 'live'
+        if doc.select_one('[data-broadcast-status="scheduled"]'):return 'upcoming'
+    except Exception:return None
+
+def advanced(before,after):
+    return (before,after) in {('upcoming','live'),('upcoming','ended'),('live','ended')}
+
+def reconcile(work,git):
+    path=work/'render_pending.json'
+    audit=work/'render_audit.json'
+    if not audit.exists():return
+    history=json.loads(audit.read_text())
+    queue=json.loads(path.read_text()) if path.exists() else {}
+    held=holds(work)
+    now=int(time.time())
+    changed=False
+    for url,state in list(queue.items()):
+        if state!='inflight' and state!='retry' and not isinstance(state,list):continue
+        if not re.fullmatch(r'https://tennis2025\.ru/[a-z0-9_-]{1,120}',url):continue
+        # No live owner in this single-worker critical section. Avoid racing a rolling deploy.
+        stamp=git('log','-1','--format=%ct','-S',url,'--',path.name).strip()
+        if not stamp.isdigit() or now-int(stamp)<900:continue
+        phase=public_phase(url)
+        if not phase:continue
+        held[url]=dict(phase=phase,claimed=int(stamp),quarantined=now,reason='missing_receipt' if state=='inflight' else 'failure_for_review',previous=state,
+                       last_known=revision_state(work,url))
+        del queue[url]
+        print('INDEX_QUARANTINE_NO_REPLAY',url,phase,flush=True)
+        changed=True
+    if changed:
+        for p,data in ((path,queue),(work/HOLD,held)):
+            p.write_text(json.dumps(data,sort_keys=True,indent=2)+'\n')
+            git('add','--',p.name)
+    # Keep original receipts immutable. A changed phase is a separate observation,
+    # never proof of acceptance. Do not bind another engine to it.
+    dirty=False
+    for row in current_rows(history):
+        url=row['url']
+        old=row.get('revision') or {}
+        if row.get('public_watch') or not old.get('google'):continue
+        prior=old['google']
+        if not isinstance(prior,str) or prior.split(':')[-1] not in LEGACY_VIDEOS:continue
+        current=revision_state(work,url)
+        equal=standard_google(prior)==current.get('google')
+        prev=row.get('inspection_followup',{})
+        if equal and not row.get('legacy_equivalence'):
+            row['legacy_equivalence']={'google':current['google'],'verified_at':now}
+            for item in prev.get('engines',[]):
+                if item.get('engine')=='google':
+                    item.update(plan_engine(item,row,current,item))
+                    if item['followup_status']=='scheduled':item['next_check']=0
+            prev.update(queue_status='scheduled',next_check=0,complete=False)
+            row['inspection_followup']=prev
+            dirty=True
+        elif (not equal and prior.startswith('upcoming:') and
+              standard_google(prior)[9:]==current.get('google') and url in held and held[url]['phase']=='live'
+              and not row.get('observed_google_live')):
+            row['observed_google_live']={'digest':current['google'],'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime(now))}
+            row['inspection_followup']={'next_check':0,'queue_status':'scheduled'}
+            dirty=True
+    if dirty:
+        audit.write_text(json.dumps(history,ensure_ascii=False,indent=2)+'\n')
+        git('add','--',audit.name)
+    if changed or dirty:
+        git('-c','user.name=Tennis2025','-c','user.email=bot@users.noreply.github.com','commit','-m','Reconcile verified video aliases and isolate incomplete deliveries [skip actions]')
+        push_receipt(git,work)
+        print('INDEX_RECONCILED',len(queue),len(held),flush=True)
+
 def followup_pass(work,git):
     # Durable read-only queue: latest event per URL, never the submission queue.
     # Store only observations in the existing audit journal. No URL submission or page writes.
@@ -400,9 +513,11 @@ def followup_pass(work,git):
         due.append(row)
     if not due:return
     ordered=sorted(due,key=lambda x:x.get('inspection_followup',{}).get('next_check',0))
-    selected=ordered[:2]+sorted(ordered[2:],key=lambda x:x.get('recorded_at',''),reverse=True)[:2]
+    selected=ordered[:2]+sorted(ordered[2:],key=lambda x:x.get('recorded_at',''),reverse=True)[:6]
     sitemap=read_watch_sitemap() if any(row.get('public_watch') for row in selected) else {}
+    inspection_budget=time.monotonic()+32
     for row in selected:
+        if time.monotonic()>inspection_budget:break
         url=row['url']
         if row.get('public_watch'):
             row['public_watch']['observation']=public_watch_read(row,sitemap)
@@ -425,7 +540,7 @@ def missing_final(row,current,now):
     try:age=now-datetime.fromisoformat(row['recorded_at'].replace('Z','+00:00')).timestamp()
     except Exception:return []
     if not 0<=age<=86400:return []
-    return [i for i,k in enumerate(('google','yandex')) if current.get(k)==row['revision'].get(k) and re.fullmatch(r'(?:upcoming:)?[a-f0-9]{64}',current.get(k) or '')]
+    return [i for i,k in enumerate(('google','yandex')) if current.get(k)==(standard_google(row['revision'].get(k)) if k=='google' else row['revision'].get(k)) and re.fullmatch(r'(?:upcoming:)?[a-f0-9]{64}',current.get(k) or '')]
 
 def public_final(url):
     import requests
@@ -482,7 +597,7 @@ def watch_inspection():
                 run(None,read_only=True)
         except Exception as exc:
             print('INDEX_READ_ONLY pending',type(exc).__name__,flush=True)
-        time.sleep(900)
+        time.sleep(600)
 
 def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=None):
     with LOCK, tempfile.TemporaryDirectory() as tmp:
@@ -501,6 +616,7 @@ def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=No
                 raise ValueError()
         if scan:return recovery_rows(work)
         if read_only:
+            reconcile(work,git)
             pending=work/"render_pending.json"
             if pending.exists():
                 for target,state in json.loads(pending.read_text()).items():
@@ -521,6 +637,11 @@ def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=No
             if git("diff","--cached","--name-only"):
                 git("-c","user.name=Tennis2025","-c","user.email=bot@users.noreply.github.com","commit","-m","Record indexing event and state")
                 push_receipt(git,work)
+        held=holds(work)
+        if url in held and not advanced(held[url].get('phase'),public_phase(url)):
+            print('INDEX_PROTECTED_NO_REPLAY',url,flush=True)
+            if accepted:accepted.set()
+            return False
         if queue.get(url)=="inflight" or (accepted and not retry and url in queue):
             raise RuntimeError("Review previous unconfirmed run")
         if retry and url not in queue:
@@ -531,6 +652,10 @@ def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=No
             if url in queue or (url,recover) not in recovery_rows(work):return False
             engines=recover[1]
             if not engines:return False
+        if url in held:
+            del held[url]
+            (work/HOLD).write_text(json.dumps(held,sort_keys=True,indent=2)+'\n')
+            git('add','--',HOLD)
         queue[url]="inflight"
         save()
         if accepted: accepted.set()
@@ -552,20 +677,21 @@ def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=No
             codes=scripts()
             results=list(pool.map(execute,[(i,codes[i]) for i in engines]))
             records=[record for _,record in results]
-            # Only read search status after both submission attempts. Never use search
-            # status to trigger a duplicate recrawl or change submission success.
-            inspection=inspect_search(url)
+            # Persist delivery before making any slow inspection requests.
+            inspection=[dict(engine=k,search_index="not_checked") for k in SEARCH_ENGINES]
             by_engine={i['engine']:i for i in inspection}
             for record in records:
                 evidence=by_engine[record['engine']]
                 record['search_index']=evidence['search_index']
                 record['inspection']=evidence
             append_audit(work,url,records)
-            failed=[i for i,(success,_) in zip(engines,results) if not success]
+            failed=[i for i,(success,record) in zip(engines,results)
+                    if not success and record.get('api_acceptance')!='confirmed']
             ok=not failed
         if ok: del queue[url]
         else: queue[url]=failed if accepted or recover is not None else "retry"
         save()
+        print('INDEX_RECEIPT_SAVED',url,ok,flush=True)
         return ok
 
 def panel_url(header, data):
@@ -621,7 +747,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header('Access-Control-Allow-Origin','https://tennis2025.ru')
             self.send_header('Content-Length',str(len(body)))
             self.end_headers()
-            self.wfile.write(body)
+            try:self.wfile.write(body)
+            except (BrokenPipeError,ConnectionResetError):return
             return
         self.reply(200 if self.path=="/health" else 503 if self.path=="/ready" and not enabled() else 200 if self.path=="/ready" else 404)
     def do_POST(self):
@@ -1273,4 +1400,5 @@ if __name__=="__main__":
         threading.Thread(target=watch_inspection,daemon=True).start()
         threading.Thread(target=economy_entry_watch,daemon=True).start()
         ThreadingHTTPServer(("0.0.0.0",int(ENV.get("PORT","10000"))),Handler).serve_forever()
+
 
