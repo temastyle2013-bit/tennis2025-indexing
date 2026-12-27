@@ -452,8 +452,13 @@ def reconcile(work,git):
         stamp=git('log','-1','--format=%ct','-S',url,'--',path.name).strip()
         if not stamp.isdigit() or now-int(stamp)<900:continue
         phase=public_phase(url)
-        if not phase:continue
-        held[url]=dict(phase=phase,claimed=int(stamp),quarantined=now,reason='missing_receipt' if state=='inflight' else 'failure_for_review',previous=state,
+        source='public'
+        if not phase:
+            # A persisted terminal revision can only prevent replay. Never infer LIVE.
+            if not re.fullmatch(r'ended:[0-9a-f]{64}',revision_state(work,url).get('google') or ''):continue
+            phase='ended'
+            source='history_only'
+        held[url]=dict(phase=phase,phase_source=source,claimed=int(stamp),quarantined=now,reason='missing_receipt' if state=='inflight' else 'failure_for_review',previous=state,
                        last_known=revision_state(work,url))
         del queue[url]
         print('INDEX_QUARANTINE_NO_REPLAY',url,phase,flush=True)
@@ -487,6 +492,7 @@ def reconcile(work,git):
               standard_google(prior)[9:]==current.get('google') and url in held and held[url]['phase']=='live'
               and not row.get('observed_google_live')):
             row['observed_google_live']={'digest':current['google'],'at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime(now))}
+            if prev:row['pre_live_inspection']=prev
             row['inspection_followup']={'next_check':0,'queue_status':'scheduled'}
             dirty=True
     if dirty:
@@ -531,7 +537,7 @@ def followup_pass(work,git):
     path.write_text(json.dumps(history,ensure_ascii=False,indent=2)+'\n')
     git('add','--',path.name)
     if git('diff','--cached','--name-only'):
-        git('-c','user.name=Tennis2025','-c','user.email=bot@users.noreply.github.com','commit','-m','Record read-only index inspection follow-up')
+        git('-c','user.name=Tennis2025','-c','user.email=bot@users.noreply.github.com','commit','-m','Record read-only index inspection follow-up [skip actions]')
         push_receipt(git,work)
 
 def missing_final(row,current,now):
@@ -635,7 +641,7 @@ def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=No
             pending.write_text(json.dumps(queue,sort_keys=True,indent=2)+"\n")
             git("add","--",pending.name,*[f for f in FILES if (work/f).exists()])
             if git("diff","--cached","--name-only"):
-                git("-c","user.name=Tennis2025","-c","user.email=bot@users.noreply.github.com","commit","-m","Record indexing event and state")
+                git("-c","user.name=Tennis2025","-c","user.email=bot@users.noreply.github.com","commit","-m","Record indexing event and state [skip actions]")
                 push_receipt(git,work)
         held=holds(work)
         if url in held and not advanced(held[url].get('phase'),public_phase(url)):
