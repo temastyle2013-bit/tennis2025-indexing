@@ -17364,7 +17364,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-28T13:47:02.329215+00:00",
+          "checked_at": "2026-12-28T15:48:59.877542+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -17372,8 +17372,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/alcaraz_musetti_2812",
@@ -17391,9 +17391,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "followup_status": "scheduled",
-          "next_check": 1798472802
+          "next_check": 1798487319
         },
         {
           "engine": "yandex",
@@ -17419,9 +17419,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-28T13:47:02Z",
+      "checked_at": "2026-12-28T15:49:00Z",
       "queue_status": "scheduled",
-      "next_check": 1798472802
+      "next_check": 1798487319
     }
   },
   {
@@ -17471,7 +17471,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-28T13:46:53.131632+00:00",
+          "checked_at": "2026-12-28T15:48:49.770639+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -17498,9 +17498,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "followup_status": "scheduled",
-          "next_check": 1798472802
+          "next_check": 1798487319
         },
         {
           "engine": "yandex",
@@ -17526,9 +17526,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-28T13:46:53Z",
+      "checked_at": "2026-12-28T15:48:49Z",
       "queue_status": "scheduled",
-      "next_check": 1798472802
+      "next_check": 1798487319
     }
   }
 ]
