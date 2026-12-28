@@ -17786,7 +17786,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-28T19:33:58.780918+00:00",
+          "checked_at": "2026-12-28T20:34:47.430187+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -17794,28 +17794,26 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/alcaraz_musetti_2812",
           "user_canonical": "https://tennis2025.ru/alcaraz_musetti_2812",
-          "last_crawl": "2026-12-28T17:00:57Z",
+          "last_crawl": "2026-12-28T20:01:39Z",
           "indexing_state": "INDEXING_ALLOWED",
           "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
           "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ],
-          "attempts": 3,
-          "followup_status": "scheduled",
-          "next_check": 1798490026
+          "current_revision_status": "confirmed",
+          "pending_reasons": [],
+          "attempts": 4,
+          "followup_status": "revision_confirmed",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -17841,9 +17839,8 @@
           ]
         }
       ],
-      "checked_at": "2026-12-28T19:33:58Z",
-      "queue_status": "scheduled",
-      "next_check": 1798490026
+      "checked_at": "2026-12-28T20:34:47Z",
+      "queue_status": "closed"
     }
   }
 ]
