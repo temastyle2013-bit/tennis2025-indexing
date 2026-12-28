@@ -17842,5 +17842,47 @@
       "checked_at": "2026-12-28T20:34:47Z",
       "queue_status": "closed"
     }
+  },
+  {
+    "url": "https://tennis2025.ru/zverev_djokovic_2812",
+    "recorded_at": "2026-12-28T20:37:03Z",
+    "revision": {
+      "google": "ended:f3c1d6c39b51ae285dd85702d0b3629e0c3c5a1f59a2dd2d2705c846604703be",
+      "yandex": "ended:2519642943e3ef6a6dd886a36fde439151e7fa575d2e064ff64f2934cf43be8f"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
