@@ -793,7 +793,7 @@ def rank_event(event):
                 for alt in variants:
                     if ' ' in label and alt.startswith(label.rsplit(' ',1)[0]+' ') and '.' not in alt and len(alt.split())==len(label.split())==2:
                         forms.append(rank_words(alt.split()[-1]))
-            dest.append([x for x in forms if x])
+            dest.append([x for i,x in enumerate(forms) if x and x not in forms[:i]])
     if not all(ru) and not all(latin):raise ValueError('missing names')
     return dict(ru=ru,latin=latin,start=start.timestamp())
 
@@ -1081,6 +1081,28 @@ def pre_batch(targets):
         try:pre_index(slug,events)
         except Exception as exc:print('TS_PRE_RETRY '+slug+' '+type(exc).__name__,flush=True)
 
+RANK_VERIFIED={}
+def remember_verified_match(slug,raw,checks):
+    if not all(checks.get(k) for k in ('direct','canonical','clocks','dates')) or checks.get('robots_block') is not False:
+        return
+    try:events=rank_parse(raw,slug)
+    except (ValueError,TypeError,KeyError,AttributeError):return
+    with RANK_LOCK:
+        RANK_VERIFIED[slug]=(time.monotonic(),events)
+        while len(RANK_VERIFIED)>128:del RANK_VERIFIED[next(iter(RANK_VERIFIED))]
+        if RANK_PENDING.get(slug,0)>time.time():
+            RANK_PENDING[slug]=0
+            RANK_WAKE.set()
+
+def position_events(slug,get):
+    with RANK_LOCK:
+        cached=RANK_VERIFIED.get(slug)
+    if cached and time.monotonic()-cached[0]<120:return cached[1]
+    r=get(RANK_SITE+slug,timeout=(3,7),allow_redirects=False,
+          headers={'Cache-Control':'no-cache','User-Agent':'Tennis2025-public-verification/1.0'})
+    if r.status_code!=200:raise ValueError('page HTTP '+str(r.status_code))
+    return rank_parse(r.content.decode('utf-8','replace'),slug)
+
 def watch_positions():
     import requests
     retry={}
@@ -1093,9 +1115,7 @@ def watch_positions():
                 for s in batch:RANK_PENDING.pop(s,None)
             for slug in batch:
                 try:
-                    r=requests.get(RANK_SITE+slug,timeout=(3,7),allow_redirects=False)
-                    if r.status_code!=200:raise ValueError('page HTTP')
-                    events=rank_parse(r.content.decode('utf-8','replace'),slug)
+                    events=position_events(slug,requests.get)
                     expiry=max(e['start'] for e in events)+14*86400
                     if expiry>=now:
                         previous=RANK_TRACK.get(slug,{})
@@ -1105,7 +1125,10 @@ def watch_positions():
                     print('TS_MATCH_PENDING '+slug+' '+type(exc).__name__,flush=True)
                     with RANK_LOCK:
                         if RANK_SEEN.get(slug) and now-RankTime.fromisoformat(RANK_SEEN[slug].replace('Z','+00:00')).timestamp()<2*86400:
-                            RANK_PENDING.setdefault(slug,now+1800)
+                            cached=RANK_VERIFIED.get(slug)
+                            delay=0 if cached and time.monotonic()-cached[0]<120 else 1800
+                            RANK_PENDING.setdefault(slug,now+delay)
+                            if not delay:RANK_WAKE.set()
             for slug in list(RANK_TRACK):
                 if RANK_TRACK[slug]['expiry']<now:
                     del RANK_TRACK[slug]
@@ -1660,6 +1683,7 @@ def cycle_read():
                 embeds=bool(videos) and all(v.get('embedUrl') in frames for v in videos),
                 geo=bool(page.select_one('script#ts-geo-v1')),sitemap=(url in sitemap if sitemap else None),
                 canonical=[a.get('href') for a in page.select('link[rel="canonical"]')]==[url])
+            remember_verified_match(slug,page._ts_raw,result)
             if announcement:
                 for field in ('video_fields','focus','url_sync','embeds'):result[field]=None
         except Exception as exc:result={'pending':type(exc).__name__}
