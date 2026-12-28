@@ -17890,7 +17890,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-28T20:45:06.642969+00:00",
+          "checked_at": "2026-12-28T21:05:36.726050+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -17898,8 +17898,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/zverev_djokovic_2812",
@@ -17917,9 +17917,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798491596
+          "next_check": 1798493725
         },
         {
           "engine": "yandex",
@@ -17945,9 +17945,9 @@
           "next_check": 1798494296
         }
       ],
-      "checked_at": "2026-12-28T20:45:06Z",
+      "checked_at": "2026-12-28T21:05:36Z",
       "queue_status": "scheduled",
-      "next_check": 1798491596
+      "next_check": 1798493725
     }
   }
 ]
