@@ -16247,7 +16247,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-27T23:17:37.207860+00:00",
+          "checked_at": "2026-12-28T01:20:34.206864+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -16274,9 +16274,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "followup_status": "scheduled",
-          "next_check": 1798420629
+          "next_check": 1798435207
         },
         {
           "engine": "yandex",
@@ -16302,9 +16302,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-27T23:17:37Z",
+      "checked_at": "2026-12-28T01:20:34Z",
       "queue_status": "scheduled",
-      "next_check": 1798420629
+      "next_check": 1798435207
     }
   },
   {
@@ -16449,7 +16449,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-27T23:17:18.706062+00:00",
+          "checked_at": "2026-12-28T01:20:16.635886+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -16476,9 +16476,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "followup_status": "scheduled",
-          "next_check": 1798420629
+          "next_check": 1798435207
         },
         {
           "engine": "yandex",
@@ -16504,9 +16504,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-27T23:17:18Z",
+      "checked_at": "2026-12-28T01:20:16Z",
       "queue_status": "scheduled",
-      "next_check": 1798420629
+      "next_check": 1798435207
     }
   },
   {
@@ -16550,7 +16550,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-27T23:17:28.094135+00:00",
+          "checked_at": "2026-12-28T01:20:25.468207+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -16558,8 +16558,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 0,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/milovanova_yamalapalli_2712",
@@ -16577,9 +16577,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "followup_status": "scheduled",
-          "next_check": 1798420629
+          "next_check": 1798435207
         },
         {
           "engine": "yandex",
@@ -16605,9 +16605,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-27T23:17:28Z",
+      "checked_at": "2026-12-28T01:20:25Z",
       "queue_status": "scheduled",
-      "next_check": 1798420629
+      "next_check": 1798435207
     }
   },
   {
