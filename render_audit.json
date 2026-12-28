@@ -17049,36 +17049,35 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-27T23:28:05.031887+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "coverage_state": "Submitted and indexed",
-          "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
-          "referrer_count": 1,
-          "from_home": false,
-          "google_canonical": "https://tennis2025.ru/zverev_djokovic_2812",
-          "user_canonical": "https://tennis2025.ru/zverev_djokovic_2812",
-          "last_crawl": "2026-12-27T23:12:41Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
+          "checked_at": "2026-12-28T01:31:01.735556+00:00",
+          "http": 500,
+          "search_index": "unavailable",
+          "reason": "unknown",
+          "inspection_attempts": [
+            {
+              "property": "https://tennis2025.ru/",
+              "http": 500,
+              "status": "INTERNAL",
+              "reasons": []
+            }
+          ],
+          "url_prefix_access": null,
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
           "revision_history_matches": false,
-          "canonical_status": "confirmed",
+          "canonical_status": "unavailable",
           "current_revision_status": "pending",
           "pending_reasons": [
-            "revision_unavailable"
+            "revision_unavailable",
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_unavailable"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "followup_status": "scheduled",
-          "next_check": 1798421266
+          "next_check": 1798435844
         },
         {
           "engine": "yandex",
@@ -17104,9 +17103,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-27T23:28:05Z",
+      "checked_at": "2026-12-28T01:31:02Z",
       "queue_status": "scheduled",
-      "next_check": 1798421266
+      "next_check": 1798435844
     }
   },
   {
@@ -17150,7 +17149,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-27T23:28:14.164331+00:00",
+          "checked_at": "2026-12-28T01:31:11.441342+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -17158,8 +17157,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/alcaraz_musetti_2812",
@@ -17177,9 +17176,9 @@
           "pending_reasons": [
             "revision_unavailable"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "followup_status": "scheduled",
-          "next_check": 1798421266
+          "next_check": 1798435844
         },
         {
           "engine": "yandex",
@@ -17205,9 +17204,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-27T23:28:14Z",
+      "checked_at": "2026-12-28T01:31:11Z",
       "queue_status": "scheduled",
-      "next_check": 1798421266
+      "next_check": 1798435844
     }
   },
   {
@@ -17257,7 +17256,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-27T23:27:55.732513+00:00",
+          "checked_at": "2026-12-28T01:30:53.161736+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -17284,9 +17283,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "followup_status": "scheduled",
-          "next_check": 1798421266
+          "next_check": 1798435844
         },
         {
           "engine": "yandex",
@@ -17312,9 +17311,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-27T23:27:56Z",
+      "checked_at": "2026-12-28T01:30:53Z",
       "queue_status": "scheduled",
-      "next_check": 1798421266
+      "next_check": 1798435844
     }
   }
 ]
