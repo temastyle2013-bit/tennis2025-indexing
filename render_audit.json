@@ -16348,7 +16348,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-27T23:06:31.856534+00:00",
+          "checked_at": "2026-12-28T01:09:32.036016+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -16356,8 +16356,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 0,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/bublik_zhang_2712",
@@ -16375,9 +16375,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "followup_status": "scheduled",
-          "next_check": 1798419983
+          "next_check": 1798434563
         },
         {
           "engine": "yandex",
@@ -16403,9 +16403,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-27T23:06:32Z",
+      "checked_at": "2026-12-28T01:09:32Z",
       "queue_status": "scheduled",
-      "next_check": 1798419983
+      "next_check": 1798434563
     }
   },
   {
@@ -16651,7 +16651,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-27T23:06:40.982862+00:00",
+          "checked_at": "2026-12-28T01:09:41.250980+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -16659,8 +16659,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 0,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/rublev_bu_2712",
@@ -16678,9 +16678,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "followup_status": "scheduled",
-          "next_check": 1798419983
+          "next_check": 1798434563
         },
         {
           "engine": "yandex",
@@ -16706,9 +16706,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-27T23:06:41Z",
+      "checked_at": "2026-12-28T01:09:41Z",
       "queue_status": "scheduled",
-      "next_check": 1798419983
+      "next_check": 1798434563
     }
   },
   {
@@ -16847,7 +16847,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-27T23:07:00.736010+00:00",
+          "checked_at": "2026-12-28T01:09:59.503575+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -16874,9 +16874,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "followup_status": "scheduled",
-          "next_check": 1798419983
+          "next_check": 1798434563
         },
         {
           "engine": "yandex",
@@ -16902,9 +16902,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-27T23:07:02Z",
+      "checked_at": "2026-12-28T01:09:59Z",
       "queue_status": "scheduled",
-      "next_check": 1798419983
+      "next_check": 1798434563
     }
   },
   {
@@ -16948,7 +16948,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-27T23:06:49.700411+00:00",
+          "checked_at": "2026-12-28T01:09:50.054226+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -16956,8 +16956,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 0,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/chwalinska_wang_2712",
@@ -16975,9 +16975,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "followup_status": "scheduled",
-          "next_check": 1798419983
+          "next_check": 1798434563
         },
         {
           "engine": "yandex",
@@ -17003,9 +17003,9 @@
           "next_check": 1798431529
         }
       ],
-      "checked_at": "2026-12-28T00:18:51Z",
+      "checked_at": "2026-12-28T01:09:50Z",
       "queue_status": "scheduled",
-      "next_check": 1798419983
+      "next_check": 1798431529
     }
   },
   {
