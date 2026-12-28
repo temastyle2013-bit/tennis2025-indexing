@@ -17578,7 +17578,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-28T16:29:46.534932+00:00",
+          "checked_at": "2026-12-28T16:50:12.634985+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -17586,8 +17586,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/alcaraz_musetti_2812",
@@ -17605,9 +17605,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798476274
+          "next_check": 1798478402
         },
         {
           "engine": "yandex",
@@ -17633,9 +17633,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-28T16:29:46Z",
+      "checked_at": "2026-12-28T16:50:12Z",
       "queue_status": "scheduled",
-      "next_check": 1798476274
+      "next_check": 1798478402
     }
   }
 ]
