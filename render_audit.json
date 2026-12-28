@@ -17364,7 +17364,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-28T12:44:16.628632+00:00",
+          "checked_at": "2026-12-28T13:47:02.329215+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -17391,9 +17391,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798465437
+          "next_check": 1798472802
         },
         {
           "engine": "yandex",
@@ -17419,9 +17419,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-28T12:54:33Z",
+      "checked_at": "2026-12-28T13:47:02Z",
       "queue_status": "scheduled",
-      "next_check": 1798465437
+      "next_check": 1798472802
     }
   },
   {
@@ -17471,7 +17471,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-28T12:44:06.691790+00:00",
+          "checked_at": "2026-12-28T13:46:53.131632+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -17498,9 +17498,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798465437
+          "next_check": 1798472802
         },
         {
           "engine": "yandex",
@@ -17526,9 +17526,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-28T12:54:31Z",
+      "checked_at": "2026-12-28T13:46:53Z",
       "queue_status": "scheduled",
-      "next_check": 1798465437
+      "next_check": 1798472802
     }
   }
 ]
