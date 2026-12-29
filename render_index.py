@@ -70,13 +70,14 @@ def inspect_search(url, engines=SEARCH_ENGINES):
     if not engines or len(set(engines))!=len(engines) or not set(engines)<=set(SEARCH_ENGINES):
         raise ValueError('engines')
     try:
-        result=subprocess.run([sys.executable,str(ROOT/'inspect_index.py'),url,*engines],capture_output=True,text=True,timeout=22,
+        result=subprocess.run([sys.executable,str(ROOT/'inspect_index.py'),url,*engines],capture_output=True,text=True,timeout=55,
             env=inspection_env())
         if result.returncode==0:
             data=json.loads(result.stdout)
             if isinstance(data,list) and len(data)==len(engines) and {i.get('engine') for i in data}==set(engines):
                 return data
-    except Exception:pass
+        print("TS_INSPECT_INVALID",url,result.returncode,flush=True)
+    except Exception as exc:print("TS_INSPECT_INTERRUPTED",url,type(exc).__name__,flush=True)
     return [{'engine':e,'search_index':'unavailable','checked_at':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())} for e in engines]
 
 def append_audit(work,url,records):
