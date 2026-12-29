@@ -18186,7 +18186,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-29T17:14:06.573786+00:00",
+          "checked_at": "2026-12-29T18:15:16.060411+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -18194,8 +18194,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/musetti_djokovic_3012",
@@ -18213,9 +18213,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798568028
+          "next_check": 1798575297
         },
         {
           "engine": "yandex",
@@ -18241,9 +18241,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-29T17:24:18Z",
+      "checked_at": "2026-12-29T18:15:16Z",
       "queue_status": "scheduled",
-      "next_check": 1798568028
+      "next_check": 1798575297
     }
   },
   {
@@ -18293,7 +18293,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-29T17:13:57.714350+00:00",
+          "checked_at": "2026-12-29T18:15:06.915187+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -18320,9 +18320,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798568028
+          "next_check": 1798575297
         },
         {
           "engine": "yandex",
@@ -18348,9 +18348,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-29T17:13:57Z",
+      "checked_at": "2026-12-29T18:15:07Z",
       "queue_status": "scheduled",
-      "next_check": 1798568028
+      "next_check": 1798575297
     }
   }
 ]
