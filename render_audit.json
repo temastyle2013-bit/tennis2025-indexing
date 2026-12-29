@@ -18138,5 +18138,47 @@
       "queue_status": "scheduled",
       "next_check": 1798561481
     }
+  },
+  {
+    "url": "https://tennis2025.ru/musetti_djokovic_3012",
+    "recorded_at": "2026-12-29T16:16:17Z",
+    "revision": {
+      "google": "upcoming:98c71229f53d9379f4692df6639f80ec764d043d8d175597df9ff0e5f1bd4f98",
+      "yandex": "upcoming:fe34cc19cf33baac3ef8ee4a4977fb3d954d9e6200231ff04b73441bb36062ce"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
