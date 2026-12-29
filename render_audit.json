@@ -16247,7 +16247,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-28T21:27:00.537448+00:00",
+          "checked_at": "2026-12-29T05:32:55.014801+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -16274,9 +16274,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 8,
+          "attempts": 9,
           "followup_status": "scheduled",
-          "next_check": 1798521991
+          "next_check": 1798551147
         },
         {
           "engine": "yandex",
@@ -16302,9 +16302,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-28T21:27:00Z",
+      "checked_at": "2026-12-29T05:32:55Z",
       "queue_status": "scheduled",
-      "next_check": 1798521991
+      "next_check": 1798551147
     }
   },
   {
@@ -16449,7 +16449,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-28T21:26:42.568373+00:00",
+          "checked_at": "2026-12-29T05:32:36.580800+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -16457,8 +16457,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 0,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/andreeva_sabalenka_2712",
@@ -16476,9 +16476,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 8,
+          "attempts": 9,
           "followup_status": "scheduled",
-          "next_check": 1798521991
+          "next_check": 1798551147
         },
         {
           "engine": "yandex",
@@ -16504,9 +16504,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-28T21:26:42Z",
+      "checked_at": "2026-12-29T05:32:36Z",
       "queue_status": "scheduled",
-      "next_check": 1798521991
+      "next_check": 1798551147
     }
   },
   {
@@ -16550,7 +16550,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-28T21:26:51.444540+00:00",
+          "checked_at": "2026-12-29T05:32:46.221241+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -16577,9 +16577,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 8,
+          "attempts": 9,
           "followup_status": "scheduled",
-          "next_check": 1798521991
+          "next_check": 1798551147
         },
         {
           "engine": "yandex",
@@ -16605,9 +16605,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-28T21:26:51Z",
+      "checked_at": "2026-12-29T05:32:46Z",
       "queue_status": "scheduled",
-      "next_check": 1798521991
+      "next_check": 1798551147
     }
   },
   {
