@@ -18186,7 +18186,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-29T16:43:23.901617+00:00",
+          "checked_at": "2026-12-29T17:14:06.573786+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -18213,9 +18213,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798564385
+          "next_check": 1798568028
         },
         {
           "engine": "yandex",
@@ -18242,9 +18242,9 @@
           "next_check": 1798564947
         }
       ],
-      "checked_at": "2026-12-29T16:43:24Z",
+      "checked_at": "2026-12-29T17:14:06Z",
       "queue_status": "scheduled",
-      "next_check": 1798564385
+      "next_check": 1798564947
     }
   },
   {
@@ -18294,7 +18294,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-29T16:43:14.881839+00:00",
+          "checked_at": "2026-12-29T17:13:57.714350+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -18302,8 +18302,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/alcaraz_zverev_3012",
@@ -18321,9 +18321,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798564385
+          "next_check": 1798568028
         },
         {
           "engine": "yandex",
@@ -18349,9 +18349,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-29T16:43:15Z",
+      "checked_at": "2026-12-29T17:13:57Z",
       "queue_status": "scheduled",
-      "next_check": 1798564385
+      "next_check": 1798568028
     }
   }
 ]
