@@ -1944,6 +1944,46 @@ def economy_entry_watch():
                     cooldown[key]=time.time()+max(3600,int(delay) if delay.isdigit() else 86400)
         print('TS15 shadow',json.dumps(report,ensure_ascii=False)[:3800],flush=True)
 
+
+def draws_relay_2027():
+    import base64,json,time,re,requests
+    from datetime import datetime,timezone
+    branch='draw-notifications-2027'
+    url='https://api.github.com/repos/temastyle2013-bit/tennis2025-indexing/contents/draw-events.json'
+    headers={'Authorization':'Bearer '+ENV['INDEXING_GIT_TOKEN']}
+    sent=set()
+    while time.time()<1830297600:
+        try:
+            res=requests.get('https://tennis2025-observe48.onrender.com/draws-2027',timeout=24,allow_redirects=False)
+            res.raise_for_status()
+            rows=res.json()
+            batch={}
+            if 'WTA-800-qs' in rows and 'ATP-339-mds' in rows and time.time()<1798589400:
+                batch['TEST-1735']={'test':True,'checked':datetime.now(timezone.utc).isoformat(),'sources':len(rows)}
+            for k,row in rows.items():
+                if not re.fullmatch(r'(ATP|WTA)-\d{1,6}-(qs|mds)',k) or row.get('status')!='candidate':continue
+                tour,num,stage=k.split('-')
+                target=(f'https://www.protennislive.com/posting/2027/{num}/{stage}.pdf' if tour=='ATP' else f'https://wtafiles.wtatennis.com/pdf/draws/2027/{num}/{stage.upper()}.pdf')
+                when=datetime.fromisoformat(row['checked'])
+                if row['url']==target and abs(time.time()-when.timestamp())<3600:
+                    batch[k]=dict(url=target,checked=when.isoformat(),city=re.sub(r'[^\w .,-]','',row['city'])[:60])
+            if batch.keys()-sent:
+                r=requests.get(url,params={'ref':branch},headers=headers,timeout=12,allow_redirects=False)
+                r.raise_for_status()
+                doc=r.json()
+                old=json.loads(base64.b64decode(doc['content']))
+                new={k:v for k,v in batch.items() if k not in old}
+                if new:
+                    old.update(new)
+                    content=base64.b64encode(json.dumps(old,ensure_ascii=False,indent=2).encode()).decode()
+                    w=requests.put(url,headers=headers,json=dict(branch=branch,sha=doc['sha'],content=content,message='DRAW27 '+','.join(new)+' [skip ci] [skip render]'),timeout=14,allow_redirects=False)
+                    w.raise_for_status()
+                    print('INDEX_DRAW27',list(new),w.json()['commit']['sha'],flush=True)
+                sent.update(old)
+        except Exception as exc:
+            print('INDEX_DRAW27 retry',type(exc).__name__,getattr(getattr(exc,'response',None),'status_code',0),flush=True)
+        time.sleep(20)
+
 if __name__=="__main__":
     scripts()
     if "--test" in sys.argv:
@@ -1996,6 +2036,7 @@ if __name__=="__main__":
         threading.Thread(target=watch_announcements,daemon=True).start()
         threading.Thread(target=watch_positions,daemon=True).start()
         threading.Thread(target=watch_inspection,daemon=True).start()
+        threading.Thread(target=draws_relay_2027,daemon=True).start()
         threading.Thread(target=economy_entry_watch,daemon=True).start()
         ThreadingHTTPServer(("0.0.0.0",int(ENV.get("PORT","10000"))),Handler).serve_forever()
 
