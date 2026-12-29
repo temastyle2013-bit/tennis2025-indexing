@@ -895,9 +895,14 @@ def pre_delay(events,now):
     if remaining>10800:return min(3600,max(600,remaining-10800))
     return 1200
 
+def pre_visible(events,now):
+    # Match the seven-day public schedule. Keep the existing low-frequency
+    # pre_delay and quota cooldowns outside the final 24 hours.
+    return any(0 < e['start']-now <= 7*86400 for e in events)
+
 def pre_index(slug,events):
     now=time.time()
-    if not any(0<e['start']-now<=86400 for e in events):return
+    if not pre_visible(events,now):return
     url=RANK_SITE+slug
     version=RANK_SEEN.get(slug)
     # Expire per-URL notes, and discard evidence when the publication changes.
@@ -1075,7 +1080,7 @@ def google_sitemap_health():
     except Exception as exc:print('TS_GOOGLE_MAP_PENDING '+type(exc).__name__,flush=True)
 
 def pre_batch(targets):
-    if any(0<e['start']-time.time()<=86400 for events in targets.values() for e in events):
+    if any(pre_visible(events,time.time()) for events in targets.values()):
         google_sitemap_health()
     for slug,events in targets.items():
         try:pre_index(slug,events)
