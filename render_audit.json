@@ -17257,7 +17257,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-29T13:49:38.254339+00:00",
+          "checked_at": "2026-12-29T21:50:06.286683+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -17265,8 +17265,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 0,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/zverev_ruud_2712",
@@ -17284,9 +17284,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 10,
+          "attempts": 11,
           "followup_status": "scheduled",
-          "next_check": 1798580969
+          "next_check": 1798609794
         },
         {
           "engine": "yandex",
@@ -17312,9 +17312,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-29T13:49:38Z",
+      "checked_at": "2026-12-29T21:50:06Z",
       "queue_status": "scheduled",
-      "next_check": 1798580969
+      "next_check": 1798609794
     }
   },
   {
