@@ -18180,5 +18180,47 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/alcaraz_zverev_3012",
+    "recorded_at": "2026-12-29T16:16:34Z",
+    "revision": {
+      "google": "upcoming:10e3bc76a020f3183fd5c2f45bad30158a10b7847242cbfd7f47eb360f6c21db",
+      "yandex": "upcoming:1aa499d8c119579df702b39023d48e89acb4cd0ce64e04ccbecaeb4e5561095c"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
