@@ -46,6 +46,19 @@ class ProviderTests(unittest.TestCase):
             self.assertEqual(req.call_args_list[0].kwargs['json']['dimensionFilterGroups'][0]['filters'][0]['expression'],URL)
             self.assertEqual(req.call_args_list[-1].kwargs['json']['filters']['text_filters'][0]['value'],URL)
 
+    def test_stale_sitemap_for_early_publications(self):
+        now=START-3600
+        doc={'lastDownloaded':hour.local(now-3*86400)}
+        targets={SLUG:[{'start':START}], 'past':[{'start':now-1}]}
+        published=hour.local(now-2*86400)
+        with patch('time.time',return_value=now), patch.object(api,'read_watch_sitemap',return_value={URL:published,api.RANK_SITE+'past':hour.local(now-600)}), patch.dict(api.MAP_JOBS,clear=True), patch.object(api,'MAP_WAKE') as wake:
+            api.catch_up_public_map(dict(doc,isPending=True),targets)
+            api.catch_up_public_map(dict(doc,lastSubmitted=published),targets)
+            wake.set.assert_not_called()
+            api.catch_up_public_map(doc,targets)
+            self.assertEqual(api.MAP_JOBS,{URL:(now-2*86400,0,0)})
+            wake.set.assert_called_once()
+
     def test_map_validation(self):
         with patch('time.time',return_value=START-3600), patch.dict(api.MAP_JOBS,clear=True), patch.object(api,'MAP_WAKE') as wake:
             api.refresh_public_map(URL,'unknown')

@@ -650,7 +650,7 @@ def queue_map(row):
 def refresh_public_map(url,lastmod):
     try:
         modified=RankTime.fromisoformat(lastmod.replace('Z','+00:00'))
-        if not modified.tzinfo or not 0<=time.time()-modified.timestamp()<86400:return
+        if not modified.tzinfo or not 0<=time.time()-modified.timestamp()<7*86400:return
     except (ValueError,AttributeError):return
     with RANK_LOCK:
         if url in MAP_JOBS:return
@@ -1077,7 +1077,28 @@ def match_positions(engine,targets,checkpoint=False):
             if checkpoint or status in (400,401,403,429):raise
 
 _gsc_map_due=0
-def google_sitemap_health():
+def catch_up_public_map(doc,targets):
+    """Compare the actual public lastmod with GSC, never the clock of a restart."""
+    if doc.get('isPending'):return
+    def epoch(stamp):
+        try:
+            dt=RankTime.fromisoformat(stamp.replace('Z','+00:00'))
+            return dt.timestamp() if dt.tzinfo else 0
+        except (ValueError,AttributeError):return 0
+    seen=max(epoch(doc.get(k)) for k in ('lastDownloaded','lastSubmitted'))
+    now=time.time()
+    if not seen or now-seen<300:return
+    candidates=[RANK_SITE+s for s,events in targets.items() if pre_visible(events,now)
+                and re.fullmatch('[a-z0-9_-]{1,120}',s)]
+    if not candidates:return
+    urls=read_watch_sitemap()
+    newer=[u for u in candidates if max(now-7*86400,seen)<epoch(urls.get(u))<=now]
+    if newer:
+        # One current, verified page is sufficient for the whole sitemap.
+        url=max(newer,key=lambda u:epoch(urls[u]))
+        refresh_public_map(url,urls[url])
+
+def google_sitemap_health(targets=None):
     """Read the main sitemap's processing state once per hour, outside request handling."""
     global _gsc_map_due
     if time.time()<_gsc_map_due:return
@@ -1103,12 +1124,14 @@ def google_sitemap_health():
                 result['review']=bool(int(doc.get('errors') or 0) or lag is None or lag>86400)
                 _gsc_map_due=time.time()+(900 if result['review'] else 3600)
             print('TS_GOOGLE_MAP '+json.dumps(result),flush=True)
+            if response.status_code==200 and targets and result.get('review'):
+                catch_up_public_map(doc,targets)
             if response.status_code not in (403,404):break
     except Exception as exc:print('TS_GOOGLE_MAP_PENDING '+type(exc).__name__,flush=True)
 
 def pre_batch(targets):
     if any(pre_visible(events,time.time()) for events in targets.values()):
-        google_sitemap_health()
+        google_sitemap_health(targets)
     for slug,events in targets.items():
         try:pre_index(slug,events)
         except Exception as exc:print('TS_PRE_RETRY '+slug+' '+type(exc).__name__,flush=True)
