@@ -1666,7 +1666,7 @@ def cycle_read():
                 nodes.extend(doc if isinstance(doc,list) else doc.get('@graph',[doc]))
             events=[n for n in nodes if n.get('@type')=='SportsEvent']
             videos=[n for n in nodes if n.get('@type')=='VideoObject']
-            times=[t['datetime'] for t in section.select('time[datetime]')]
+            times=[t['datetime'] for t in (section.select('time[data-ts-local][datetime]') or section.select('time[datetime]'))]
             from html.parser import HTMLParser
             frames=set()
             class Frames(HTMLParser):
