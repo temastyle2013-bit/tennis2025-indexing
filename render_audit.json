@@ -17923,31 +17923,31 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-29T11:57:03.430960+00:00",
+          "checked_at": "2026-12-30T04:04:29.415250+00:00",
           "http": 200,
           "search_index": "confirmed",
-          "last_crawl": "2026-12-28T23:36:27.000+03:00",
+          "last_crawl": "2026-12-29T20:04:07.000+03:00",
           "exact_url_in_search": true,
           "source": "in_search_samples",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
           "canonical_status": "unavailable",
           "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event",
-            "canonical_unavailable"
-          ],
-          "attempts": 5,
+          "pending_reasons": [],
+          "attempts": 6,
           "canonical_conflict_open": false,
-          "followup_status": "scheduled",
-          "next_check": 1798603020
+          "followup_status": "search_confirmed_only",
+          "next_check": null,
+          "verification_gaps": [
+            "canonical_unavailable"
+          ]
         }
       ],
-      "checked_at": "2026-12-29T20:57:59Z",
+      "checked_at": "2026-12-30T04:04:29Z",
       "queue_status": "scheduled",
-      "next_check": 1798603020
+      "next_check": 1798606669
     }
   },
   {
