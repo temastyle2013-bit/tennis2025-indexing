@@ -1957,15 +1957,22 @@ def draws_relay_2027():
             res=requests.get('https://tennis2025-observe48.onrender.com/draws-2027',timeout=24,allow_redirects=False)
             res.raise_for_status()
             rows=res.json()
+            programs={}
             batch={}
             if 'WTA-800-qs' in rows and 'ATP-339-mds' in rows and time.time()<1798589400:
                 batch['TEST-1735']={'test':True,'checked':datetime.now(timezone.utc).isoformat(),'sources':len(rows)}
             for k,row in rows.items():
-                if not re.fullmatch(r'(ATP|WTA)-\d{1,6}-(qs|mds)',k) or row.get('status')!='candidate':continue
+                if not re.fullmatch(r'(ATP|WTA)-\d{1,6}-(qs|mds|op)',k) or row.get('status')!='candidate':continue
                 tour,num,stage=k.split('-')
                 target=(f'https://www.protennislive.com/posting/2027/{num}/{stage}.pdf' if tour=='ATP' else f'https://wtafiles.wtatennis.com/pdf/draws/2027/{num}/{stage.upper()}.pdf')
                 when=datetime.fromisoformat(row['checked'])
                 if row['url']==target and abs(time.time()-when.timestamp())<3600:
+                    if stage=='op':
+                        import hashlib
+                        program=row.get('program','')
+                        if not 100<=len(program)<=400000:continue
+                        k+='-'+hashlib.sha256(program.encode()).hexdigest()[:20]
+                        programs[k]=program
                     batch[k]=dict(url=target,checked=when.isoformat(),city=re.sub(r'[^\w .,-]','',row['city'])[:60])
             if batch.keys()-sent:
                 r=requests.get(url,params={'ref':branch},headers=headers,timeout=12,allow_redirects=False)
@@ -1974,6 +1981,15 @@ def draws_relay_2027():
                 old=json.loads(base64.b64decode(doc['content']))
                 new={k:v for k,v in batch.items() if k not in old}
                 if new:
+                    for key in new.keys() & programs.keys():
+                        fileurl=url.rsplit('/',1)[0]+'/oop/'+key+'.txt'
+                        payload=base64.b64encode(programs[key].encode()).decode()
+                        saved=requests.put(fileurl,headers=headers,json=dict(branch=branch,content=payload,message='Order of play '+key+' [skip ci] [skip render]'),timeout=20,allow_redirects=False)
+                        if saved.status_code in (409,422):
+                            check=requests.get(fileurl,params={'ref':branch},headers=headers,timeout=12,allow_redirects=False)
+                            check.raise_for_status()
+                            if base64.b64decode(check.json()['content']).decode()!=programs[key]:raise ValueError('snapshot mismatch')
+                        else:saved.raise_for_status()
                     old.update(new)
                     content=base64.b64encode(json.dumps(old,ensure_ascii=False,indent=2).encode()).decode()
                     w=requests.put(url,headers=headers,json=dict(branch=branch,sha=doc['sha'],content=content,message='DRAW27 '+','.join(new)+' [skip ci] [skip render]'),timeout=14,allow_redirects=False)
