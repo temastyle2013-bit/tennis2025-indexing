@@ -321,7 +321,11 @@ def find_videos(page, url, known=False):
                 if not has_type(event, "BroadcastEvent"):
                     continue
 
-                if event.get("isLiveBroadcast") is not True:
+                # A previously submitted broadcast may explicitly close with false.
+                terminal = parse_date(event.get("endDate")) if event.get("endDate") else None
+                closed = (known and event.get("isLiveBroadcast") is False and terminal
+                          and terminal <= now and page.select_one('section[data-broadcast-status="ended"]') is not None)
+                if event.get("isLiveBroadcast") is not True and not closed:
                     if not isinstance(event.get("isLiveBroadcast"), bool):
                         print("::warning::Check BroadcastEvent isLiveBroadcast:", label)
                     continue
@@ -459,6 +463,13 @@ def main():
                 ensure_ascii=False
             ).encode("utf-8")
         ).hexdigest()
+
+        # Only a verified pre-match checkpoint changes the upcoming digest.
+        checkpoint = page.select_one('p[data-ts-fresh^="hour:"]')
+        if status == "upcoming" and checkpoint:
+            key = checkpoint["data-ts-fresh"]
+            if re.fullmatch(r"hour:\d{2}:\d{2}-\d{8}", key):
+                fingerprint = hashlib.sha256((fingerprint + "\n" + key).encode()).hexdigest()
 
         # Use the shared main-branch digest when the sync wrapper is a no-op.
         # Keep the legacy signature for an actual runtime player URL rewrite.
