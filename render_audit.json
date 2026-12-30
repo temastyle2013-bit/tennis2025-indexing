@@ -18939,38 +18939,34 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-30T22:23:11.828450+00:00",
+          "checked_at": "2026-12-30T22:46:58.665806+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": null,
-          "coverage_state": "URL is unknown to Google",
-          "robots_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
           "sitemap_count": 0,
           "main_sitemap": false,
-          "referrer_count": 0,
+          "referrer_count": 1,
           "from_home": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "google_canonical": "https://tennis2025.ru/shevchenko_prizmic_2027_0101",
+          "user_canonical": "https://tennis2025.ru/shevchenko_prizmic_2027_0101",
+          "last_crawl": "2026-12-30T22:26:53Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_unavailable"
-          ],
-          "attempts": 1,
-          "followup_status": "scheduled",
-          "next_check": 1798670276
+          "canonical_status": "confirmed",
+          "current_revision_status": "confirmed",
+          "pending_reasons": [],
+          "attempts": 2,
+          "followup_status": "revision_confirmed",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -18996,9 +18992,8 @@
           ]
         }
       ],
-      "checked_at": "2026-12-30T22:23:12Z",
-      "queue_status": "scheduled",
-      "next_check": 1798670276
+      "checked_at": "2026-12-30T22:46:58Z",
+      "queue_status": "closed"
     }
   },
   {
@@ -19199,38 +19194,34 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-30T22:25:42.869029+00:00",
+          "checked_at": "2026-12-30T22:47:17.285970+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": null,
-          "coverage_state": "URL is unknown to Google",
-          "robots_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
           "sitemap_count": 0,
           "main_sitemap": false,
-          "referrer_count": 0,
+          "referrer_count": 1,
           "from_home": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "google_canonical": "https://tennis2025.ru/chwalinska_bencic_2027_0101",
+          "user_canonical": "https://tennis2025.ru/chwalinska_bencic_2027_0101",
+          "last_crawl": "2026-12-30T22:26:56Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_unavailable"
-          ],
-          "attempts": 1,
-          "followup_status": "scheduled",
-          "next_check": 1798670428
+          "canonical_status": "confirmed",
+          "current_revision_status": "confirmed",
+          "pending_reasons": [],
+          "attempts": 2,
+          "followup_status": "revision_confirmed",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -19256,9 +19247,8 @@
           ]
         }
       ],
-      "checked_at": "2026-12-30T22:25:43Z",
-      "queue_status": "scheduled",
-      "next_check": 1798670428
+      "checked_at": "2026-12-30T22:47:17Z",
+      "queue_status": "closed"
     }
   },
   {
@@ -19308,38 +19298,34 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-30T22:23:33.158551+00:00",
+          "checked_at": "2026-12-30T22:47:08.242481+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": null,
-          "coverage_state": "URL is unknown to Google",
-          "robots_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
           "sitemap_count": 0,
           "main_sitemap": false,
           "referrer_count": 0,
           "from_home": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "google_canonical": "https://tennis2025.ru/hurkacz_kym_2027_0101",
+          "user_canonical": "https://tennis2025.ru/hurkacz_kym_2027_0101",
+          "last_crawl": "2026-12-30T22:26:59Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_unavailable"
-          ],
-          "attempts": 1,
-          "followup_status": "scheduled",
-          "next_check": 1798670276
+          "canonical_status": "confirmed",
+          "current_revision_status": "confirmed",
+          "pending_reasons": [],
+          "attempts": 2,
+          "followup_status": "revision_confirmed",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -19365,9 +19351,8 @@
           ]
         }
       ],
-      "checked_at": "2026-12-30T22:23:33Z",
-      "queue_status": "scheduled",
-      "next_check": 1798670276
+      "checked_at": "2026-12-30T22:47:08Z",
+      "queue_status": "closed"
     }
   },
   {
@@ -19417,38 +19402,34 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-30T22:15:04.695662+00:00",
+          "checked_at": "2026-12-30T22:46:49.555131+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": null,
-          "coverage_state": "URL is unknown to Google",
-          "robots_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
           "sitemap_count": 0,
           "main_sitemap": false,
-          "referrer_count": 0,
+          "referrer_count": 1,
           "from_home": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "google_canonical": "https://tennis2025.ru/poland_switzerland_mixed_2027_0101",
+          "user_canonical": "https://tennis2025.ru/poland_switzerland_mixed_2027_0101",
+          "last_crawl": "2026-12-30T22:26:58Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_unavailable"
-          ],
-          "attempts": 1,
-          "followup_status": "scheduled",
-          "next_check": 1798669764
+          "canonical_status": "confirmed",
+          "current_revision_status": "confirmed",
+          "pending_reasons": [],
+          "attempts": 2,
+          "followup_status": "revision_confirmed",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -19474,9 +19455,8 @@
           ]
         }
       ],
-      "checked_at": "2026-12-30T22:15:04Z",
-      "queue_status": "scheduled",
-      "next_check": 1798669764
+      "checked_at": "2026-12-30T22:46:49Z",
+      "queue_status": "closed"
     }
   },
   {
