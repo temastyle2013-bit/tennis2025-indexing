@@ -19518,7 +19518,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-30T22:14:43.894636+00:00",
+          "checked_at": "2026-12-30T22:36:14.055186+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -19526,8 +19526,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 2,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/musetti_djokovic_3012",
@@ -19545,9 +19545,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798669764
+          "next_check": 1798671955
         },
         {
           "engine": "yandex",
@@ -19573,9 +19573,9 @@
           "next_check": 1798672464
         }
       ],
-      "checked_at": "2026-12-30T22:14:44Z",
+      "checked_at": "2026-12-30T22:36:14Z",
       "queue_status": "scheduled",
-      "next_check": 1798669764
+      "next_check": 1798671955
     }
   },
   {
@@ -19617,7 +19617,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-30T22:14:33.571281+00:00",
+          "checked_at": "2026-12-30T22:36:04.348949+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -19644,9 +19644,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798669764
+          "next_check": 1798671955
         },
         {
           "engine": "yandex",
@@ -19672,9 +19672,9 @@
           "next_check": 1798672464
         }
       ],
-      "checked_at": "2026-12-30T22:14:33Z",
+      "checked_at": "2026-12-30T22:36:04Z",
       "queue_status": "scheduled",
-      "next_check": 1798669764
+      "next_check": 1798671955
     }
   },
   {
@@ -19718,24 +19718,9 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-30T22:14:54.403725+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": null,
-          "coverage_state": "URL is unknown to Google",
-          "robots_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
-          "referrer_count": 0,
-          "from_home": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly",
+          "checked_at": "2026-12-30T22:36:29.080530+00:00",
+          "search_index": "unavailable",
+          "reason": "ReadTimeout",
           "video_index": "unverified_by_url_inspection",
           "crawl_comparison": "unavailable",
           "crawl_is_fresh": false,
@@ -19747,9 +19732,9 @@
             "index_not_confirmed",
             "canonical_unavailable"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798669764
+          "next_check": 1798671955
         },
         {
           "engine": "yandex",
@@ -19775,9 +19760,9 @@
           "next_check": 1798672464
         }
       ],
-      "checked_at": "2026-12-30T22:14:54Z",
+      "checked_at": "2026-12-30T22:36:29Z",
       "queue_status": "scheduled",
-      "next_check": 1798669764
+      "next_check": 1798671955
     }
   }
 ]
