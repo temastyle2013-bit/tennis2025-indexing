@@ -18627,7 +18627,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-30T18:41:43.831905+00:00",
+          "checked_at": "2026-12-30T19:02:26.673551+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -18635,8 +18635,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 2,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/musetti_djokovic_3012",
@@ -18654,9 +18654,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798656975
+          "next_check": 1798659137
         },
         {
           "engine": "yandex",
@@ -18682,9 +18682,9 @@
           "next_check": 1798659675
         }
       ],
-      "checked_at": "2026-12-30T18:41:44Z",
+      "checked_at": "2026-12-30T19:02:26Z",
       "queue_status": "scheduled",
-      "next_check": 1798656975
+      "next_check": 1798659137
     }
   },
   {
