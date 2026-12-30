@@ -18660,31 +18660,31 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-30T18:41:37.332595+00:00",
+          "checked_at": "2026-12-30T19:43:23.408274+00:00",
           "http": 200,
           "search_index": "confirmed",
-          "last_crawl": "2026-12-30T20:35:18.000+03:00",
+          "last_crawl": "2026-12-30T21:41:24.000+03:00",
           "exact_url_in_search": true,
           "source": "in_search_samples",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
           "canonical_status": "unavailable",
           "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event",
-            "canonical_unavailable"
-          ],
-          "attempts": 1,
+          "pending_reasons": [],
+          "attempts": 2,
           "canonical_conflict_open": false,
-          "followup_status": "scheduled",
-          "next_check": 1798659675
+          "followup_status": "search_confirmed_only",
+          "next_check": null,
+          "verification_gaps": [
+            "canonical_unavailable"
+          ]
         }
       ],
-      "checked_at": "2026-12-30T19:33:11Z",
+      "checked_at": "2026-12-30T19:43:23Z",
       "queue_status": "scheduled",
-      "next_check": 1798659675
+      "next_check": 1798662782
     }
   },
   {
@@ -18728,7 +18728,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-30T19:12:45.484988+00:00",
+          "checked_at": "2026-12-30T19:43:32.501684+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -18736,8 +18736,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 2,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/alcaraz_zverev_3012",
@@ -18755,9 +18755,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798659756
+          "next_check": 1798663401
         },
         {
           "engine": "yandex",
@@ -18783,9 +18783,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-30T19:12:45Z",
+      "checked_at": "2026-12-30T19:43:32Z",
       "queue_status": "scheduled",
-      "next_check": 1798659756
+      "next_check": 1798663401
     }
   }
 ]
