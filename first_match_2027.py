@@ -1,4 +1,4 @@
-"""Send the first 2027 match to the existing private notification branch."""
+"""Emit create-only signals on the existing notification branch."""
 import base64
 import json
 import os
@@ -9,15 +9,23 @@ from datetime import datetime, timezone, timedelta
 
 SITE = 'https://tennis2025.ru/'
 BRANCH = 'draw-notifications-2027'
-ROOT = 'https://api.github.com/repos/temastyle2013-bit/tennis2025-indexing/contents/first-match-2027/'
+ROOT = 'https://api.github.com/repos/temastyle2013-bit/tennis2025-indexing/contents/'
 MSK = timezone(timedelta(hours=3))
 LOCK = threading.Lock()
 seen = set()
 
 
-def deliver(kind, record):
+def deliver(kind, record, *, folder='first-match-2027'):
     import requests
-    endpoint = ROOT + kind + '.json'
+    if folder == 'seo-t60':
+        if not re.fullmatch('[a-f0-9]{64}', kind) or set(record) != {'checked'}:
+            raise ValueError('invalid checkpoint')
+        label = 'TS_T60_SIGNAL'
+    elif folder == 'first-match-2027' and kind in ('test', 'live'):
+        label = 'MATCH27'
+    else:
+        raise ValueError('invalid notification')
+    endpoint = ROOT + folder + '/' + kind + '.json'
     opts = dict(headers={'Authorization': 'Bearer ' + os.environ['INDEXING_GIT_TOKEN']},
                 timeout=10, allow_redirects=False)
     body = base64.b64encode(json.dumps(record, sort_keys=True).encode()).decode()
@@ -28,18 +36,18 @@ def deliver(kind, record):
                 time.sleep(delay)
             current = requests.get(endpoint, params={'ref': BRANCH}, **opts)
             if current.status_code == 200:
-                print('MATCH27 exists', kind, flush=True)
+                print(label, 'exists', kind, flush=True)
                 return
             if current.status_code != 404:
                 raise ValueError(current.status_code)
             result = requests.put(endpoint, json=dict(branch=BRANCH, content=body,
-                message='MATCH27 '+kind+' [skip ci] [skip actions] [skip render]'), **opts)
+                message=label+' '+kind+' [skip ci] [skip actions] [skip render]'), **opts)
             if result.status_code == 201:
-                print('MATCH27 sent', kind, result.json()['commit']['sha'], record['checked'], flush=True)
+                print(label, 'sent', kind, result.json()['commit']['sha'], record['checked'], flush=True)
                 return
-            print('MATCH27 pending', kind, result.status_code, flush=True)
+            print(label, 'pending', kind, result.status_code, flush=True)
         except Exception as exc:
-            print('MATCH27 retry', kind, type(exc).__name__, flush=True)
+            print(label, 'retry', kind, type(exc).__name__, flush=True)
     with LOCK:
         seen.discard(kind)
 

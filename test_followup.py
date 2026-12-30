@@ -102,10 +102,12 @@ class FollowupTests(unittest.TestCase):
     def test_independent_deadlines_and_checked_at(self):
         g = dict(GOOGLE, search_index='not_confirmed')
         self.row = legacy(google=g)
-        for t in (100, 3700, 7300):
+        # A legacy Google observation counts as attempt one. Existing backoff
+        # for attempts 2, 3 and 4 is 30, 60 and 120 minutes respectively.
+        for t, delay in ((100, 1800), (3700, 3600), (7300, 7200)):
             y = self.step(t, ('google',), g=g)
             self.assertEqual((y['checked_at'], y['attempts'], y['next_check']), (EVENT, 1, None))
-            self.assertEqual(self.row['inspection_followup']['next_check'], t+3600)
+            self.assertEqual(self.row['inspection_followup']['next_check'], t+delay)
 
     def test_retry_budget_and_new_event(self):
         self.assertEqual(MISS['search_index'], 'not_confirmed')

@@ -619,6 +619,9 @@ def inspect_pending(target):
 # No new service, cron, paid API, or public endpoint.
 from datetime import datetime as RankTime, timedelta as RankDelta, timezone as RankZone
 import unicodedata as _ud
+from prestart import Deadlines
+T60=Deadlines()
+RANK_COOLDOWN={}
 RANK_SITE='https://tennis2025.ru/'
 RANK_LOCK=threading.Lock()
 RANK_WAKE=threading.Event()
@@ -643,6 +646,17 @@ def queue_map(row):
         if url in MAP_DONE or url in MAP_JOBS:return
         MAP_JOBS[url]=(stamp,0,0)
     MAP_WAKE.set()
+
+def refresh_public_map(url,lastmod):
+    try:
+        modified=RankTime.fromisoformat(lastmod.replace('Z','+00:00'))
+        if not modified.tzinfo or not 0<=time.time()-modified.timestamp()<86400:return
+    except (ValueError,AttributeError):return
+    with RANK_LOCK:
+        if url in MAP_JOBS:return
+        MAP_JOBS[url]=(modified.timestamp(),0,0)
+    MAP_WAKE.set()
+    print('TS_T60_MAP_CHECK',url,flush=True)
 
 def map_access():
     import requests
@@ -846,6 +860,7 @@ def position_summary(rows,event,lang,prior=False):
 
 def rank_schedule(page):
     now=time.time()
+    clocks={}
     for row in page.select('.ts-match'):
         a=row.select_one('a.ts-link[href]')
         clock=row.select_one('time[datetime]')
@@ -855,12 +870,14 @@ def rank_schedule(page):
         try:dt=RankTime.fromisoformat(clock['datetime'])
         except (TypeError,ValueError):continue
         if dt.tzinfo and now-86400<dt.timestamp()<now+7*86400:
+            clocks.setdefault(slug,[]).append(dt.timestamp())
             match_notice(RANK_SITE+slug,dt)
             with RANK_LOCK:
                 if slug in RANK_SEEN:continue
                 RANK_SEEN[slug]=RankTime.now(RankZone.utc).isoformat()
                 RANK_PENDING[slug]=0
             RANK_WAKE.set()
+    for slug,starts in clocks.items():T60.observe(slug,starts,schedule=True)
 
 # Before-start observations are independent of video submission receipts.
 # Emit only aggregate statistics, never raw searches or tokens.
@@ -947,14 +964,20 @@ def pre_metric(rows,event,lang):
                 top10_avg=weighted<=10*n if n else None,exact_impressions=int(exact_n),
                 exact_avg=round(exact/exact_n,2) if exact_n else None,exact_top10_avg=exact<=10*exact_n if exact_n else None)
 
-def pre_report(engine,slug,i,event,rows):
+def pre_report(engine,slug,i,event,rows,checkpoint=False):
     now=time.time()
     if not now<event['start']<=now+86400:return
     result={lang:pre_metric(rows,event,lang) for lang in ('ru','latin')}
     result.update(as_of=int(now),start=int(event['start']),scope='available_before_start')
+    if checkpoint:
+        result['scope']='t60_available_averages'
+        result['latest_day']=max((day for day,q,p,n,c in rows if n and p and
+            any(rank_match(q,event[lang]) for lang in ('ru','latin'))),default=None)
+        print('TS_T60_POSITION '+slug+' '+engine+' '+str(i)+' '+json.dumps(result),flush=True)
+        return
     print('TS_PRE_POSITION '+slug+' '+engine+' '+str(i)+' '+json.dumps(result),flush=True)
 
-def match_positions(engine,targets):
+def match_positions(engine,targets,checkpoint=False):
     import requests
     from datetime import datetime,timezone
     from urllib.parse import quote
@@ -977,8 +1000,8 @@ def match_positions(engine,targets):
         user=fetch('GET',base,headers=headers)
         user.raise_for_status()
         endpoint=base+'/'+str(int(user.json()['user_id']))+'/hosts/https:tennis2025.ru:443/query-analytics/list'
-        control=fetch('POST',endpoint,headers=headers,json={'text_indicator':'URL','limit':100})
-        if control.status_code==200:
+        control=None if checkpoint else fetch('POST',endpoint,headers=headers,json={'text_indicator':'URL','limit':100})
+        if control is not None and control.status_code==200:
             dates=[f['date'] for item in control.json().get('text_indicator_to_statistics',[]) for f in item.get('statistics',[]) if f['field']=='IMPRESSIONS' and f.get('value')]
             print('TS_MATCH_LATEST yandex '+max(dates,default='unknown'),flush=True)
     for slug,events in targets.items():
@@ -1025,12 +1048,13 @@ def match_positions(engine,targets):
                             rows.append((day,key['value'],v.get('POSITION'),v.get('IMPRESSIONS'),v.get('CLICKS')))
                     payload['offset']+=len(data)
             for i,event in enumerate(events):
-                pre_report(engine,slug,i,event,rows)
+                pre_report(engine,slug,i,event,rows,checkpoint)
+                if checkpoint:continue
                 result={lang:position_summary(rows,event,lang) for lang in ('ru','latin')}
                 if engine=='yandex':
                     result['pre_day']={lang:position_summary(rows,event,lang,True) for lang in ('ru','latin')}
                 print('TS_MATCH_POSITION '+engine+' '+slug+' '+str(i)+' '+str(total)+' '+json.dumps(result),flush=True)
-            if engine=='google' and rows and min(e['start'] for e in events)>time.time()-9*86400:
+            if not checkpoint and engine=='google' and rows and min(e['start'] for e in events)>time.time()-9*86400:
                 hourly=dict(payload,dimensions=['page','query','hour'],dataState='hourly_all',
                             startDate=(datetime.now(timezone.utc)-RankDelta(days=9)).date().isoformat())
                 hr=fetch('POST',endpoint,headers=headers,json=hourly)
@@ -1050,7 +1074,7 @@ def match_positions(engine,targets):
         except Exception as exc:
             status=getattr(getattr(exc,'response',None),'status_code',0)
             print('TS_MATCH_ERROR',engine,slug,status,type(exc).__name__,flush=True)
-            if status in (400,401,403,429):raise
+            if checkpoint or status in (400,401,403,429):raise
 
 _gsc_map_due=0
 def google_sitemap_health():
@@ -1124,6 +1148,7 @@ def watch_positions():
             for slug in batch:
                 try:
                     events=position_events(slug,requests.get)
+                    T60.observe(slug,[e["start"] for e in events])
                     expiry=max(e['start'] for e in events)+14*86400
                     if expiry>=now:
                         previous=RANK_TRACK.get(slug,{})
@@ -1146,11 +1171,13 @@ def watch_positions():
             if targets:
                 with ThreadPoolExecutor(3) as pool:
                     pool.submit(pre_batch,targets)
-                    tasks={k:pool.submit(match_positions,k,targets) for k in SEARCH_ENGINES if now>=retry.get(k,0)}
+                    tasks={k:pool.submit(match_positions,k,targets) for k in SEARCH_ENGINES if now>=max(retry.get(k,0),RANK_COOLDOWN.get(k,0))}
                     for k,t in tasks.items():
                         try:t.result()
                         except Exception as exc:
                             retry[k]=time.time()+3600
+                            if getattr(getattr(exc,'response',None),'status_code',0) in (400,401,403,429):
+                                RANK_COOLDOWN[k]=retry[k]
                             print('TS_MATCH_ERROR '+k+' '+type(exc).__name__,flush=True)
                 for s in targets:
                     next_delay=pre_delay(targets[s],time.time())
@@ -1842,15 +1869,21 @@ def watch_ok():
                 if page is not None:
                     if tick-lastlog>300:print('OKWATCH public script', 'checkOwnerStart' in str(page),flush=True)
                     active={}
+                    clocks={}
                     for row in page.select('.ts-match'):
                         link=row.select_one('a.ts-link')
                         clock=row.select_one('time[datetime]')
                         if not link or not clock:continue
                         slug=link.get('href','').removeprefix(base).lstrip('/')
                         if not re.fullmatch(r'[a-z0-9_-]{2,100}',slug):continue
-                        try:ts=datetime.datetime.fromisoformat(clock['datetime']).timestamp()
+                        try:
+                            parsed_clock=datetime.datetime.fromisoformat(clock['datetime'])
+                            ts=parsed_clock.timestamp()
+                            if parsed_clock.tzinfo and -43200<ts-time.time()<7*86400:
+                                clocks.setdefault(slug,[]).append(ts)
                         except (ValueError,TypeError):continue
                         if -43200<ts-time.time()<86400:active[slug]=ts
+                    for slug,starts in clocks.items():T60.observe(slug,starts,schedule=True)
                     jobs=active
                     if tick>=check_at:
                         started=started_broadcasts(page,base,time.time())
@@ -2010,6 +2043,7 @@ if __name__=="__main__":
         assert event(d)==d["issue"]["body"]
         d["issue"]["body"]+="?bad"
         assert not event(d)
+        subprocess.run([sys.executable, str(ROOT/"test_prestart.py")], check=True, timeout=30)
         test_watch_binding()
         from bs4 import BeautifulSoup
         sample='<div class="ts-match" data-ts-confirmed-live-until="x"><time datetime="2026-12-23T08:22:00+03:00"></time><a class="ts-link" href="/unit_test">Матч начался · Смотреть</a></div>'
@@ -2054,6 +2088,8 @@ if __name__=="__main__":
         threading.Thread(target=watch_ok,daemon=True).start()
         threading.Thread(target=cycle_monitor,daemon=True).start()
         threading.Thread(target=watch_announcements,daemon=True).start()
+        for _ in range(3):
+            threading.Thread(target=T60.worker,args=(sys.modules[__name__],),daemon=True).start()
         threading.Thread(target=watch_positions,daemon=True).start()
         threading.Thread(target=watch_inspection,daemon=True).start()
         threading.Thread(target=draws_relay_2027,daemon=True).start()
