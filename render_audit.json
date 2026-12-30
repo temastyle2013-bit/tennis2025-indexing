@@ -16247,7 +16247,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-29T21:39:43.573987+00:00",
+          "checked_at": "2026-12-30T05:45:17.872748+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -16274,9 +16274,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 11,
-          "followup_status": "scheduled",
-          "next_check": 1798609155
+          "attempts": 12,
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -16302,9 +16302,8 @@
           ]
         }
       ],
-      "checked_at": "2026-12-29T21:39:43Z",
-      "queue_status": "scheduled",
-      "next_check": 1798609155
+      "checked_at": "2026-12-30T05:45:18Z",
+      "queue_status": "closed"
     }
   },
   {
@@ -16448,7 +16447,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-29T21:39:25.275156+00:00",
+          "checked_at": "2026-12-30T05:44:58.307169+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -16475,9 +16474,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 11,
-          "followup_status": "scheduled",
-          "next_check": 1798609155
+          "attempts": 12,
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -16503,9 +16502,8 @@
           ]
         }
       ],
-      "checked_at": "2026-12-29T21:39:25Z",
-      "queue_status": "scheduled",
-      "next_check": 1798609155
+      "checked_at": "2026-12-30T05:44:58Z",
+      "queue_status": "closed"
     }
   },
   {
@@ -16549,7 +16547,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-29T21:39:34.773853+00:00",
+          "checked_at": "2026-12-30T05:45:07.981170+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -16557,8 +16555,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 0,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/milovanova_yamalapalli_2712",
@@ -16576,9 +16574,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 11,
-          "followup_status": "scheduled",
-          "next_check": 1798609155
+          "attempts": 12,
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -16604,9 +16602,8 @@
           ]
         }
       ],
-      "checked_at": "2026-12-29T21:39:35Z",
-      "queue_status": "scheduled",
-      "next_check": 1798609155
+      "checked_at": "2026-12-30T05:45:08Z",
+      "queue_status": "closed"
     }
   },
   {
@@ -16845,7 +16842,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-29T21:29:05.275067+00:00",
+          "checked_at": "2026-12-30T05:44:48.788687+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -16853,8 +16850,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 0,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/bu_zhang_rublev_bublik_2712",
@@ -16872,9 +16869,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 11,
-          "followup_status": "scheduled",
-          "next_check": 1798608506
+          "attempts": 12,
+          "followup_status": "review_required",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -16900,9 +16897,8 @@
           ]
         }
       ],
-      "checked_at": "2026-12-29T21:29:05Z",
-      "queue_status": "scheduled",
-      "next_check": 1798608506
+      "checked_at": "2026-12-30T05:44:49Z",
+      "queue_status": "closed"
     }
   },
   {
