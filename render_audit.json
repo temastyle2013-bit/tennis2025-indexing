@@ -18186,7 +18186,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-29T20:17:14.645857+00:00",
+          "checked_at": "2026-12-30T00:57:02.521694+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -18200,22 +18200,20 @@
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/musetti_djokovic_3012",
           "user_canonical": "https://tennis2025.ru/musetti_djokovic_3012",
-          "last_crawl": "2026-12-29T16:12:26Z",
+          "last_crawl": "2026-12-29T23:59:52Z",
           "indexing_state": "INDEXING_ALLOWED",
           "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
           "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ],
-          "attempts": 5,
-          "followup_status": "scheduled",
-          "next_check": 1798589815
+          "current_revision_status": "confirmed",
+          "pending_reasons": [],
+          "attempts": 6,
+          "followup_status": "revision_confirmed",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -18241,9 +18239,8 @@
           ]
         }
       ],
-      "checked_at": "2026-12-29T20:17:14Z",
-      "queue_status": "scheduled",
-      "next_check": 1798589815
+      "checked_at": "2026-12-30T00:57:02Z",
+      "queue_status": "closed"
     }
   },
   {
@@ -18293,7 +18290,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-29T20:17:04.974385+00:00",
+          "checked_at": "2026-12-30T00:56:48.984387+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -18301,28 +18298,26 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/alcaraz_zverev_3012",
           "user_canonical": "https://tennis2025.ru/alcaraz_zverev_3012",
-          "last_crawl": "2026-12-29T16:08:26Z",
+          "last_crawl": "2026-12-29T23:59:52Z",
           "indexing_state": "INDEXING_ALLOWED",
           "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
           "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ],
-          "attempts": 5,
-          "followup_status": "scheduled",
-          "next_check": 1798589815
+          "current_revision_status": "confirmed",
+          "pending_reasons": [],
+          "attempts": 6,
+          "followup_status": "revision_confirmed",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -18348,9 +18343,8 @@
           ]
         }
       ],
-      "checked_at": "2026-12-29T20:17:05Z",
-      "queue_status": "scheduled",
-      "next_check": 1798589815
+      "checked_at": "2026-12-30T00:56:50Z",
+      "queue_status": "closed"
     }
   }
 ]
