@@ -19059,5 +19059,47 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/hurkacz_kym_2027_0101",
+    "recorded_at": "2026-12-30T22:07:12Z",
+    "revision": {
+      "google": "upcoming:63304301c0904b343ebd1de10fdd7985bc1dee533469f246dce6c3d023203567",
+      "yandex": "upcoming:0c734670ab7e6b55af47da8c1b9646d24b371221eb2a2fa2743ceebfbac807c1"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
