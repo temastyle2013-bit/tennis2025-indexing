@@ -17883,7 +17883,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-30T05:05:34.685755+00:00",
+          "checked_at": "2026-12-30T13:10:58.021440+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -17897,22 +17897,20 @@
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/zverev_djokovic_2812",
           "user_canonical": "https://tennis2025.ru/zverev_djokovic_2812",
-          "last_crawl": "2026-12-28T19:07:25Z",
+          "last_crawl": "2026-12-30T05:26:10Z",
           "indexing_state": "INDEXING_ALLOWED",
           "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
           "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ],
-          "attempts": 9,
-          "followup_status": "scheduled",
-          "next_check": 1798635924
+          "current_revision_status": "confirmed",
+          "pending_reasons": [],
+          "attempts": 10,
+          "followup_status": "revision_confirmed",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -17938,9 +17936,8 @@
           ]
         }
       ],
-      "checked_at": "2026-12-30T05:05:34Z",
-      "queue_status": "scheduled",
-      "next_check": 1798635924
+      "checked_at": "2026-12-30T13:10:58Z",
+      "queue_status": "closed"
     }
   },
   {
