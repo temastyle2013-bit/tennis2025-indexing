@@ -4,6 +4,7 @@ from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from concurrent.futures import ThreadPoolExecutor
 
+from first_match_2027 import notify as match_notice
 ROOT = Path(__file__).resolve().parent
 REPO = "temastyle2013-bit/tennis2025-indexing"
 FILES = ["indexing_state.json","yandex_indexing_state.json","yandex_read_queue.json","render_audit.json"]
@@ -854,6 +855,7 @@ def rank_schedule(page):
         try:dt=RankTime.fromisoformat(clock['datetime'])
         except (TypeError,ValueError):continue
         if dt.tzinfo and now-86400<dt.timestamp()<now+7*86400:
+            match_notice(RANK_SITE+slug,dt)
             with RANK_LOCK:
                 if slug in RANK_SEEN:continue
                 RANK_SEEN[slug]=RankTime.now(RankZone.utc).isoformat()
@@ -1371,6 +1373,7 @@ class Handler(BaseHTTPRequestHandler):
             if not enabled():
                 print("INDEX_EVENT_V1 standby",flush=True)
                 return self.reply(503)
+            match_notice(url)
             accepted=threading.Event()
             def process():
                 try:
@@ -2046,6 +2049,7 @@ if __name__=="__main__":
         assert not provider_id('https://example.org/play/embed/'+key)
         print("Compiled both engines and tested event validation")
     else:
+        if enabled():match_notice(RANK_SITE+'fixture_only_2027_0101',test=True)
         threading.Thread(target=preflight,daemon=True).start()
         threading.Thread(target=watch_ok,daemon=True).start()
         threading.Thread(target=cycle_monitor,daemon=True).start()
