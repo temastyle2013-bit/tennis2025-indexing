@@ -110,9 +110,10 @@
     "https://tennis2025.ru/chwalinska_bencic_2027_0101": "upcoming:c5b8bfb52bbc01624b3a113115e1cbabcc0f5cc4c63035526c18ece397a45ff4",
     "https://tennis2025.ru/hurkacz_kym_2027_0101": "upcoming:63304301c0904b343ebd1de10fdd7985bc1dee533469f246dce6c3d023203567",
     "https://tennis2025.ru/poland_switzerland_mixed_2027_0101": "upcoming:196c0c3603b2bfdfab22e9e99f341ca096069e8dc43cef864f7732203395290f",
-    "https://tennis2025.ru/liutova_cabrera_2027_0101": "upcoming:95b093b690445f57d6a0bbbc4062db170c4e39d586cc32db7899366426ac9887"
+    "https://tennis2025.ru/liutova_cabrera_2027_0101": "upcoming:95b093b690445f57d6a0bbbc4062db170c4e39d586cc32db7899366426ac9887",
+    "https://tennis2025.ru/sasnovich_inglis_2027_0101": "upcoming:e00b6f3fb7715c90a3437aeec3d02f9530fdc253ba68358e9c652b4d4c6deb8e"
   },
-  "count": 1,
+  "count": 2,
   "day": "2026-12-31",
   "previous_ended": {
     "https://tennis2025.ru/demin_honda_1412": "ended:28effbb8d3a7423982f66e89a9e68759382bf822291672871f3bb8ed0e080ad3",

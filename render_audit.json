@@ -20714,5 +20714,47 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/sasnovich_inglis_2027_0101",
+    "recorded_at": "2026-12-31T08:09:37Z",
+    "revision": {
+      "google": "upcoming:e00b6f3fb7715c90a3437aeec3d02f9530fdc253ba68358e9c652b4d4c6deb8e",
+      "yandex": "upcoming:8ea42c3bfcf61ee396fb6e6d29cf682a62a8a6f60e07713425021070a045164d"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
