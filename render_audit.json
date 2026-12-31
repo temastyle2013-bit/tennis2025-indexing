@@ -20827,7 +20827,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T08:53:39.693618+00:00",
+          "checked_at": "2026-12-31T10:12:36.294367+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -20835,12 +20835,12 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/sasnovich_inglis_2027_0101",
-          "user_canonical": null,
+          "user_canonical": "https://tennis2025.ru/sasnovich_inglis_2027_0101",
           "last_crawl": "2026-12-31T07:04:00Z",
           "indexing_state": "INDEXING_ALLOWED",
           "fetch_state": "SUCCESSFUL",
@@ -20854,9 +20854,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798708105
+          "next_check": 1798713744
         },
         {
           "engine": "yandex",
@@ -20882,9 +20882,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T08:53:41Z",
+      "checked_at": "2026-12-31T10:12:38Z",
       "queue_status": "scheduled",
-      "next_check": 1798708105
+      "next_check": 1798713744
     }
   },
   {
@@ -21255,7 +21255,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T08:53:57.393751+00:00",
+          "checked_at": "2026-12-31T10:12:51.795427+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -21263,8 +21263,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/zakharova_begucrivoi_2027_0101",
@@ -21282,9 +21282,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798708105
+          "next_check": 1798713744
         },
         {
           "engine": "yandex",
@@ -21310,9 +21310,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T08:53:59Z",
+      "checked_at": "2026-12-31T10:12:52Z",
       "queue_status": "scheduled",
-      "next_check": 1798708105
+      "next_check": 1798713744
     }
   },
   {
@@ -21790,7 +21790,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T09:38:30.593557+00:00",
+          "checked_at": "2026-12-31T10:13:05.393418+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -21798,8 +21798,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/shevchenko_prizmic_2027_0101",
@@ -21817,9 +21817,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798711687
+          "next_check": 1798715544
         },
         {
           "engine": "yandex",
@@ -21845,9 +21845,9 @@
           "next_check": 1798717087
         }
       ],
-      "checked_at": "2026-12-31T09:38:32Z",
+      "checked_at": "2026-12-31T10:13:07Z",
       "queue_status": "scheduled",
-      "next_check": 1798711687
+      "next_check": 1798715544
     }
   },
   {
