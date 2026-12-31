@@ -20097,7 +20097,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T07:23:33.993474+00:00",
+          "checked_at": "2026-12-31T08:07:30.494295+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -20105,8 +20105,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/oliynykova_gadecki_2027_0101",
@@ -20125,9 +20125,9 @@
             "revision_unavailable",
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798702685
+          "next_check": 1798706236
         },
         {
           "engine": "yandex",
@@ -20153,9 +20153,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T07:23:35Z",
+      "checked_at": "2026-12-31T08:07:33Z",
       "queue_status": "scheduled",
-      "next_check": 1798702685
+      "next_check": 1798706236
     }
   },
   {
@@ -20200,7 +20200,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T07:34:21.496879+00:00",
+          "checked_at": "2026-12-31T08:07:50.092253+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -20228,9 +20228,9 @@
             "revision_unavailable",
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798703345
+          "next_check": 1798706236
         },
         {
           "engine": "yandex",
@@ -20256,9 +20256,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T07:34:22Z",
+      "checked_at": "2026-12-31T08:07:51Z",
       "queue_status": "scheduled",
-      "next_check": 1798703345
+      "next_check": 1798706236
     }
   },
   {
