@@ -20882,5 +20882,47 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/zakharova_begucrivoi_2027_0101",
+    "recorded_at": "2026-12-31T08:12:29Z",
+    "revision": {
+      "google": "upcoming:15c7a1d351c0079eda5491e37f36853f96c8795d551a7910193f34d18b328583",
+      "yandex": "upcoming:ac6552c9d604f2a0a052c8bec83ea72cf6f557520e6c5a3350ecf7fd702ecc8e"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
