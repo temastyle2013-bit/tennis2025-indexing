@@ -20934,7 +20934,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T15:01:42.339280+00:00",
+          "checked_at": "2026-12-31T19:11:29.939652+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -20961,9 +20961,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 5,
+          "attempts": 6,
           "followup_status": "scheduled",
-          "next_check": 1798743689
+          "next_check": 1798773060
         },
         {
           "engine": "yandex",
@@ -20989,9 +20989,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T15:01:44Z",
+      "checked_at": "2026-12-31T19:11:31Z",
       "queue_status": "scheduled",
-      "next_check": 1798743689
+      "next_check": 1798773060
     }
   },
   {
@@ -21041,7 +21041,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T14:50:49.239077+00:00",
+          "checked_at": "2026-12-31T19:11:16.242136+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -21049,8 +21049,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/kudermetova_sramkova_2027_0101",
@@ -21068,9 +21068,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 5,
+          "attempts": 6,
           "followup_status": "scheduled",
-          "next_check": 1798743005
+          "next_check": 1798773060
         },
         {
           "engine": "yandex",
@@ -21096,9 +21096,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T14:50:51Z",
+      "checked_at": "2026-12-31T19:11:18Z",
       "queue_status": "scheduled",
-      "next_check": 1798743005
+      "next_check": 1798773060
     }
   },
   {
@@ -21576,7 +21576,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T15:02:13.738394+00:00",
+          "checked_at": "2026-12-31T19:11:44.343154+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -21603,9 +21603,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 5,
+          "attempts": 6,
           "followup_status": "scheduled",
-          "next_check": 1798743689
+          "next_check": 1798773060
         },
         {
           "engine": "yandex",
@@ -21631,9 +21631,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T15:02:14Z",
+      "checked_at": "2026-12-31T19:11:46Z",
       "queue_status": "scheduled",
-      "next_check": 1798743689
+      "next_check": 1798773060
     }
   },
   {
