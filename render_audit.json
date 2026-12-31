@@ -19526,7 +19526,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-30T23:18:30.628455+00:00",
+          "checked_at": "2026-12-31T01:26:29.803122+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-31T00:46:38.000+03:00",
@@ -19542,15 +19542,15 @@
             "crawl_before_event",
             "canonical_unavailable"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "canonical_conflict_open": false,
           "followup_status": "scheduled",
-          "next_check": 1798679906
+          "next_check": 1798694778
         }
       ],
-      "checked_at": "2026-12-31T00:09:46Z",
+      "checked_at": "2026-12-31T01:26:30Z",
       "queue_status": "scheduled",
-      "next_check": 1798679906
+      "next_check": 1798682968
     }
   },
   {
@@ -19625,7 +19625,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-30T23:18:28.547952+00:00",
+          "checked_at": "2026-12-31T01:26:24.055122+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-30T21:49:25.000+03:00",
@@ -19641,15 +19641,15 @@
             "crawl_before_event",
             "canonical_unavailable"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "canonical_conflict_open": false,
           "followup_status": "scheduled",
-          "next_check": 1798679906
+          "next_check": 1798694778
         }
       ],
-      "checked_at": "2026-12-31T00:09:37Z",
+      "checked_at": "2026-12-31T01:26:24Z",
       "queue_status": "scheduled",
-      "next_check": 1798679906
+      "next_check": 1798682968
     }
   },
   {
