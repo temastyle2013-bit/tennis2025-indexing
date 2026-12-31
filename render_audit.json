@@ -21683,7 +21683,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T09:38:46.593244+00:00",
+          "checked_at": "2026-12-31T10:56:50.839491+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -21710,9 +21710,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798711687
+          "next_check": 1798718190
         },
         {
           "engine": "yandex",
@@ -21738,9 +21738,9 @@
           "next_check": 1798717087
         }
       ],
-      "checked_at": "2026-12-31T09:38:48Z",
+      "checked_at": "2026-12-31T10:56:53Z",
       "queue_status": "scheduled",
-      "next_check": 1798711687
+      "next_check": 1798717087
     }
   },
   {
@@ -21897,7 +21897,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T09:49:41.713908+00:00",
+          "checked_at": "2026-12-31T10:57:11.039350+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -21905,8 +21905,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/kazakhstan_croatia_mixed_2027_0101",
@@ -21924,9 +21924,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798712368
+          "next_check": 1798718190
         },
         {
           "engine": "yandex",
@@ -21952,9 +21952,9 @@
           "next_check": 1798717768
         }
       ],
-      "checked_at": "2026-12-31T09:49:41Z",
+      "checked_at": "2026-12-31T10:57:13Z",
       "queue_status": "scheduled",
-      "next_check": 1798712368
+      "next_check": 1798717768
     }
   },
   {
