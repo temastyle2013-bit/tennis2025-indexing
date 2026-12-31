@@ -22251,7 +22251,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-31T15:55:33.809378+00:00",
+          "checked_at": "2026-12-31T23:58:07.141078+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-31T04:50:24.000+03:00",
@@ -22267,15 +22267,15 @@
             "crawl_before_event",
             "canonical_unavailable"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "canonical_conflict_open": false,
           "followup_status": "scheduled",
-          "next_check": 1798761327
+          "next_check": 1798819079
         }
       ],
-      "checked_at": "2026-12-31T17:42:55Z",
+      "checked_at": "2026-12-31T23:58:07Z",
       "queue_status": "scheduled",
-      "next_check": 1798761327
+      "next_check": 1798767756
     }
   }
 ]
