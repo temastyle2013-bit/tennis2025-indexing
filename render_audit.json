@@ -19791,7 +19791,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T07:12:14.893945+00:00",
+          "checked_at": "2026-12-31T07:45:33.509460+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -19799,8 +19799,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/liutova_cabrera_2027_0101",
@@ -19818,9 +19818,9 @@
           "pending_reasons": [
             "revision_unavailable"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798702020
+          "next_check": 1798704905
         },
         {
           "engine": "yandex",
@@ -19846,9 +19846,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T07:12:15Z",
+      "checked_at": "2026-12-31T07:45:34Z",
       "queue_status": "scheduled",
-      "next_check": 1798702020
+      "next_check": 1798704905
     }
   },
   {
@@ -20399,7 +20399,73 @@
         }
       }
     ],
-    "discovery": "announcement_v1"
+    "discovery": "announcement_v1",
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-31T07:45:18.839596+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
+          "sitemap_count": 0,
+          "main_sitemap": false,
+          "referrer_count": 1,
+          "from_home": false,
+          "google_canonical": "https://tennis2025.ru/zhang_hunter_2027_0101",
+          "user_canonical": "https://tennis2025.ru/zhang_hunter_2027_0101",
+          "last_crawl": "2026-12-31T07:03:58Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "confirmed",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "revision_unavailable",
+            "crawl_before_event"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798704005
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-31T07:45:12.193777+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-31T10:06:58.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "search_confirmed_only",
+          "next_check": null,
+          "verification_gaps": [
+            "canonical_unavailable"
+          ]
+        }
+      ],
+      "checked_at": "2026-12-31T07:45:19Z",
+      "queue_status": "scheduled",
+      "next_check": 1798704005
+    }
   },
   {
     "url": "https://tennis2025.ru/timofeeva_kostovic_2027_0101",
@@ -20443,7 +20509,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T07:23:47.441257+00:00",
+          "checked_at": "2026-12-31T07:45:46.594316+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -20471,9 +20537,9 @@
             "revision_unavailable",
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798702685
+          "next_check": 1798704905
         },
         {
           "engine": "yandex",
@@ -20499,9 +20565,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T07:23:47Z",
+      "checked_at": "2026-12-31T07:45:48Z",
       "queue_status": "scheduled",
-      "next_check": 1798702685
+      "next_check": 1798704905
     }
   },
   {
