@@ -8,5 +8,10 @@
     "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/999999/OP.pdf",
     "checked": "2026-12-30T05:50:19.357075+00:00",
     "city": "TEST Brisbane"
+  },
+  "WTA-800-qs": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/QS.pdf",
+    "checked": "2026-12-31T06:15:04.434907+00:00",
+    "city": "BRISBANE"
   }
 }
