@@ -19893,7 +19893,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T07:12:27.393207+00:00",
+          "checked_at": "2026-12-31T07:56:19.270863+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -19901,8 +19901,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/sasnovich_inglis_2027_0101",
@@ -19920,9 +19920,9 @@
           "pending_reasons": [
             "revision_unavailable"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798702020
+          "next_check": 1798705567
         },
         {
           "engine": "yandex",
@@ -19948,9 +19948,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T07:12:28Z",
+      "checked_at": "2026-12-31T07:56:19Z",
       "queue_status": "scheduled",
-      "next_check": 1798702020
+      "next_check": 1798705567
     }
   },
   {
@@ -19995,7 +19995,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T07:23:21.993511+00:00",
+          "checked_at": "2026-12-31T07:56:29.997363+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -20003,8 +20003,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/zakharova_begucrivoi_2027_0101",
@@ -20022,9 +20022,9 @@
           "pending_reasons": [
             "revision_unavailable"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798702685
+          "next_check": 1798705567
         },
         {
           "engine": "yandex",
@@ -20050,9 +20050,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T07:23:22Z",
+      "checked_at": "2026-12-31T07:56:30Z",
       "queue_status": "scheduled",
-      "next_check": 1798702685
+      "next_check": 1798705567
     }
   },
   {
@@ -20303,7 +20303,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T07:34:34.996657+00:00",
+          "checked_at": "2026-12-31T07:56:40.387976+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -20331,9 +20331,9 @@
             "revision_unavailable",
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798703345
+          "next_check": 1798705567
         },
         {
           "engine": "yandex",
@@ -20359,9 +20359,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T07:34:36Z",
+      "checked_at": "2026-12-31T07:56:40Z",
       "queue_status": "scheduled",
-      "next_check": 1798703345
+      "next_check": 1798705567
     }
   },
   {
