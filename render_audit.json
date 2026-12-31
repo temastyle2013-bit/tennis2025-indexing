@@ -21362,7 +21362,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T11:53:18.039743+00:00",
+          "checked_at": "2026-12-31T13:00:32.839636+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -21370,8 +21370,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/timofeeva_kostovic_2027_0101",
@@ -21389,9 +21389,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798721586
+          "next_check": 1798729220
         },
         {
           "engine": "yandex",
@@ -21417,9 +21417,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T11:53:19Z",
+      "checked_at": "2026-12-31T13:00:34Z",
       "queue_status": "scheduled",
-      "next_check": 1798721586
+      "next_check": 1798729220
     }
   },
   {
@@ -21576,7 +21576,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T11:53:31.838627+00:00",
+          "checked_at": "2026-12-31T13:00:49.038801+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -21603,9 +21603,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798721586
+          "next_check": 1798729220
         },
         {
           "engine": "yandex",
@@ -21631,9 +21631,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T11:53:34Z",
+      "checked_at": "2026-12-31T13:00:49Z",
       "queue_status": "scheduled",
-      "next_check": 1798721586
+      "next_check": 1798729220
     }
   },
   {
