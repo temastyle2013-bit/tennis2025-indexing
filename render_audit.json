@@ -21362,7 +21362,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T10:46:33.975298+00:00",
+          "checked_at": "2026-12-31T11:53:18.039743+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -21370,8 +21370,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/timofeeva_kostovic_2027_0101",
@@ -21389,9 +21389,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798715778
+          "next_check": 1798721586
         },
         {
           "engine": "yandex",
@@ -21417,9 +21417,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T10:46:34Z",
+      "checked_at": "2026-12-31T11:53:19Z",
       "queue_status": "scheduled",
-      "next_check": 1798715778
+      "next_check": 1798721586
     }
   },
   {
@@ -21576,7 +21576,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T10:46:48.194272+00:00",
+          "checked_at": "2026-12-31T11:53:31.838627+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -21584,8 +21584,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/teichmann_kawa_2027_0101",
@@ -21603,9 +21603,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798715778
+          "next_check": 1798721586
         },
         {
           "engine": "yandex",
@@ -21631,9 +21631,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T10:46:50Z",
+      "checked_at": "2026-12-31T11:53:34Z",
       "queue_status": "scheduled",
-      "next_check": 1798715778
+      "next_check": 1798721586
     }
   },
   {
@@ -22251,7 +22251,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-31T09:50:07.995456+00:00",
+          "checked_at": "2026-12-31T11:53:40.140861+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-31T04:50:24.000+03:00",
@@ -22267,15 +22267,15 @@
             "crawl_before_event",
             "canonical_unavailable"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "canonical_conflict_open": false,
           "followup_status": "scheduled",
-          "next_check": 1798717768
+          "next_check": 1798732386
         }
       ],
-      "checked_at": "2026-12-31T11:31:28Z",
+      "checked_at": "2026-12-31T11:53:42Z",
       "queue_status": "scheduled",
-      "next_check": 1798717768
+      "next_check": 1798723843
     }
   }
 ]
