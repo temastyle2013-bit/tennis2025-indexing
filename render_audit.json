@@ -20934,7 +20934,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T10:35:15.192351+00:00",
+          "checked_at": "2026-12-31T11:42:13.638986+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -20961,9 +20961,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798715103
+          "next_check": 1798720920
         },
         {
           "engine": "yandex",
@@ -20989,9 +20989,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T10:35:16Z",
+      "checked_at": "2026-12-31T11:42:15Z",
       "queue_status": "scheduled",
-      "next_check": 1798715103
+      "next_check": 1798720920
     }
   },
   {
@@ -21790,7 +21790,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T10:13:05.393418+00:00",
+          "checked_at": "2026-12-31T11:42:31.139371+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -21798,8 +21798,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/shevchenko_prizmic_2027_0101",
@@ -21817,13 +21817,13 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798715544
+          "next_check": 1798724520
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-31T09:38:18.895035+00:00",
+          "checked_at": "2026-12-31T11:42:24.840064+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-31T04:38:58.000+03:00",
@@ -21839,15 +21839,15 @@
             "crawl_before_event",
             "canonical_unavailable"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "canonical_conflict_open": false,
           "followup_status": "scheduled",
-          "next_check": 1798717087
+          "next_check": 1798731720
         }
       ],
-      "checked_at": "2026-12-31T10:13:07Z",
+      "checked_at": "2026-12-31T11:42:33Z",
       "queue_status": "scheduled",
-      "next_check": 1798715544
+      "next_check": 1798724520
     }
   },
   {
