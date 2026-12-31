@@ -20720,7 +20720,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T08:42:53.664621+00:00",
+          "checked_at": "2026-12-31T10:01:41.093913+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -20747,9 +20747,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798707441
+          "next_check": 1798713067
         },
         {
           "engine": "yandex",
@@ -20775,9 +20775,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T08:42:53Z",
+      "checked_at": "2026-12-31T10:01:42Z",
       "queue_status": "scheduled",
-      "next_check": 1798707441
+      "next_check": 1798713067
     }
   },
   {
@@ -22111,7 +22111,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T08:42:36.311020+00:00",
+          "checked_at": "2026-12-31T10:01:23.093291+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -22138,13 +22138,13 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798707441
+          "next_check": 1798713067
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-31T08:42:31.393726+00:00",
+          "checked_at": "2026-12-31T10:01:16.895085+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-31T04:09:59.000+03:00",
@@ -22160,15 +22160,15 @@
             "crawl_before_event",
             "canonical_unavailable"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "canonical_conflict_open": false,
           "followup_status": "scheduled",
-          "next_check": 1798710141
+          "next_check": 1798718467
         }
       ],
-      "checked_at": "2026-12-31T08:42:36Z",
+      "checked_at": "2026-12-31T10:01:24Z",
       "queue_status": "scheduled",
-      "next_check": 1798707441
+      "next_check": 1798713067
     }
   },
   {
