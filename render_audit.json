@@ -20193,7 +20193,73 @@
         }
       }
     ],
-    "discovery": "announcement_v1"
+    "discovery": "announcement_v1",
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-31T07:34:21.496879+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
+          "sitemap_count": 0,
+          "main_sitemap": false,
+          "referrer_count": 1,
+          "from_home": false,
+          "google_canonical": "https://tennis2025.ru/kudermetova_sramkova_2027_0101",
+          "user_canonical": "https://tennis2025.ru/kudermetova_sramkova_2027_0101",
+          "last_crawl": "2026-12-31T07:03:58Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "confirmed",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "revision_unavailable",
+            "crawl_before_event"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798703345
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-31T07:34:14.303913+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-31T10:05:38.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "search_confirmed_only",
+          "next_check": null,
+          "verification_gaps": [
+            "canonical_unavailable"
+          ]
+        }
+      ],
+      "checked_at": "2026-12-31T07:34:22Z",
+      "queue_status": "scheduled",
+      "next_check": 1798703345
+    }
   },
   {
     "url": "https://tennis2025.ru/sobolieva_nohaakugue_2027_0101",
@@ -20230,7 +20296,73 @@
         }
       }
     ],
-    "discovery": "announcement_v1"
+    "discovery": "announcement_v1",
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2026-12-31T07:34:34.996657+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
+          "sitemap_count": 0,
+          "main_sitemap": false,
+          "referrer_count": 1,
+          "from_home": false,
+          "google_canonical": "https://tennis2025.ru/sobolieva_nohaakugue_2027_0101",
+          "user_canonical": "https://tennis2025.ru/sobolieva_nohaakugue_2027_0101",
+          "last_crawl": "2026-12-31T07:03:57Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "confirmed",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "revision_unavailable",
+            "crawl_before_event"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798703345
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2026-12-31T07:34:28.796183+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-31T10:06:24.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "search_confirmed_only",
+          "next_check": null,
+          "verification_gaps": [
+            "canonical_unavailable"
+          ]
+        }
+      ],
+      "checked_at": "2026-12-31T07:34:36Z",
+      "queue_status": "scheduled",
+      "next_check": 1798703345
+    }
   },
   {
     "url": "https://tennis2025.ru/zhang_hunter_2027_0101",
@@ -20414,7 +20546,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T07:12:45.392426+00:00",
+          "checked_at": "2026-12-31T07:34:46.165796+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -20424,7 +20556,7 @@
           "robots_state": "ALLOWED",
           "sitemap_count": 0,
           "main_sitemap": false,
-          "referrer_count": 0,
+          "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/teichmann_kawa_2027_0101",
           "user_canonical": "https://tennis2025.ru/teichmann_kawa_2027_0101",
@@ -20442,9 +20574,9 @@
             "revision_unavailable",
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798702020
+          "next_check": 1798704245
         },
         {
           "engine": "yandex",
@@ -20470,9 +20602,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T07:12:46Z",
+      "checked_at": "2026-12-31T07:34:47Z",
       "queue_status": "scheduled",
-      "next_check": 1798702020
+      "next_check": 1798704245
     }
   }
 ]
