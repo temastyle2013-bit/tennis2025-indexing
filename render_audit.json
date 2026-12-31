@@ -21897,7 +21897,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T10:57:11.039350+00:00",
+          "checked_at": "2026-12-31T12:15:44.840281+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -21905,8 +21905,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/kazakhstan_croatia_mixed_2027_0101",
@@ -21924,13 +21924,13 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798718190
+          "next_check": 1798726528
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-31T09:49:35.298552+00:00",
+          "checked_at": "2026-12-31T12:15:38.238471+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-31T04:28:57.000+03:00",
@@ -21946,15 +21946,15 @@
             "crawl_before_event",
             "canonical_unavailable"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "canonical_conflict_open": false,
           "followup_status": "scheduled",
-          "next_check": 1798717768
+          "next_check": 1798733728
         }
       ],
-      "checked_at": "2026-12-31T10:57:13Z",
+      "checked_at": "2026-12-31T12:15:45Z",
       "queue_status": "scheduled",
-      "next_check": 1798717768
+      "next_check": 1798726528
     }
   },
   {
@@ -22004,7 +22004,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T11:08:19.739553+00:00",
+          "checked_at": "2026-12-31T12:16:00.938228+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -22031,13 +22031,13 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798718886
+          "next_check": 1798726528
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-31T09:49:49.795073+00:00",
+          "checked_at": "2026-12-31T12:15:54.339555+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-31T04:05:08.000+03:00",
@@ -22053,15 +22053,15 @@
             "crawl_before_event",
             "canonical_unavailable"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "canonical_conflict_open": false,
           "followup_status": "scheduled",
-          "next_check": 1798717768
+          "next_check": 1798733728
         }
       ],
-      "checked_at": "2026-12-31T11:08:21Z",
+      "checked_at": "2026-12-31T12:16:02Z",
       "queue_status": "scheduled",
-      "next_check": 1798717768
+      "next_check": 1798726528
     }
   },
   {
