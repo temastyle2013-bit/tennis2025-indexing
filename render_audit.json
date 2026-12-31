@@ -21362,7 +21362,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T09:27:09.492720+00:00",
+          "checked_at": "2026-12-31T10:46:33.975298+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -21389,9 +21389,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798710116
+          "next_check": 1798715778
         },
         {
           "engine": "yandex",
@@ -21417,9 +21417,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T09:27:10Z",
+      "checked_at": "2026-12-31T10:46:34Z",
       "queue_status": "scheduled",
-      "next_check": 1798710116
+      "next_check": 1798715778
     }
   },
   {
@@ -21576,7 +21576,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T09:27:26.395803+00:00",
+          "checked_at": "2026-12-31T10:46:48.194272+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -21584,8 +21584,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/teichmann_kawa_2027_0101",
@@ -21603,9 +21603,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798710116
+          "next_check": 1798715778
         },
         {
           "engine": "yandex",
@@ -21631,9 +21631,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T09:27:28Z",
+      "checked_at": "2026-12-31T10:46:50Z",
       "queue_status": "scheduled",
-      "next_check": 1798710116
+      "next_check": 1798715778
     }
   },
   {
