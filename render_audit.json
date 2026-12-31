@@ -20966,5 +20966,47 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/zhang_hunter_2027_0101",
+    "recorded_at": "2026-12-31T08:13:55Z",
+    "revision": {
+      "google": "upcoming:5a128aa1ab68868da5fcff2806062b8ff57029cfa3312b7a09f6bc2b8c236e26",
+      "yandex": "upcoming:d58d0ba319910b6abd83592f1445595f29ec20297e5a6966c67ece584422877c"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
