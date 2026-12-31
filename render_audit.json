@@ -20924,5 +20924,47 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/timofeeva_kostovic_2027_0101",
+    "recorded_at": "2026-12-31T08:13:11Z",
+    "revision": {
+      "google": "upcoming:5b4b11c675c27c37f4d820a04a72cb4d7943c4fedd087b149a493eae91d1285e",
+      "yandex": "upcoming:52304ca66846562912b11b47c111a5432df5eff6fbc2172f317f89ff9388075d"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
