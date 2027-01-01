@@ -27885,5 +27885,42 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/parry_raducanu_2027_0201",
+    "recorded_at": "2027-01-01T08:01:51Z",
+    "revision": {
+      "google": null,
+      "yandex": "7e9aa192b5b2d16083998cfba5a31448eaa4e30e0616e8dba7d7bd10581d9dd0"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ],
+    "discovery": "announcement_v1"
   }
 ]
