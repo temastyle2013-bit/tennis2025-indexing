@@ -243,7 +243,7 @@
   "accepted-ended:yandex:https://tennis2025.ru/alcaraz_zverev_3012:ended:99c941bf57a2e62762d5db000587e7fb180abe759c8295e35a6fd7f1ff189a0a": "ended:99c941bf57a2e62762d5db000587e7fb180abe759c8295e35a6fd7f1ff189a0a",
   "accepted-ended:yandex:https://tennis2025.ru/musetti_djokovic_3012:ended:f35b54fbc906b4c756fb81e568e2bfcc88e7f6151be82abc7705b10883a41d84": "ended:f35b54fbc906b4c756fb81e568e2bfcc88e7f6151be82abc7705b10883a41d84",
   "https://tennis2025.ru/shevchenko_prizmic_2027_0101": "ended:0d73bf40cb506d38a9887c89f6979e4caee1b408166354668af7333921066326",
-  "https://tennis2025.ru/putintseva_vekic_2027_0101": "1e366b07e4ac0af1a3c108ae7e4f138a85d204f992f70d2e9b57fa73f03e92d9",
+  "https://tennis2025.ru/putintseva_vekic_2027_0101": "ended:011d41487ee17add24a53be78f2df6b86d3511c3f1e0cfe7fbe8c588bb6b44ea",
   "https://tennis2025.ru/kazakhstan_croatia_mixed_2027_0101": "9379104ee4c7f539b695aadbd26ae1b362179e732b3830b7187cea40cc0c4721",
   "https://tennis2025.ru/chwalinska_bencic_2027_0101": "upcoming:4c9a74ff14f26ed86b5c5eb07ea927627cf7368d2b14f18c97a5adc7598fdfee",
   "https://tennis2025.ru/hurkacz_kym_2027_0101": "upcoming:43515281d2c1f55d70283e613754a8dbf9ead0616b3554461706a28324799ce8",
@@ -279,5 +279,6 @@
   "accepted-ended:yandex:https://tennis2025.ru/zhang_hunter_2027_0101:ended:3bc575609ea09cbbc8112db146594c3e9d3e138e531953576dfe240e1ab50c75": "ended:3bc575609ea09cbbc8112db146594c3e9d3e138e531953576dfe240e1ab50c75",
   "accepted-ended:yandex:https://tennis2025.ru/teichmann_kawa_2027_0101:ended:8cda52bc829e75d85df9dbf774fece311c9ac05b4ebd41a75b4dad8787566f72": "ended:8cda52bc829e75d85df9dbf774fece311c9ac05b4ebd41a75b4dad8787566f72",
   "accepted-ended:yandex:https://tennis2025.ru/teichmann_kawa_2027_0101:ended:db9f2cfe98b753724a2246597e50981246bd94c967a3967fa9dda4df2ab4ffb4": "ended:db9f2cfe98b753724a2246597e50981246bd94c967a3967fa9dda4df2ab4ffb4",
-  "accepted-ended:yandex:https://tennis2025.ru/teichmann_kawa_2027_0101:ended:40ac923febeedb3b33304e7524e428f94ae9a4ffb77796b038f8b904f6e0e72f": "ended:40ac923febeedb3b33304e7524e428f94ae9a4ffb77796b038f8b904f6e0e72f"
+  "accepted-ended:yandex:https://tennis2025.ru/teichmann_kawa_2027_0101:ended:40ac923febeedb3b33304e7524e428f94ae9a4ffb77796b038f8b904f6e0e72f": "ended:40ac923febeedb3b33304e7524e428f94ae9a4ffb77796b038f8b904f6e0e72f",
+  "accepted-ended:yandex:https://tennis2025.ru/putintseva_vekic_2027_0101:ended:011d41487ee17add24a53be78f2df6b86d3511c3f1e0cfe7fbe8c588bb6b44ea": "ended:011d41487ee17add24a53be78f2df6b86d3511c3f1e0cfe7fbe8c588bb6b44ea"
 }
