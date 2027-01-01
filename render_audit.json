@@ -1,100 +1,6 @@
 [
   {
     "url": "https://tennis2025.ru/sharipov_trotter_1912",
-    "recorded_at": "2026-12-19T06:49:59Z",
-    "engines": [
-      {
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "unavailable",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-19T06:49:59.671815+00:00",
-          "http": 403,
-          "search_index": "unavailable",
-          "reason": "unknown"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T06:49:57.770091+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T01:10:41.000+03:00"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "checked_at": "2026-12-19T09:28:15Z",
-      "next_check": 1797676087,
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-19T09:28:14.537282+00:00",
-          "http": 403,
-          "search_index": "unavailable",
-          "reason": "unknown",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending"
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T09:28:14.436746+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T01:10:41.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending"
-        }
-      ]
-    },
-    "owner_console_observation": {
-      "date": "2026-12-19",
-      "mode": "read_only",
-      "google": {
-        "source": "Google Search Console URL inspection",
-        "search_index": "confirmed",
-        "canonical_matches": true,
-        "last_crawl_display": "19.12.2026 03:25:47",
-        "timezone": "not_shown",
-        "fresh_revision": "pending",
-        "video_index": "not_indexed",
-        "sitemap_reference": "not_reported"
-      },
-      "yandex": {
-        "source": "Yandex Webmaster Search pages",
-        "search_index": "confirmed",
-        "search_update_display": "19.12.2026 09:20",
-        "last_visit_display": "19.12.2026",
-        "canonical_status": "processing",
-        "fresh_revision": "pending"
-      }
-    }
-  },
-  {
-    "url": "https://tennis2025.ru/sharipov_trotter_1912",
     "recorded_at": "2026-12-19T09:33:22.000Z",
     "publication_epoch": 1797672802,
     "engines": [],
@@ -37693,6 +37599,42 @@
     "revision": {
       "google": "upcoming:3713325a264c37c5f2731b0a75de9413503416e5de69f7ba11cab2af63fe516c",
       "yandex": "upcoming:4737ed201bdaf7315f689dc7386bc99498f96365002da33aaf8b0491e17399d3"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/fils_fery_2027_0201",
+    "recorded_at": "2027-01-01T22:16:36Z",
+    "revision": {
+      "google": "upcoming:c6991082d20b28509e086defe7ab514fd944de9d174a872c4b35474b10ef35bc",
+      "yandex": "upcoming:4c8f90ae9058986116b2370d0e1ed45b3e458783a9494527977f4bf471aab839"
     },
     "engines": [
       {
