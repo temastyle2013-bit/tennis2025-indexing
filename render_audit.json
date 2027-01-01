@@ -26427,5 +26427,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/putintseva_vekic_2027_0101",
+    "recorded_at": "2027-01-01T05:20:31Z",
+    "revision": {
+      "google": "b527ff4fdf19a937ac291d42537da3f4b43df7c1b11a00ca4e52e69ed50f55e7",
+      "yandex": "1e366b07e4ac0af1a3c108ae7e4f138a85d204f992f70d2e9b57fa73f03e92d9"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
