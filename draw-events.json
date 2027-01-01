@@ -28,5 +28,10 @@
     "url": "https://www.protennislive.com/posting/2027/339/op.pdf",
     "checked": "2027-01-01T00:45:00.496260+00:00",
     "city": "BRISBANE"
+  },
+  "WTA-800-mds": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/MDS.pdf",
+    "checked": "2027-01-01T01:30:07.405148+00:00",
+    "city": "BRISBANE"
   }
 }
