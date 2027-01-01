@@ -27017,7 +27017,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T07:02:51.744890+00:00",
+          "checked_at": "2027-01-01T11:45:38.806486+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -27044,9 +27044,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798790532
+          "next_check": 1798811125
         },
         {
           "engine": "yandex",
@@ -27072,9 +27072,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T07:02:52Z",
+      "checked_at": "2027-01-01T11:45:39Z",
       "queue_status": "scheduled",
-      "next_check": 1798790532
+      "next_check": 1798811125
     }
   },
   {
@@ -27547,7 +27547,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T07:35:35.118641+00:00",
+          "checked_at": "2027-01-01T11:45:53.302139+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -27555,8 +27555,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/putintseva_vekic_2027_0101",
@@ -27574,9 +27574,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798790693
+          "next_check": 1798807525
         },
         {
           "engine": "yandex",
@@ -27602,9 +27602,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T07:35:35Z",
+      "checked_at": "2027-01-01T11:45:54Z",
       "queue_status": "scheduled",
-      "next_check": 1798790693
+      "next_check": 1798807525
     }
   },
   {
@@ -31693,7 +31693,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T09:51:19.118293+00:00",
+          "checked_at": "2027-01-01T11:46:08.400041+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -31720,13 +31720,13 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798797963
+          "next_check": 1798805725
         },
         {
           "engine": "yandex",
-          "checked_at": "2027-01-01T09:51:12.017268+00:00",
+          "checked_at": "2027-01-01T11:46:02.587914+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2027-01-01T12:09:16.000+03:00",
@@ -31742,15 +31742,15 @@
             "crawl_before_event",
             "canonical_unavailable"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "canonical_conflict_open": false,
           "followup_status": "scheduled",
-          "next_check": 1798800663
+          "next_check": 1798811125
         }
       ],
-      "checked_at": "2027-01-01T09:51:19Z",
+      "checked_at": "2027-01-01T11:46:10Z",
       "queue_status": "scheduled",
-      "next_check": 1798797963
+      "next_check": 1798805725
     }
   },
   {
