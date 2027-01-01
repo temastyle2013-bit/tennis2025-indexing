@@ -33220,5 +33220,47 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/virtanen_gojo_2027_0201",
+    "recorded_at": "2027-01-01T12:49:41Z",
+    "revision": {
+      "google": "upcoming:d2e39b62cb1872d3748e01208b65da036b03e7755ec8e80437f0e80a3a4ac92c",
+      "yandex": "upcoming:091b0e8d272f6fa420c4e2dc88840058002fa77a383a277de1e9dd8ab8ef6fe1"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
