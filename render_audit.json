@@ -24683,5 +24683,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/liutova_cabrera_2027_0101",
+    "recorded_at": "2027-01-01T04:26:45Z",
+    "revision": {
+      "google": "ended:286f63f33ae4a623f19c8cb8880dcaf151ad6b2f793cefe4964ec5d599399dc9",
+      "yandex": "ended:f3cc21efe1a8a4f0db9d280e2bf9072b504796e70ada53b837d11996f2bbe929"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
