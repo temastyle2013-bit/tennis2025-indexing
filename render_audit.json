@@ -37686,5 +37686,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/sasnovich_cabrera_2027_0201",
+    "recorded_at": "2027-01-01T22:15:48Z",
+    "revision": {
+      "google": "upcoming:3713325a264c37c5f2731b0a75de9413503416e5de69f7ba11cab2af63fe516c",
+      "yandex": "upcoming:4737ed201bdaf7315f689dc7386bc99498f96365002da33aaf8b0491e17399d3"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
