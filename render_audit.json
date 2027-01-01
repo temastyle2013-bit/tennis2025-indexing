@@ -26463,7 +26463,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T07:35:14.008538+00:00",
+          "checked_at": "2027-01-01T12:19:22.901415+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -26471,8 +26471,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/zhang_hunter_2027_0101",
@@ -26490,9 +26490,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798790693
+          "next_check": 1798809549
         },
         {
           "engine": "yandex",
@@ -26518,9 +26518,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T07:35:14Z",
+      "checked_at": "2027-01-01T12:19:23Z",
       "queue_status": "scheduled",
-      "next_check": 1798790693
+      "next_check": 1798809549
     }
   },
   {
@@ -27755,7 +27755,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T07:35:23.745328+00:00",
+          "checked_at": "2027-01-01T12:19:37.102331+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -27763,8 +27763,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/timofeeva_kostovic_2027_0101",
@@ -27782,9 +27782,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798790693
+          "next_check": 1798809549
         },
         {
           "engine": "yandex",
@@ -27810,9 +27810,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T07:35:25Z",
+      "checked_at": "2027-01-01T12:19:38Z",
       "queue_status": "scheduled",
-      "next_check": 1798790693
+      "next_check": 1798809549
     }
   },
   {
@@ -32045,7 +32045,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T11:57:02.700461+00:00",
+          "checked_at": "2027-01-01T12:19:51.822454+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -32072,9 +32072,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798805507
+          "next_check": 1798807749
         },
         {
           "engine": "yandex",
@@ -32100,9 +32100,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T11:57:04Z",
+      "checked_at": "2027-01-01T12:19:52Z",
       "queue_status": "scheduled",
-      "next_check": 1798805507
+      "next_check": 1798807749
     }
   },
   {
