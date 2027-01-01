@@ -30050,5 +30050,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/bu_hewitt_2027_0201",
+    "recorded_at": "2027-01-01T09:23:56Z",
+    "revision": {
+      "google": null,
+      "yandex": "105ac8a651e3ae842e6fc43ea89a3929e652a36239387436eaff7e37b2ad2281"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
