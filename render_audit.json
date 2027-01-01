@@ -19624,7 +19624,7 @@
         },
         {
           "engine": "yandex",
-          "checked_at": "2026-12-31T13:32:40.139186+00:00",
+          "checked_at": "2027-01-01T06:29:26.146860+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2026-12-30T21:49:25.000+03:00",
@@ -19640,15 +19640,15 @@
             "crawl_before_event",
             "canonical_unavailable"
           ],
-          "attempts": 5,
+          "attempts": 6,
           "canonical_conflict_open": false,
           "followup_status": "scheduled",
-          "next_check": 1798781553
+          "next_check": 1798871348
         }
       ],
-      "checked_at": "2026-12-31T22:32:55Z",
+      "checked_at": "2027-01-01T06:29:26Z",
       "queue_status": "scheduled",
-      "next_check": 1798781553
+      "next_check": 1798785159
     }
   },
   {
@@ -26917,7 +26917,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T05:34:31.046182+00:00",
+          "checked_at": "2027-01-01T06:29:50.710055+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -26925,8 +26925,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/hurkacz_kym_2027_0101",
@@ -26944,9 +26944,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798782555
+          "next_check": 1798786748
         },
         {
           "engine": "yandex",
@@ -26972,9 +26972,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T05:34:32Z",
+      "checked_at": "2027-01-01T06:29:50Z",
       "queue_status": "scheduled",
-      "next_check": 1798782555
+      "next_check": 1798786748
     }
   },
   {
@@ -27119,7 +27119,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T05:56:45.044982+00:00",
+          "checked_at": "2027-01-01T06:29:37.645296+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -27146,37 +27146,37 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798784769
+          "next_check": 1798788548
         },
         {
           "engine": "yandex",
-          "checked_at": "2027-01-01T05:23:18.646181+00:00",
+          "checked_at": "2027-01-01T06:29:30.655709+00:00",
           "http": 200,
           "search_index": "confirmed",
-          "last_crawl": "2027-01-01T07:33:56.000+03:00",
+          "last_crawl": "2027-01-01T08:27:27.000+03:00",
           "exact_url_in_search": true,
           "source": "in_search_samples",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
           "canonical_status": "unavailable",
           "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event",
-            "canonical_unavailable"
-          ],
-          "attempts": 1,
+          "pending_reasons": [],
+          "attempts": 2,
           "canonical_conflict_open": false,
-          "followup_status": "scheduled",
-          "next_check": 1798784585
+          "followup_status": "search_confirmed_only",
+          "next_check": null,
+          "verification_gaps": [
+            "canonical_unavailable"
+          ]
         }
       ],
-      "checked_at": "2027-01-01T05:56:45Z",
+      "checked_at": "2027-01-01T06:29:38Z",
       "queue_status": "scheduled",
-      "next_check": 1798784585
+      "next_check": 1798788548
     }
   },
   {
@@ -27392,6 +27392,71 @@
           "search_index": "not_checked"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2027-01-01T06:29:23.028086+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
+          "sitemap_count": 0,
+          "main_sitemap": false,
+          "referrer_count": 1,
+          "from_home": false,
+          "google_canonical": "https://tennis2025.ru/teichmann_kawa_2027_0101",
+          "user_canonical": "https://tennis2025.ru/teichmann_kawa_2027_0101",
+          "last_crawl": "2026-12-31T07:04:01Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "confirmed",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_before_event"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798785848
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2027-01-01T06:29:15.848299+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2027-01-01T09:22:36.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "search_confirmed_only",
+          "next_check": null,
+          "verification_gaps": [
+            "canonical_unavailable"
+          ]
+        }
+      ],
+      "checked_at": "2027-01-01T06:29:23Z",
+      "queue_status": "scheduled",
+      "next_check": 1798785848
+    }
   }
 ]
