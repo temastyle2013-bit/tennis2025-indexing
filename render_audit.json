@@ -1,49 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/alexandrova_zheng_1912",
-    "recorded_at": "2026-12-19T13:49:27Z",
-    "revision": {
-      "google": "upcoming:2196be591cb64cde4a809ac0ec02d1463f0c75baa23a5c1821d48bd55adb9d9f",
-      "yandex": "upcoming:7e2abeded33976126d52acf87e76240caa0c6f7412b6a9b6caea08f564215e43"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "unavailable",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-19T13:49:27.510143+00:00",
-          "http": 403,
-          "search_index": "unavailable",
-          "reason": "unknown"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T13:49:27.679390+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T02:29:58.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ]
-  },
-  {
     "url": "https://tennis2025.ru/wawrinka_geneva_1912",
     "recorded_at": "2026-12-19T13:49:55Z",
     "revision": {
@@ -36718,6 +36674,48 @@
         "indexnow_http": [],
         "exit_code": 0,
         "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/parry_raducanu_2027_0201",
+    "recorded_at": "2027-01-01T22:32:46Z",
+    "revision": {
+      "google": "upcoming:c8650ae88ff712e909ee2320f917e7dbcc3b7af41fcdd3dfa6d68989fda25a4a",
+      "yandex": "upcoming:8ee316c94399080a8402e779a5ec0ed142597dceb40a0c0fc15ef5cdf8c62600"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
         "search_index": "not_checked",
         "inspection": {
           "engine": "google",
