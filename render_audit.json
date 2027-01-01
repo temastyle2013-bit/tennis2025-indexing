@@ -33178,5 +33178,47 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/fearnley_muller_2027_0201",
+    "recorded_at": "2027-01-01T12:48:21Z",
+    "revision": {
+      "google": "upcoming:0e2d8aa05477e3bff8bcfa560e194bf7a9cf30967b5c84418c14a6de2c9a83ea",
+      "yandex": "upcoming:14f0811c207f68f39ef2df4aabbec87332acc57c1ab479325b96c2d14c1c80b2"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
