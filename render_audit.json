@@ -26364,7 +26364,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T06:07:19.124750+00:00",
+          "checked_at": "2027-01-01T07:35:04.185451+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -26372,8 +26372,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/sobolieva_nohaakugue_2027_0101",
@@ -26391,9 +26391,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798784524
+          "next_check": 1798790693
         },
         {
           "engine": "yandex",
@@ -26419,9 +26419,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T06:07:19Z",
+      "checked_at": "2027-01-01T07:35:04Z",
       "queue_status": "scheduled",
-      "next_check": 1798784524
+      "next_check": 1798790693
     }
   },
   {
@@ -26465,7 +26465,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T06:07:32.445887+00:00",
+          "checked_at": "2027-01-01T07:35:14.008538+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -26492,9 +26492,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798784524
+          "next_check": 1798790693
         },
         {
           "engine": "yandex",
@@ -26520,9 +26520,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T06:07:32Z",
+      "checked_at": "2027-01-01T07:35:14Z",
       "queue_status": "scheduled",
-      "next_check": 1798784524
+      "next_check": 1798790693
     }
   },
   {
@@ -27549,7 +27549,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T07:02:26.518349+00:00",
+          "checked_at": "2027-01-01T07:35:35.118641+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -27562,7 +27562,7 @@
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/putintseva_vekic_2027_0101",
-          "user_canonical": null,
+          "user_canonical": "https://tennis2025.ru/putintseva_vekic_2027_0101",
           "last_crawl": "2026-12-30T22:26:54Z",
           "indexing_state": "INDEXING_ALLOWED",
           "fetch_state": "SUCCESSFUL",
@@ -27576,9 +27576,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798787832
+          "next_check": 1798790693
         },
         {
           "engine": "yandex",
@@ -27604,9 +27604,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T07:02:26Z",
+      "checked_at": "2027-01-01T07:35:35Z",
       "queue_status": "scheduled",
-      "next_check": 1798787832
+      "next_check": 1798790693
     }
   },
   {
@@ -27757,7 +27757,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T07:13:20.546243+00:00",
+          "checked_at": "2027-01-01T07:35:23.745328+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -27765,8 +27765,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/timofeeva_kostovic_2027_0101",
@@ -27784,9 +27784,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798788489
+          "next_check": 1798790693
         },
         {
           "engine": "yandex",
@@ -27812,9 +27812,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T07:13:22Z",
+      "checked_at": "2027-01-01T07:35:25Z",
       "queue_status": "scheduled",
-      "next_check": 1798788489
+      "next_check": 1798790693
     }
   }
 ]
