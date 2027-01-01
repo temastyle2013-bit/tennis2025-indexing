@@ -1,81 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/gulin_travaglia_1912",
-    "recorded_at": "2026-12-19T13:49:04Z",
-    "revision": {
-      "google": "upcoming:dae1ca459df366bc3e966a36c8ac6a04f9f100ecfe6a1438265c625b03a99ae6",
-      "yandex": "upcoming:a2276f42bcb93e5495895a4ba77e507a0d08cbd0464775fb6737aa7637be64cd"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "unavailable",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-19T13:49:04.531232+00:00",
-          "http": 403,
-          "search_index": "unavailable",
-          "reason": "unknown"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T13:49:04.708722+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T02:24:50.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "checked_at": "2026-12-19T13:57:22Z",
-      "next_check": 1797692225,
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-19T13:57:22.440962+00:00",
-          "http": 403,
-          "search_index": "unavailable",
-          "reason": "unknown",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending"
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T13:57:22.240232+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T02:24:50.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending"
-        }
-      ]
-    }
-  },
-  {
     "url": "https://tennis2025.ru/alexandrova_zheng_1912",
     "recorded_at": "2026-12-19T13:49:27Z",
     "revision": {
@@ -36750,6 +36674,42 @@
     "revision": {
       "google": "upcoming:a38aa9d5354a951f3222b6a7b51bc802fedeca6a2f7fc81b4e64ecd73a368815",
       "yandex": "upcoming:26ebd9313f15bb0d26c920046716c78d177dc163badb16d4086ffb95128484b1"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/france_greatbritain_mixed_2027_0201",
+    "recorded_at": "2027-01-01T22:31:48Z",
+    "revision": {
+      "google": "upcoming:e7ade7bd266b64b46c592a8d19796310fd3874f927c3f01214f04c930def824f",
+      "yandex": "upcoming:2087571043c537ecd493d346eed787f917ed1ca17ebbe3dd6f7f509a020df322"
     },
     "engines": [
       {
