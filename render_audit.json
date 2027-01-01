@@ -33605,5 +33605,40 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/italy_denmark_mixed_2027_0201",
+    "recorded_at": "2027-01-01T12:57:47Z",
+    "revision": {
+      "google": "upcoming:452183c017ffd55adef99fe7b0caa8c5898505d9350c561b5e6ddb021eff6bbb",
+      "yandex": "upcoming:12915f0ff62be3b4a307dc89055b30cec9db8ae667c6f53300da98564e3a68ad"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "check_edition": true,
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
