@@ -1621,6 +1621,62 @@ def test_watch_binding():
     print('OKWATCH binding tests passed',flush=True)
 
 OK_FEED={}
+# Only the timestamp survives restart. A fresh positive player check is
+# still required for every item returned by the public feed.
+_FIRST_LOCK=threading.Lock()
+_FIRST_PENDING={k+'|'+v[0]:v[1] for k,v in {"liutova_cabrera_2027_0101":["17644375318221",1798761923],"sasnovich_inglis_2027_0101":["17644258401997",1798762457],"zakharova_begucrivoi_2027_0101":["17644439150285",1798762482]}.items()}
+_FIRST_SAVED={}
+_FIRST_RETRY=0
+
+def save_first_live(changes):
+    ref='refs/heads/render-live-clock-v1'
+    with tempfile.TemporaryDirectory() as tmp:
+        ask=Path(tmp)/'ask'
+        ask.write_text('#!/bin/sh\necho "$INDEXING_GIT_TOKEN"\n')
+        ask.chmod(0o700)
+        env=dict(PATH=ENV['PATH'],HOME=tmp,LANG='C.UTF-8',GIT_ASKPASS=str(ask),
+                 GIT_TERMINAL_PROMPT='0',INDEXING_GIT_TOKEN=ENV['INDEXING_GIT_TOKEN'])
+        def git(*args):
+            return subprocess.run(['git',*args],cwd=tmp,env=env,check=True,
+                                  capture_output=True,timeout=10).stdout
+        git('init','-q')
+        git('remote','add','origin','https://x-access-token@github.com/'+REPO+'.git')
+        old={}
+        if git('ls-remote','--heads','origin',ref).strip():
+            git('fetch','-q','--depth=1','origin',ref)
+            git('checkout','-q','--detach','FETCH_HEAD')
+            old=json.loads((Path(tmp)/'first.json').read_text())
+            if not isinstance(old,dict) or not all(type(v) is int and v>0 for v in old.values()):
+                raise ValueError('invalid live clock')
+        data=dict(old)
+        for key,ts in changes.items():data[key]=min(ts,data.get(key,ts))
+        if old!=data:
+            (Path(tmp)/'first.json').write_text(json.dumps(data,sort_keys=True,indent=2)+'\n')
+            git('add','first.json')
+            git('-c','user.name=Tennis2025','-c','user.email=render@users.noreply.github.com',
+                'commit','-qm','Remember first verified LIVE [skip actions] [skip ci]')
+            # Non-fast-forward or uncertain acknowledgements are reconciled on the next read.
+            git('push','origin','HEAD:'+ref)
+        return data
+
+def verified_first(slug,vid,ts):
+    global _FIRST_RETRY
+    key=slug+'|'+vid
+    with _FIRST_LOCK:
+        if key in _FIRST_SAVED:return _FIRST_SAVED[key]
+        _FIRST_PENDING[key]=min(ts,_FIRST_PENDING.get(key,ts))
+        if time.monotonic()<_FIRST_RETRY:return None
+        try:
+            data=save_first_live(_FIRST_PENDING)
+        except Exception as exc:
+            _FIRST_RETRY=time.monotonic()+8
+            print('LIVE_CLOCK retry',type(exc).__name__,flush=True)
+            return None
+        _FIRST_SAVED.update(data)
+        _FIRST_PENDING.clear()
+        print('LIVE_CLOCK durable',len(data),flush=True)
+        return data[key]
+
 def cycle_dates(events,videos,visible,announcement=False):
     from datetime import datetime
     def dt(s):
@@ -1831,8 +1887,8 @@ def watch_ok():
                     seen[slug]=(vid,online)
                 if online:
                     ts=int(time.time())
-                    old=OK_FEED.get(slug,{})
-                    first=old['first'] if old.get('id')==vid else ts
+                    first=verified_first(slug,vid,ts)
+                    if first is None:return
                     OK_FEED[slug]=dict(id=vid,first=first,checked=ts)
                 else:OK_FEED.pop(slug,None)
                 return
@@ -1850,8 +1906,8 @@ def watch_ok():
                     seen[slug]=state
                 if online:
                     ts=int(time.time())
-                    old=OK_FEED.get(slug,{})
-                    first=old['first'] if old.get('id')==vid else ts
+                    first=verified_first(slug,vid,ts)
+                    if first is None:return
                     OK_FEED[slug]=dict(id=vid,first=first,checked=ts)
                 else:OK_FEED.pop(slug,None)
                 return
@@ -1859,6 +1915,7 @@ def watch_ok():
             if seen.get(slug)!=type(e).__name__:
                 print('OKWATCH',slug,type(e).__name__,flush=True)
                 seen[slug]=type(e).__name__
+    verified_first('liutova_cabrera_2027_0101','17644375318221',1798761923)
     seen={}
     jobs={slug:0 for slug in pinned} if time.time()<1797714000 else {}
     refresh=0
