@@ -30596,5 +30596,39 @@
       }
     ],
     "discovery": "announcement_v1"
+  },
+  {
+    "url": "https://tennis2025.ru/chwalinska_bencic_2027_0101",
+    "recorded_at": "2027-01-01T09:47:58Z",
+    "revision": {
+      "google": "950b78ec29870506a7afcccc7549825aae565b3a39944f564613e8c7379b0a19",
+      "yandex": "d1d3fccbf15112e1176afea5618570fa754aa8ac3c5144d2f38a46a39124f71d"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
