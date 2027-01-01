@@ -10,6 +10,18 @@
     "quarantined": 1798353715,
     "reason": "missing_receipt"
   },
+  "https://tennis2025.ru/oliynykova_gadecki_2027_0101": {
+    "claimed": 1798777024,
+    "last_known": {
+      "google": "ended:6d04da139f8475f0548cdb794c75478d7c3e4bbf201278298b158ea097f0313a",
+      "yandex": "ended:dc75ee509cbecd89f53f42d6690e676a0ac4cc504d2e52aba47848ebee749a8b"
+    },
+    "phase": "ended",
+    "phase_source": "public",
+    "previous": "inflight",
+    "quarantined": 1798778131,
+    "reason": "missing_receipt"
+  },
   "https://tennis2025.ru/sabalenka_osaka_2512": {
     "claimed": 1798291193,
     "last_known": {
