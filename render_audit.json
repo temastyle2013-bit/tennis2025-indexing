@@ -1,207 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/gulin_travaglia_1912",
-    "recorded_at": "2026-12-19T09:36:45.000Z",
-    "publication_epoch": 1797673005,
-    "engines": [],
-    "event": "public_watch_revision",
-    "api_acceptance": "not_submitted_for_revision",
-    "public_watch": {
-      "mode": "read_only",
-      "status": "pending",
-      "expected": {
-        "canonical": "https://tennis2025.ru/gulin_travaglia_1912",
-        "marker": "scheduled",
-        "graph": {
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "WebPage",
-              "@id": "https://tennis2025.ru/gulin_travaglia_1912",
-              "url": "https://tennis2025.ru/gulin_travaglia_1912",
-              "name": "Святослав Гулин — Стефано Траваглиа — смотреть онлайн 19 декабря 2026 | ATP Challenger 50 Гуанцате",
-              "description": "Святослав Гулин — Стефано Траваглиа. ATP Challenger 50 Гуанцате, 1/2 финала, Court 5. Крытый хард. Начало 19 декабря 2026 в 17:00 МСК.",
-              "inLanguage": "ru",
-              "primaryImageOfPage": {
-                "@id": "https://tennis2025.ru/gulin_travaglia_1912#cover"
-              },
-              "mainEntity": {
-                "@id": "https://tennis2025.ru/gulin_travaglia_1912#video"
-              },
-              "video": {
-                "@id": "https://tennis2025.ru/gulin_travaglia_1912#video"
-              },
-              "about": {
-                "@id": "https://tennis2025.ru/gulin_travaglia_1912#event"
-              }
-            },
-            {
-              "@type": "ImageObject",
-              "@id": "https://tennis2025.ru/gulin_travaglia_1912#cover",
-              "url": "https://static.tildacdn.com/tila3136-6165-4337-a532-303838376434/gpt26sunburst-892044.jpg",
-              "contentUrl": "https://static.tildacdn.com/tila3136-6165-4337-a532-303838376434/gpt26sunburst-892044.jpg",
-              "caption": "Святослав Гулин — Стефано Траваглиа"
-            },
-            {
-              "@type": "SportsEvent",
-              "@id": "https://tennis2025.ru/gulin_travaglia_1912#event",
-              "url": "https://tennis2025.ru/gulin_travaglia_1912",
-              "name": "Святослав Гулин — Стефано Траваглиа",
-              "alternateName": [
-                "Svyatoslav Gulin — Stefano Travaglia",
-                "A-Rete Park Challenger",
-                "ATP Challenger 50 Гуанцате · Guanzate"
-              ],
-              "description": "Святослав Гулин — Стефано Траваглиа. ATP Challenger 50 Гуанцате, 1/2 финала, Court 5. Крытый хард. Начало 19 декабря 2026 в 17:00 МСК.",
-              "startDate": "2026-12-19T17:00:00+03:00",
-              "endDate": "2026-12-19T20:00:00+03:00",
-              "sport": "Tennis",
-              "eventStatus": "https://schema.org/EventScheduled",
-              "location": {
-                "@type": "Place",
-                "name": "Court 5",
-                "address": {
-                  "@type": "PostalAddress",
-                  "addressLocality": "Guanzate",
-                  "addressCountry": "IT"
-                }
-              },
-              "competitor": [
-                {
-                  "@type": "Person",
-                  "name": "Святослав Гулин",
-                  "alternateName": [
-                    "Svyatoslav Gulin",
-                    "Gulin Svyatoslav"
-                  ]
-                },
-                {
-                  "@type": "Person",
-                  "name": "Стефано Траваглиа",
-                  "alternateName": [
-                    "Stefano Travaglia",
-                    "Travaglia Stefano"
-                  ]
-                }
-              ],
-              "performer": [
-                {
-                  "@type": "Person",
-                  "name": "Святослав Гулин",
-                  "alternateName": [
-                    "Svyatoslav Gulin",
-                    "Gulin Svyatoslav"
-                  ]
-                },
-                {
-                  "@type": "Person",
-                  "name": "Стефано Траваглиа",
-                  "alternateName": [
-                    "Stefano Travaglia",
-                    "Travaglia Stefano"
-                  ]
-                }
-              ],
-              "image": "https://static.tildacdn.com/tila3136-6165-4337-a532-303838376434/gpt26sunburst-892044.jpg"
-            },
-            {
-              "@type": "VideoObject",
-              "@id": "https://tennis2025.ru/gulin_travaglia_1912#video",
-              "name": "Святослав Гулин — Стефано Траваглиа",
-              "description": "Святослав Гулин — Стефано Траваглиа. ATP Challenger 50 Гуанцате, 1/2 финала, Court 5. Крытый хард. Начало 19 декабря 2026 в 17:00 МСК.",
-              "thumbnailUrl": "https://static.tildacdn.com/tila3136-6165-4337-a532-303838376434/gpt26sunburst-892044.jpg",
-              "uploadDate": "2026-12-19T02:22:25+03:00",
-              "embedUrl": "https://ok.ru/videoembed/17460916395725?nochat=1&autoplay=1",
-              "publication": {
-                "@type": "BroadcastEvent",
-                "isLiveBroadcast": true,
-                "startDate": "2026-12-19T17:00:00+03:00",
-                "endDate": "2026-12-19T20:00:00+03:00"
-              },
-              "mainEntityOfPage": {
-                "@id": "https://tennis2025.ru/gulin_travaglia_1912"
-              },
-              "about": {
-                "@id": "https://tennis2025.ru/gulin_travaglia_1912#event"
-              }
-            }
-          ]
-        },
-        "geo": "(function(){\n\"use strict\";\nvar boxes=Array.prototype.slice.call(document.querySelectorAll('template[data-ts-stream]'));\nif(!boxes.length)return;\nvar denied='AE BH DJ DZ EG IQ JO KM KW LB LY MA MR OM PS QA SA SD SO SY TN YE'.split(' '),valid='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' '),seq=0,live=false;\nfunction reset(txt){\nlive=false;\nboxes.forEach(function(t){\nvar host=t.nextElementSibling;\nif(!host||!host.hasAttribute('data-ts-view'))return;\nhost.textContent='';\nif(!txt)return;\nvar status=document.createElement('div');\nstatus.style.cssText='background:#07131e;color:#fff;border-radius:12px;text-align:center;padding:28px 16px;line-height:1.6';\nstatus.setAttribute('role','status');status.textContent=txt;\n\nhost.appendChild(status);\n});\n}\nfunction showPlayers(){\nif(live)return;\nboxes.forEach(function(t){var host=t.nextElementSibling;if(!host||!host.hasAttribute('data-ts-view'))return;host.textContent='';host.appendChild(document.importNode(t.content,true))});\nlive=true;\n}\nfunction check(){\nvar id=++seq;\nfunction lookup(index){\nif(id!==seq)return;\nif(index>1||typeof fetch!=='function'){showPlayers();return}\nvar done=false,ctl=null;\nvar timeout=setTimeout(function(){fail();if(ctl)ctl.abort()},3500);\nfunction fail(){if(done||id!==seq)return;done=true;clearTimeout(timeout);lookup(index+1)}\ntry{\nctl=typeof AbortController==='function'?new AbortController():null;\nvar opt={cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'};\nif(ctl)opt.signal=ctl.signal;\nfetch(index?'https://free.freeipapi.com/api/v1/json':'https://api.country.is/',opt).then(function(r){if(!r.ok)throw Error();return r.json()}).then(function(res){\nif(done||id!==seq)return;\nvar cc=res&&(index?res.countryCode:res.country);\ncc=typeof cc==='string'?cc.trim().toUpperCase():'';\nif(valid.indexOf(cc)<0){fail();return}\ndone=true;clearTimeout(timeout);\nif(denied.indexOf(cc)>=0){reset('Трансляция недоступна в вашем регионе. · البث غير متاح في منطقتك');return}\nshowPlayers();\n}).catch(fail);\n}catch(e){fail()}\n}\nlookup(0)\n}\ncheck();window.addEventListener('online',check);\nwindow.addEventListener('pageshow',function(e){if(e.persisted)check()});\nwindow.addEventListener('pagehide',function(){seq++;reset('')});\nsetInterval(function(){if(live)check()},300000);\n})();",
-        "visible_dates": [
-          "2026-12-19T17:00:00+03:00",
-          "2026-12-19T20:00:00+03:00"
-        ],
-        "main_embed": "https://ok.ru/videoembed/17460916395725?nochat=1&autoplay=1",
-        "cover": "https://static.tildacdn.com/tila3136-6165-4337-a532-303838376434/gpt26sunburst-892044.jpg"
-      },
-      "playback": "pending",
-      "smart_tv": "pending",
-      "video_index": "pending",
-      "observation": {
-        "mode": "read_only",
-        "checked_at": "2026-12-19T13:11:41Z",
-        "status": "html_verified_playback_pending",
-        "http": 200,
-        "sitemap_lastmod": "2026-12-19T09:36:45+00:00",
-        "checks": {
-          "canonical": true,
-          "marker": true,
-          "graph_exact": true,
-          "player_primary": true,
-          "embed_preserved": true,
-          "reserved_view": true,
-          "geo_preserved": true,
-          "visible_dates": true,
-          "cover_preserved": true,
-          "support_copy": true,
-          "ads_preserved": true,
-          "sitemap_fresh": true
-        }
-      }
-    },
-    "inspection_followup": {
-      "mode": "read_only",
-      "checked_at": "2026-12-19T13:11:45Z",
-      "next_check": 1797689487,
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-19T13:11:45.196145+00:00",
-          "http": 403,
-          "search_index": "unavailable",
-          "reason": "unknown",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending"
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T13:11:45.418805+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T02:24:50.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending"
-        }
-      ]
-    },
-    "google_access_observation": {
-      "mode": "read_only",
-      "requested_role": "restricted",
-      "property": "https://tennis2025.ru/",
-      "grant_status": "unconfirmed_in_console",
-      "retry_submission": false,
-      "api_check": "pending"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/alexandrova_zheng_1912",
     "recorded_at": "2026-12-19T09:36:46.000Z",
     "publication_epoch": 1797673006,
@@ -37267,6 +37065,42 @@
     "revision": {
       "google": "upcoming:9f76e971ec0eabd04ec981fdb0a5e278297a5c6b447f2f3fea4e3df67eeb1559",
       "yandex": "upcoming:ce1cf21ee46848ce86f3ef37df624fea0522f3678e76bdb480a62990b7224a78"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/bronzetti_sramkova_2027_0201",
+    "recorded_at": "2027-01-01T22:21:39Z",
+    "revision": {
+      "google": "upcoming:6df303bd130ed6f8ad4b5a00dcacb0a390cc0e717b3c5284b6fa3c7a79c22b58",
+      "yandex": "upcoming:212e24d71db272365a37ef9d7097769a0763289bfe733e86d72fd014d9f04a60"
     },
     "engines": [
       {
