@@ -33388,5 +33388,40 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/france_greatbritain_mixed_2027_0201",
+    "recorded_at": "2027-01-01T12:52:50Z",
+    "revision": {
+      "google": "upcoming:e7ade7bd266b64b46c592a8d19796310fd3874f927c3f01214f04c930def824f",
+      "yandex": "upcoming:1e2557fc6441eb5416678ce44afea3193ce69f75a632ce0dac7292567c1fb22c"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "check_edition": true,
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
