@@ -35286,5 +35286,47 @@
       "queue_status": "scheduled",
       "next_check": 1798810778
     }
+  },
+  {
+    "url": "https://tennis2025.ru/poland_switzerland_mixed_2027_0101",
+    "recorded_at": "2027-01-01T14:34:17Z",
+    "revision": {
+      "google": "0196a7566b958caa05fbf694d5a3128e0ccc7962b2e1fca31a149b7843f95f57",
+      "yandex": "1478d737de45f3f3a011f01065fc70720cd1c3ae484a1c3284425cd1c76bb3f9"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
