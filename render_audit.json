@@ -1,84 +1,6 @@
 [
   {
     "url": "https://tennis2025.ru/alexandrova_zheng_1912",
-    "recorded_at": "2026-12-19T14:05:47Z",
-    "revision": {
-      "google": "upcoming:80a20ff635b6582e53e99684f72a4b875b2f4bb89fcd417415a4b4a84650fd97",
-      "yandex": "upcoming:613b287e8a30a74958bb2a1b3a907156bd608d067e44765ac709c5d8e2950f4e"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "unavailable",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-19T14:05:47.511288+00:00",
-          "http": 403,
-          "search_index": "unavailable",
-          "reason": "unknown"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T14:05:47.705558+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T02:29:58.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "checked_at": "2026-12-19T14:27:50Z",
-      "next_check": 1797694065,
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-19T14:27:49.441787+00:00",
-          "http": 403,
-          "search_index": "unavailable",
-          "reason": "unknown",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending"
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T14:27:48.940199+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T02:29:58.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending"
-        }
-      ]
-    }
-  },
-  {
-    "url": "https://tennis2025.ru/alexandrova_zheng_1912",
     "recorded_at": "2026-12-19T15:22:34Z",
     "revision": {
       "google": "7a8e097edec24df1fea3545a323d362bfc2be5c851f3c640cc24cf27bfe661d7",
@@ -37140,5 +37062,47 @@
       "queue_status": "scheduled",
       "next_check": 1798846507
     }
+  },
+  {
+    "url": "https://tennis2025.ru/stoiana_gorgodze_2027_0201",
+    "recorded_at": "2027-01-01T23:51:10Z",
+    "revision": {
+      "google": "ended:a2b8f22ee830b9be808b670ce309600a5bab451b1c145b70e875812e3ab7aa44",
+      "yandex": "ended:df4e72687772dbaa302dfa3650806a9146f7193c60e9c659736b0be8b6fe0c3f"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]

@@ -282,7 +282,7 @@
   "accepted-ended:yandex:https://tennis2025.ru/teichmann_kawa_2027_0101:ended:40ac923febeedb3b33304e7524e428f94ae9a4ffb77796b038f8b904f6e0e72f": "ended:40ac923febeedb3b33304e7524e428f94ae9a4ffb77796b038f8b904f6e0e72f",
   "accepted-ended:yandex:https://tennis2025.ru/putintseva_vekic_2027_0101:ended:011d41487ee17add24a53be78f2df6b86d3511c3f1e0cfe7fbe8c588bb6b44ea": "ended:011d41487ee17add24a53be78f2df6b86d3511c3f1e0cfe7fbe8c588bb6b44ea",
   "accepted-ended:yandex:https://tennis2025.ru/timofeeva_kostovic_2027_0101:ended:1690c160c31e881f57cff0280a4a815022617a32bad3790fd0b9e042daf077f6": "ended:1690c160c31e881f57cff0280a4a815022617a32bad3790fd0b9e042daf077f6",
-  "https://tennis2025.ru/stoiana_gorgodze_2027_0201": "9354984d47a218bb0e1610ac7044ec3debba11946663b92ae4ec216a1b202856",
+  "https://tennis2025.ru/stoiana_gorgodze_2027_0201": "ended:df4e72687772dbaa302dfa3650806a9146f7193c60e9c659736b0be8b6fe0c3f",
   "https://tennis2025.ru/parry_raducanu_2027_0201": "upcoming:8ee316c94399080a8402e779a5ec0ed142597dceb40a0c0fc15ef5cdf8c62600",
   "https://tennis2025.ru/nohaakugue_gadecki_2027_0201": "upcoming:8f2a88a34f00815934c0ed402f780e0df3ba3c38457e32708d1e027b45770577",
   "https://tennis2025.ru/sasnovich_cabrera_2027_0201": "upcoming:63598cd54bca2baf53c6e8abdfd2e7f331ea7bb2bbc4c89beb2fb9a179943bca",
@@ -314,5 +314,6 @@
   "https://tennis2025.ru/samson_sakkari_2027_0201": "upcoming:309223565257ff26cbb72686e28f2a22b3663973b1dac71f410581f4dcb235d5",
   "accepted-ended:yandex:https://tennis2025.ru/chwalinska_bencic_2027_0101:ended:673e94824aed95c9d906147c44c41397029cef8caa6e699dd24ad8708212d759": "ended:673e94824aed95c9d906147c44c41397029cef8caa6e699dd24ad8708212d759",
   "accepted-ended:yandex:https://tennis2025.ru/poland_switzerland_mixed_2027_0101:ended:37913d7f1e539ba519a9400ddbad36e381708d3f8c36762cfc5ff8bf1372f093": "ended:37913d7f1e539ba519a9400ddbad36e381708d3f8c36762cfc5ff8bf1372f093",
-  "accepted-ended:yandex:https://tennis2025.ru/hurkacz_kym_2027_0101:ended:5ad7b6bf385e50099cc8b6047fe4eb4c38370e3403539b8d1a7d41209d95b2b9": "ended:5ad7b6bf385e50099cc8b6047fe4eb4c38370e3403539b8d1a7d41209d95b2b9"
+  "accepted-ended:yandex:https://tennis2025.ru/hurkacz_kym_2027_0101:ended:5ad7b6bf385e50099cc8b6047fe4eb4c38370e3403539b8d1a7d41209d95b2b9": "ended:5ad7b6bf385e50099cc8b6047fe4eb4c38370e3403539b8d1a7d41209d95b2b9",
+  "accepted-ended:yandex:https://tennis2025.ru/stoiana_gorgodze_2027_0201:ended:df4e72687772dbaa302dfa3650806a9146f7193c60e9c659736b0be8b6fe0c3f": "ended:df4e72687772dbaa302dfa3650806a9146f7193c60e9c659736b0be8b6fe0c3f"
 }
