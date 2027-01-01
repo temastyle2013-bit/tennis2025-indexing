@@ -1,103 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/gakhov_nagel_1912",
-    "recorded_at": "2026-12-19T14:04:35Z",
-    "revision": {
-      "google": "0bd8961854e6398b64234d32a154b70624ca34e1ab2c96815208532c92556a3f",
-      "yandex": "074f91e5be65e48a5e633b0eb2e490786ca429d1adb67c9494472dd48303ef36"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "unavailable",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-19T14:04:35.341719+00:00",
-          "http": 403,
-          "search_index": "unavailable",
-          "reason": "unknown"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T14:04:35.560888+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T02:29:57.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "checked_at": "2026-12-19T15:26:19Z",
-      "next_check": 1797697567,
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-19T15:26:19.408180+00:00",
-          "http": 403,
-          "search_index": "unavailable",
-          "reason": "unknown",
-          "inspection_attempts": [
-            {
-              "property": "https://tennis2025.ru/",
-              "http": 403,
-              "status": "PERMISSION_DENIED",
-              "reasons": []
-            },
-            {
-              "property": "sc-domain:tennis2025.ru",
-              "http": 403,
-              "status": "PERMISSION_DENIED",
-              "reasons": []
-            }
-          ],
-          "url_prefix_access": {
-            "http": 404,
-            "reasons": [
-              "notFound"
-            ]
-          },
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending"
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T15:26:19.247230+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T02:29:57.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending"
-        }
-      ]
-    }
-  },
-  {
     "url": "https://tennis2025.ru/egorova_efremova_1912",
     "recorded_at": "2026-12-19T14:05:02Z",
     "revision": {
@@ -36815,6 +36717,42 @@
         "api_acceptance": "not_confirmed",
         "search_index": "not_checked",
         "check_edition": true,
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/rocha_kwon_2027_0201",
+    "recorded_at": "2027-01-01T23:07:17Z",
+    "revision": {
+      "google": "upcoming:a744764cd0a7858151612c52e71da432d0094d7fe475b5ca761db9dcbc57566d",
+      "yandex": "upcoming:f250c792164b8904a8a8fb0e4f501ba1f2a87c1f31aef2b7e225c9ae86917d1f"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
         "inspection": {
           "engine": "yandex",
           "search_index": "not_checked"
