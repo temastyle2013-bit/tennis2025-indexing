@@ -393,6 +393,12 @@ jobs:
                       "videos": [i.get("src", "") for i in page.find_all("iframe")],
                       "links": sorted(home_links) if url == BASE + "/" else []
                   }
+                  # A static match publication date is an independent Yandex snippet signal.
+                  tags = page.select('head meta[name="article:published_time"]')
+                  if len(tags) == 1 and "SportsEvent" in json.dumps(data):
+                      published = tags[0].get("content", "")
+                      if re.fullmatch(r"20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d\+03:00", published):
+                          content["article:published_time"] = published
                   fingerprint = hashlib.sha256(
                       json.dumps(content, sort_keys=True, ensure_ascii=False).encode()
                   ).hexdigest()
