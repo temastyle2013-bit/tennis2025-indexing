@@ -22748,5 +22748,47 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/sobolieva_nohaakugue_2027_0101",
+    "recorded_at": "2027-01-01T01:46:23Z",
+    "revision": {
+      "google": "upcoming:bb1579b9ba7b3dcf6bf1bb16548fb5282f360efbbe99ee72a89ee36a40b9cb25",
+      "yandex": "upcoming:740776c6f26324e72a8616e06118167ff02c6ba6b7274c3097a3aadc0d410045"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
