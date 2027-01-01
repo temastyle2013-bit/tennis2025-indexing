@@ -120,9 +120,10 @@
     "https://tennis2025.ru/zhang_hunter_2027_0101": "ended:247edcc2679d38fcbf3da8d5d3efe17df0860cb13c730d77263d58abe77f3f41",
     "https://tennis2025.ru/teichmann_kawa_2027_0101": "ended:cab4ec7b4c8f0161b0a2288a9d30b010630cf1b8ced78615409a17298c4f89cd",
     "https://tennis2025.ru/shelton_shevchenko_2027_0201": "upcoming:7d849ea98f168ace22787a213eb205c48895d674b5052f224966f9880bdf9137",
-    "https://tennis2025.ru/usa_kazakhstan_mixed_2027_0201": "upcoming:a38aa9d5354a951f3222b6a7b51bc802fedeca6a2f7fc81b4e64ecd73a368815"
+    "https://tennis2025.ru/usa_kazakhstan_mixed_2027_0201": "upcoming:a38aa9d5354a951f3222b6a7b51bc802fedeca6a2f7fc81b4e64ecd73a368815",
+    "https://tennis2025.ru/france_greatbritain_mixed_2027_0201": "upcoming:e7ade7bd266b64b46c592a8d19796310fd3874f927c3f01214f04c930def824f"
   },
-  "count": 13,
+  "count": 14,
   "day": "2027-01-01",
   "previous_ended": {
     "https://tennis2025.ru/demin_honda_1412": "ended:28effbb8d3a7423982f66e89a9e68759382bf822291672871f3bb8ed0e080ad3",
