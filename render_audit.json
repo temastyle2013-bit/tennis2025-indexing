@@ -33962,5 +33962,47 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/day_begucrivoi_2027_0201",
+    "recorded_at": "2027-01-01T13:06:20Z",
+    "revision": {
+      "google": "upcoming:f81b626fed293d98de51cb02b34669fccc8ff7a98bc69c30e1bddadb78e43702",
+      "yandex": "upcoming:9bb7cc219f8a75690221487362b83a4b95003a163a095db121030f435d928e19"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
