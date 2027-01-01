@@ -25958,7 +25958,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T07:13:33.817693+00:00",
+          "checked_at": "2027-01-01T11:23:28.902132+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -25985,9 +25985,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798789389
+          "next_check": 1798806177
         },
         {
           "engine": "yandex",
@@ -26013,9 +26013,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T07:13:33Z",
+      "checked_at": "2027-01-01T11:23:30Z",
       "queue_status": "scheduled",
-      "next_check": 1798789389
+      "next_check": 1798806177
     }
   },
   {
@@ -31379,7 +31379,73 @@
           "search_index": "not_checked"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2027-01-01T11:23:12.805600+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
+          "sitemap_count": 0,
+          "main_sitemap": false,
+          "referrer_count": 1,
+          "from_home": false,
+          "google_canonical": "https://tennis2025.ru/virtanen_gojo_2027_0201",
+          "user_canonical": "https://tennis2025.ru/virtanen_gojo_2027_0201",
+          "last_crawl": "2027-01-01T09:13:09Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "confirmed",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "revision_unavailable",
+            "crawl_before_event"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798803477
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2027-01-01T11:23:06.478378+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2027-01-01T12:14:52.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_before_event",
+            "canonical_unavailable"
+          ],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "scheduled",
+          "next_check": 1798806177
+        }
+      ],
+      "checked_at": "2027-01-01T11:23:13Z",
+      "queue_status": "scheduled",
+      "next_check": 1798803477
+    }
   },
   {
     "url": "https://tennis2025.ru/basavareddy_shimabukuro_2027_0201",
