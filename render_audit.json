@@ -32212,5 +32212,47 @@
       "queue_status": "scheduled",
       "next_check": 1798806180
     }
+  },
+  {
+    "url": "https://tennis2025.ru/shelton_shevchenko_2027_0201",
+    "recorded_at": "2027-01-01T12:24:37Z",
+    "revision": {
+      "google": "upcoming:7d849ea98f168ace22787a213eb205c48895d674b5052f224966f9880bdf9137",
+      "yandex": "upcoming:556af97659b2932d8a9156fb5e41a95bbcace2d7c04986c85295269deb354658"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
