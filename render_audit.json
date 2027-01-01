@@ -33801,5 +33801,40 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/trungelliti_purcell_2027_0201",
+    "recorded_at": "2027-01-01T13:02:50Z",
+    "revision": {
+      "google": "upcoming:4b49d580a32b2f18d1c427fe832447fe7260ed86c0d60c92b6131f0ac8874ed3",
+      "yandex": "upcoming:224c5e84be6edc7fca9cb4199bde086ee3248d5ca79d779e50b46dafa09086a6"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "check_edition": true,
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
