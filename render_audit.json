@@ -32584,5 +32584,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/bronzetti_sramkova_2027_0201",
+    "recorded_at": "2027-01-01T12:34:40Z",
+    "revision": {
+      "google": null,
+      "yandex": "720e4f73c4007bbd79fdedbfb1de920cf3056655d736c4e38f7013ce6dbd8703"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
