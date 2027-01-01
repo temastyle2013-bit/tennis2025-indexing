@@ -33640,5 +33640,40 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/gauff_putintseva_2027_0201",
+    "recorded_at": "2027-01-01T12:58:39Z",
+    "revision": {
+      "google": "upcoming:6dc16efd76e81b1309534b93a0dda6ef7d3b1dbedcd34dabad2fd2b928b7400c",
+      "yandex": "upcoming:58e128d9ea7c6f9e6f2e7cb544626598b9864450bdf674505c1155c7a225301e"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "check_edition": true,
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
