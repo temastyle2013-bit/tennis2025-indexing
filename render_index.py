@@ -1233,6 +1233,82 @@ def watch_inspection():
             print('INDEX_READ_ONLY pending',type(exc).__name__,flush=True)
         time.sleep(600)
 
+_edition_seen=set()
+_edition_lock=threading.Lock()
+
+def edition_recrawl(url,inspect_only=False):
+    """Repair a skipped delivery only for today's verified, published match revision."""
+    from datetime import datetime,timezone,timedelta
+    from email.utils import parsedate_to_datetime
+    import requests
+    from bs4 import BeautifulSoup
+    if not enabled() or not re.fullmatch(r'https://tennis2025\.ru/[a-z0-9_-]{1,120}',url):return
+    slug=url.rsplit('/',1)[1]
+    try:
+        msk=timezone(timedelta(hours=3))
+        now=datetime.now(msk)
+        r=requests.get(url,timeout=10,allow_redirects=False,headers={'Cache-Control':'no-cache'})
+        if r.status_code!=200:return
+        page=BeautifulSoup(r.content,'html.parser')
+        if [x.get('href') for x in page.select('head link[rel="canonical"]')]!=[url]:return
+        tags=page.select('head meta[name="article:published_time"]')
+        if len(tags)!=1:return
+        stamp=tags[0]['content']
+        pub=datetime.fromisoformat(stamp)
+        updated=parsedate_to_datetime(r.headers['Last-Modified'])
+        nodes=[]
+        for tag in page.select('script[type="application/ld+json"]'):
+            obj=json.loads(tag.get_text())
+            if isinstance(obj,dict):nodes.extend(obj.get('@graph',[obj]))
+        dates=[n.get('datePublished') for n in nodes if n.get('@type')=='WebPage' and
+               (n.get('url')==url or n.get('@id')==url+'#webpage')]
+        starts=[datetime.fromisoformat(n['startDate']) for n in nodes if n.get('@type')=='SportsEvent'
+                and (n.get('url')==url or n.get('@id')==url+'#event')]
+        if (dates!=[stamp] or not starts or pub.utcoffset()!=timedelta(hours=3)
+                or not pub<=updated<=datetime.now(msk) or pub.date()!=now.date()
+                or min(starts).astimezone(msk).date()!=now.date()):return
+        version=(url,stamp,int(updated.timestamp()))
+        with _edition_lock:
+            if not inspect_only and version in _edition_seen:return
+            api='https://api.webmaster.yandex.net/v4/user'
+            auth={'Authorization':'OAuth '+ENV['YANDEX_OAUTH_TOKEN']}
+            def get(endpoint,**params):
+                res=requests.get(endpoint,headers=auth,params=params,timeout=8,allow_redirects=False)
+                res.raise_for_status()
+                return res.json()
+            uid=int(get(api)['user_id'])
+            queue=f'{api}/{uid}/hosts/https:tennis2025.ru:443/recrawl/queue'
+            since=(updated-timedelta(minutes=2)).astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+            for offset in range(0,1000,50):
+                batch=get(queue,offset=offset,limit=50,date_from=since)['tasks']
+                if not isinstance(batch,list):return
+                for item in batch:
+                    if item['url'].rstrip('/')!=url:continue
+                    added=datetime.fromisoformat(item['added_time'].replace(',','.'))
+                    if added>=updated:
+                        print('YA_EDITION_EXISTING',slug,stamp,item['state'],added.isoformat(),flush=True)
+                        _edition_seen.add(version)
+                        return
+                if len(batch)<50:break
+            else:return
+            if inspect_only:return
+            check=requests.get(url,timeout=8,allow_redirects=False,headers={'Cache-Control':'no-cache'})
+            if check.status_code!=200 or check.headers.get('Last-Modified')!=r.headers['Last-Modified'] or stamp not in check.text:return
+            _edition_seen.add(version)
+            reply=requests.post(queue,headers=auth,json={'url':url},timeout=12,allow_redirects=False)
+            print('YA_EDITION_POST',slug,stamp,updated.isoformat(),reply.status_code,flush=True)
+            return reply.status_code
+    except Exception as exc:
+        print('YA_EDITION_CHECK',slug,type(exc).__name__,flush=True)
+
+def verify_jan1_edition():
+    from datetime import datetime,timezone,timedelta
+    if datetime.now(timezone(timedelta(hours=3))).date().isoformat()!='2027-01-01':return
+    url=RANK_SITE+'chwalinska_bencic_2027_0101'
+    if edition_recrawl(url)==202:
+        time.sleep(20)
+        edition_recrawl(url,inspect_only=True)
+
 def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=None):
     with LOCK, tempfile.TemporaryDirectory() as tmp:
         base={"PATH":ENV["PATH"],"HOME":tmp,"LANG":"C.UTF-8"}
@@ -1304,7 +1380,10 @@ def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=No
                 print(("google","yandex")[i],url,result.returncode,
                     re.findall(r"^(?:New submissions|Errors|Remaining quota|Remaining daily limit|Deferred public reads): [0-9]+$",result.stdout,re.M),flush=True)
                 ok=result.returncode==0 and "Errors: 0" in result.stdout and not re.search(r"Daily limit reached|Daily quota exhausted|Deferred until next run|Deferred public reads: [1-9]|Temporary failures: [1-9]|Blocked pages .*: [1-9]",result.stdout)
-                return ok,engine_evidence(i,result.stdout,url,result.returncode)
+                evidence=engine_evidence(i,result.stdout,url,result.returncode)
+                if i==1 and ok and 'New submissions: 0' in result.stdout and 'Skipped noncanonical:' not in result.stdout and 'Skipped previously accepted' not in result.stdout and not evidence['http']:
+                    evidence['check_edition']=True
+                return ok,evidence
             except Exception:
                 return False,engine_evidence(i,'',url,None)
         with ThreadPoolExecutor(2) as pool:
@@ -1326,6 +1405,8 @@ def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=No
         else: queue[url]=failed if accepted or recover is not None else "retry"
         save()
         print('INDEX_RECEIPT_SAVED',url,ok,flush=True)
+        if ok and 1 in engines and results[engines.index(1)][1].get('check_edition') and not retry and recover is None:
+            threading.Thread(target=edition_recrawl,args=(url,),daemon=True).start()
         return ok
 
 def panel_url(header, data):
@@ -2270,6 +2351,7 @@ if __name__=="__main__":
     else:
         if enabled():match_notice(RANK_SITE+'fixture_only_2027_0101',test=True)
         threading.Thread(target=preflight,daemon=True).start()
+        threading.Thread(target=verify_jan1_edition,daemon=True).start()
         threading.Thread(target=check_jan2_search,daemon=True).start()
         threading.Thread(target=check_jan1_publications,daemon=True).start()
         threading.Thread(target=watch_ok,daemon=True).start()
