@@ -63,5 +63,10 @@
     "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/OP.pdf",
     "checked": "2027-01-01T07:15:08.232776+00:00",
     "city": "BRISBANE"
+  },
+  "ATP-339-qs": {
+    "url": "https://www.protennislive.com/posting/2027/339/qs.pdf",
+    "checked": "2027-01-01T09:00:00.000547+00:00",
+    "city": "BRISBANE"
   }
 }
