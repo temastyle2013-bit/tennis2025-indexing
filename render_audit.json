@@ -1,110 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/egorova_efremova_1912",
-    "recorded_at": "2026-12-19T14:05:02Z",
-    "revision": {
-      "google": "0ce7c069e67453fc3a1ee3cbc96f99d02addd4e5ce6f92682c9bc66bfaeb59b8",
-      "yandex": "57d2f8d14b916d73a9d806aff23f2172d1502b19875a169de6552793f981257d"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "unavailable",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-19T14:05:01.762199+00:00",
-          "http": 403,
-          "search_index": "unavailable",
-          "reason": "unknown"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T14:05:01.448277+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T02:29:56.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T03:48:44.568155+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/egorova_efremova_1912",
-          "user_canonical": "https://tennis2025.ru/egorova_efremova_1912",
-          "last_crawl": "2026-12-19T00:25:46Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch",
-            "crawl_before_event"
-          ],
-          "attempts": 50,
-          "followup_status": "review_required",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-22T18:25:53.312704+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T17:49:49.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T03:48:44Z",
-      "queue_status": "closed"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/gulin_travaglia_1912",
     "recorded_at": "2026-12-19T14:05:24Z",
     "revision": {
@@ -36753,6 +36648,41 @@
         "exit_code": 0,
         "api_acceptance": "confirmed",
         "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/nohaakugue_gadecki_2027_0201",
+    "recorded_at": "2027-01-01T23:08:11Z",
+    "revision": {
+      "google": "upcoming:74a66187c18bc813571157833c2e5a1f9ccbc3b0cdd4020a92934cc2788db068",
+      "yandex": "upcoming:8f2a88a34f00815934c0ed402f780e0df3ba3c38457e32708d1e027b45770577"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "check_edition": true,
         "inspection": {
           "engine": "yandex",
           "search_index": "not_checked"
