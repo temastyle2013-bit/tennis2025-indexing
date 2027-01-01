@@ -25857,7 +25857,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T06:51:43.695107+00:00",
+          "checked_at": "2027-01-01T07:57:17.844256+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -25884,9 +25884,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798788077
+          "next_check": 1798793812
         },
         {
           "engine": "yandex",
@@ -25912,9 +25912,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T06:51:44Z",
+      "checked_at": "2027-01-01T07:57:18Z",
       "queue_status": "scheduled",
-      "next_check": 1798788077
+      "next_check": 1798793812
     }
   },
   {
@@ -26160,7 +26160,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T06:40:40.245778+00:00",
+          "checked_at": "2027-01-01T07:57:04.194156+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -26168,8 +26168,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/shevchenko_prizmic_2027_0101",
@@ -26187,9 +26187,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798787414
+          "next_check": 1798793812
         },
         {
           "engine": "yandex",
@@ -26215,9 +26215,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T06:40:41Z",
+      "checked_at": "2027-01-01T07:57:04Z",
       "queue_status": "scheduled",
-      "next_check": 1798787414
+      "next_check": 1798793812
     }
   },
   {
@@ -27648,7 +27648,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T07:24:36.344720+00:00",
+          "checked_at": "2027-01-01T07:57:29.126537+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -27675,9 +27675,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798790044
+          "next_check": 1798793812
         },
         {
           "engine": "yandex",
@@ -27703,9 +27703,9 @@
           "next_check": 1798790532
         }
       ],
-      "checked_at": "2027-01-01T07:24:37Z",
+      "checked_at": "2027-01-01T07:57:29Z",
       "queue_status": "scheduled",
-      "next_check": 1798790044
+      "next_check": 1798790532
     }
   },
   {
