@@ -33528,5 +33528,47 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/cocciaretto_tauson_2027_0201",
+    "recorded_at": "2027-01-01T12:56:10Z",
+    "revision": {
+      "google": "upcoming:9f76e971ec0eabd04ec981fdb0a5e278297a5c6b447f2f3fea4e3df67eeb1559",
+      "yandex": "upcoming:d3a281d6b58b305b5e55ae1e9b4345fdbb45eac5995480bf79d66d319718f67a"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
