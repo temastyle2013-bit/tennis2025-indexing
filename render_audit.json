@@ -30086,5 +30086,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/svajda_dimitrov_2027_0201",
+    "recorded_at": "2027-01-01T09:25:00Z",
+    "revision": {
+      "google": null,
+      "yandex": "1753b9e46256d8b58865735ddcc61c8a87ff8d6c61f5b7e34335fb9152815e9c"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
