@@ -36532,5 +36532,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/montgomery_podoroska_2027_0201",
+    "recorded_at": "2027-01-01T21:07:06Z",
+    "revision": {
+      "google": "upcoming:71dd69dc127e8cc0e0f4a16f9794ba9cb561c9def8e72d2daa28bf431cb95598",
+      "yandex": "upcoming:a11032eb989e3abac1ed547e56ee1b6466e7e0757ee08f8c5f898528b604b97b"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
