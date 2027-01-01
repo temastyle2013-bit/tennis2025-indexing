@@ -27351,5 +27351,47 @@
       "queue_status": "scheduled",
       "next_check": 1798785424
     }
+  },
+  {
+    "url": "https://tennis2025.ru/teichmann_kawa_2027_0101",
+    "recorded_at": "2027-01-01T06:22:05Z",
+    "revision": {
+      "google": "ended:cab4ec7b4c8f0161b0a2288a9d30b010630cf1b8ced78615409a17298c4f89cd",
+      "yandex": "ended:40ac923febeedb3b33304e7524e428f94ae9a4ffb77796b038f8b904f6e0e72f"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
