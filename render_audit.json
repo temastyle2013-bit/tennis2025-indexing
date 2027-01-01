@@ -1,83 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/egorova_efremova_1912",
-    "recorded_at": "2026-12-19T13:54:16Z",
-    "revision": {
-      "google": "a0fa2d771802cd2b1570109b019c0af445bb907de035b4276b3d913dfb0afb59",
-      "yandex": "08ece043aae4c3894ec0a1c24a36228b79b77f264f30c71afe7ae3cf700a589a"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "unavailable",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-19T13:54:16.439947+00:00",
-          "http": 403,
-          "search_index": "unavailable",
-          "reason": "unknown"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T13:54:16.627799+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T02:29:56.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "checked_at": "2026-12-19T13:57:16Z",
-      "next_check": 1797692225,
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-19T13:57:16.446779+00:00",
-          "http": 403,
-          "search_index": "unavailable",
-          "reason": "unknown",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending"
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T13:57:16.459119+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T02:29:56.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending"
-        }
-      ]
-    }
-  },
-  {
     "url": "https://tennis2025.ru/gulin_travaglia_1912",
     "recorded_at": "2026-12-19T14:01:13Z",
     "revision": {
@@ -36895,6 +36817,48 @@
     "revision": {
       "google": "upcoming:9e50bd58941f557ded0cc486b004b6f179b0fb625182c5af2e3e42de1c09d147",
       "yandex": "upcoming:cbf225d4aaee70d11e8b5edc709b9e8231ab1a4d0fd6dbdd9108ce1880d6c1f8"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/trungelliti_purcell_2027_0201",
+    "recorded_at": "2027-01-01T23:03:39Z",
+    "revision": {
+      "google": "upcoming:6516dc04ddc10bb513709e903e0372e8404b18c391857f74155d15c23073b9ac",
+      "yandex": "upcoming:8cde9f6e89333a65dba946e15f4c825ee33482449dec900d72b3f93348be7251"
     },
     "engines": [
       {
