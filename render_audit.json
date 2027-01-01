@@ -36382,5 +36382,41 @@
       "queue_status": "scheduled",
       "next_check": 1798831879
     }
+  },
+  {
+    "url": "https://tennis2025.ru/fearnley_muller_2027_0201",
+    "recorded_at": "2027-01-01T21:03:27Z",
+    "revision": {
+      "google": "upcoming:0e2d8aa05477e3bff8bcfa560e194bf7a9cf30967b5c84418c14a6de2c9a83ea",
+      "yandex": "upcoming:39c16decf0a1901bd3e5fa3f8e9bdbc5af7d35b21467c65ed595996b1e2d6dd0"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
