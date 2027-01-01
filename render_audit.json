@@ -32896,5 +32896,47 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/lehecka_tsitsipas_2027_0201",
+    "recorded_at": "2027-01-01T12:42:21Z",
+    "revision": {
+      "google": "upcoming:1aae738760a482a7183d2cf4ae2d2a01e3e2e3ce050da9821f63b066b75f4c4a",
+      "yandex": "upcoming:6b51508b1aa98ee27b8744d6e27c2ff8c22b60fe170938002da7671470180f96"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
