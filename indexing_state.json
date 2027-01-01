@@ -106,7 +106,7 @@
     "https://tennis2025.ru/alcaraz_zverev_3012": "ended:bd993ab1e0d7c7c1c020ccfa427bd68c90b1a61edf471c373a796f3e643acb1e",
     "https://tennis2025.ru/shevchenko_prizmic_2027_0101": "ended:a5836d00c5099fc3a8eec7d5f1af936526670e426f0cc7d24c1ddcf8b20c304a",
     "https://tennis2025.ru/putintseva_vekic_2027_0101": "ended:4323a865b7c979062536e6cd98abc429e70a00993418ee7445bda9a4ec55987b",
-    "https://tennis2025.ru/kazakhstan_croatia_mixed_2027_0101": "9779cfcb85b73ccfc983e3e922c45e0d8db5f7aa64ddfffa19cc6c83a5c456fb",
+    "https://tennis2025.ru/kazakhstan_croatia_mixed_2027_0101": "ended:155bbc9e84bc56cfbb5cb1b7dad6242f0901ca0d68ce037212b813acfb431e48",
     "https://tennis2025.ru/chwalinska_bencic_2027_0101": "950b78ec29870506a7afcccc7549825aae565b3a39944f564613e8c7379b0a19",
     "https://tennis2025.ru/hurkacz_kym_2027_0101": "upcoming:759ea65f8f740cec086599411bd359477a509fa6e8f71b0144010d7de19db7d7",
     "https://tennis2025.ru/poland_switzerland_mixed_2027_0101": "upcoming:d36ce2be4408b49f07766a926dc61747f729d6f9f3ad8cddebf73a233a94b719",
@@ -120,7 +120,7 @@
     "https://tennis2025.ru/zhang_hunter_2027_0101": "ended:247edcc2679d38fcbf3da8d5d3efe17df0860cb13c730d77263d58abe77f3f41",
     "https://tennis2025.ru/teichmann_kawa_2027_0101": "ended:cab4ec7b4c8f0161b0a2288a9d30b010630cf1b8ced78615409a17298c4f89cd"
   },
-  "count": 3,
+  "count": 4,
   "day": "2027-01-01",
   "previous_ended": {
     "https://tennis2025.ru/demin_honda_1412": "ended:28effbb8d3a7423982f66e89a9e68759382bf822291672871f3bb8ed0e080ad3",
@@ -319,6 +319,7 @@
     "accepted-ended:google:https://tennis2025.ru/teichmann_kawa_2027_0101:ended:dab6f3de8826db17e9ad8742554939f57ba6ad313a2476ba9d5e04be12e589bb": "ended:dab6f3de8826db17e9ad8742554939f57ba6ad313a2476ba9d5e04be12e589bb",
     "accepted-ended:google:https://tennis2025.ru/teichmann_kawa_2027_0101:ended:cab4ec7b4c8f0161b0a2288a9d30b010630cf1b8ced78615409a17298c4f89cd": "ended:cab4ec7b4c8f0161b0a2288a9d30b010630cf1b8ced78615409a17298c4f89cd",
     "accepted-ended:google:https://tennis2025.ru/putintseva_vekic_2027_0101:ended:4323a865b7c979062536e6cd98abc429e70a00993418ee7445bda9a4ec55987b": "ended:4323a865b7c979062536e6cd98abc429e70a00993418ee7445bda9a4ec55987b",
-    "accepted-ended:google:https://tennis2025.ru/timofeeva_kostovic_2027_0101:ended:398a16fd755721f5ddb3961c5f1d7ad08cbf62136546af98c1be29613b9ea789": "ended:398a16fd755721f5ddb3961c5f1d7ad08cbf62136546af98c1be29613b9ea789"
+    "accepted-ended:google:https://tennis2025.ru/timofeeva_kostovic_2027_0101:ended:398a16fd755721f5ddb3961c5f1d7ad08cbf62136546af98c1be29613b9ea789": "ended:398a16fd755721f5ddb3961c5f1d7ad08cbf62136546af98c1be29613b9ea789",
+    "accepted-ended:google:https://tennis2025.ru/kazakhstan_croatia_mixed_2027_0101:ended:155bbc9e84bc56cfbb5cb1b7dad6242f0901ca0d68ce037212b813acfb431e48": "ended:155bbc9e84bc56cfbb5cb1b7dad6242f0901ca0d68ce037212b813acfb431e48"
   }
 }
