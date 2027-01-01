@@ -26261,7 +26261,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T11:34:34.201481+00:00",
+          "checked_at": "2027-01-01T16:53:58.602238+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -26288,9 +26288,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798806845
+          "next_check": 1798829626
         },
         {
           "engine": "yandex",
@@ -26316,9 +26316,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T11:34:35Z",
+      "checked_at": "2027-01-01T16:54:00Z",
       "queue_status": "scheduled",
-      "next_check": 1798806845
+      "next_check": 1798829626
     }
   },
   {
@@ -27547,7 +27547,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T11:45:53.302139+00:00",
+          "checked_at": "2027-01-01T16:54:17.005329+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -27555,8 +27555,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/putintseva_vekic_2027_0101",
@@ -27574,9 +27574,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798807525
+          "next_check": 1798829626
         },
         {
           "engine": "yandex",
@@ -27602,9 +27602,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T11:45:54Z",
+      "checked_at": "2027-01-01T16:54:18Z",
       "queue_status": "scheduled",
-      "next_check": 1798807525
+      "next_check": 1798829626
     }
   },
   {
