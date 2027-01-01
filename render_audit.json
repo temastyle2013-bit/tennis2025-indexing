@@ -33493,5 +33493,40 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/czechia_greece_mixed_2027_0201",
+    "recorded_at": "2027-01-01T12:55:15Z",
+    "revision": {
+      "google": "upcoming:f7e76d05c4fda9c63f6f0120668d8532d0894b0fcc0c133ea94521e68a1bce4e",
+      "yandex": "upcoming:f9350e5840ad4eabbbf431b9cb63038aa2bf75cae6150c380faa84a2c10ba8e4"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "check_edition": true,
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
