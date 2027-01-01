@@ -29732,5 +29732,42 @@
       }
     ],
     "discovery": "announcement_v1"
+  },
+  {
+    "url": "https://tennis2025.ru/basavareddy_shimabukuro_2027_0201",
+    "recorded_at": "2027-01-01T09:15:29Z",
+    "revision": {
+      "google": null,
+      "yandex": "85fc6584ccef193fd622903c5d71075f28359cc07d2363dc058b1e16ace00c77"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ],
+    "discovery": "announcement_v1"
   }
 ]
