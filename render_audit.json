@@ -29306,5 +29306,41 @@
       "queue_status": "scheduled",
       "next_check": 1798793603
     }
+  },
+  {
+    "url": "https://tennis2025.ru/zhang_yaneva_2027_0201",
+    "recorded_at": "2027-01-01T08:59:40Z",
+    "revision": {
+      "google": null,
+      "yandex": "ce31a9fb7f1a3c4d5a608beb8fc7fb738167bfb77824532384d55106166a8989"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
