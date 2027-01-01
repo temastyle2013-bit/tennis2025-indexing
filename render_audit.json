@@ -34157,5 +34157,47 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/zhang_yaneva_2027_0201",
+    "recorded_at": "2027-01-01T13:10:19Z",
+    "revision": {
+      "google": "upcoming:d61e8fa1f9d94231c8754413e3a83bada9167194d04db7017317c37eb8edf2d1",
+      "yandex": "upcoming:001753bc52041f376de8b9fe48ec9c1e0cdf761c0601426330557f40905b63bd"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
