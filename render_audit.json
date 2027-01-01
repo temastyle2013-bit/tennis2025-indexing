@@ -22218,7 +22218,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T17:42:53.339759+00:00",
+          "checked_at": "2027-01-01T02:19:06.711202+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -22245,9 +22245,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 6,
+          "attempts": 7,
           "followup_status": "scheduled",
-          "next_check": 1798767756
+          "next_check": 1798798717
         },
         {
           "engine": "yandex",
@@ -22273,9 +22273,9 @@
           "next_check": 1798819079
         }
       ],
-      "checked_at": "2026-12-31T23:58:07Z",
+      "checked_at": "2027-01-01T02:19:07Z",
       "queue_status": "scheduled",
-      "next_check": 1798767756
+      "next_check": 1798798717
     }
   },
   {
@@ -22854,7 +22854,73 @@
           "search_index": "not_checked"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2027-01-01T02:18:51.110728+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
+          "sitemap_count": 0,
+          "main_sitemap": false,
+          "referrer_count": 1,
+          "from_home": false,
+          "google_canonical": "https://tennis2025.ru/sobolieva_nohaakugue_2027_0101",
+          "user_canonical": "https://tennis2025.ru/sobolieva_nohaakugue_2027_0101",
+          "last_crawl": "2026-12-31T07:03:57Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "confirmed",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "history_mismatch",
+            "crawl_before_event"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798770817
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2027-01-01T02:18:44.310539+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2027-01-01T04:46:36.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "search_confirmed_only",
+          "next_check": null,
+          "verification_gaps": [
+            "canonical_unavailable"
+          ]
+        }
+      ],
+      "checked_at": "2027-01-01T02:18:52Z",
+      "queue_status": "scheduled",
+      "next_check": 1798770817
+    }
   },
   {
     "url": "https://tennis2025.ru/shevchenko_prizmic_2027_0101",
@@ -22903,7 +22969,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T01:55:55.609633+00:00",
+          "checked_at": "2027-01-01T02:19:21.511126+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -22930,9 +22996,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798769437
+          "next_check": 1798771717
         },
         {
           "engine": "yandex",
@@ -22958,9 +23024,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T01:55:56Z",
+      "checked_at": "2027-01-01T02:19:22Z",
       "queue_status": "scheduled",
-      "next_check": 1798769437
+      "next_check": 1798771717
     }
   },
   {
