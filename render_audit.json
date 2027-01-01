@@ -25651,5 +25651,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/kazakhstan_croatia_mixed_2027_0101",
+    "recorded_at": "2027-01-01T05:01:56Z",
+    "revision": {
+      "google": "upcoming:3486d0eefb79771c00cc794d410ae6858939ea684f66c57f95d5b60fb89d2774",
+      "yandex": "upcoming:b37160ac030e6034d090991beb4894210953ecddd50c719166a35bc208ed9a47"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
