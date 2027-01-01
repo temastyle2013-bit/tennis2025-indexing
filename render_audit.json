@@ -24409,5 +24409,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/teichmann_kawa_2027_0101",
+    "recorded_at": "2027-01-01T04:22:42Z",
+    "revision": {
+      "google": "1ad84d8f20e6165b24ff3bd443d6b66b40e46d68b296f01142a31374154b3ef8",
+      "yandex": "8293a6d6f621b66a578eeb9a22b099f27a4954064e1e0708923c4adb1b31e5c6"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
