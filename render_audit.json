@@ -1,312 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/wawrinka_geneva_1912",
-    "recorded_at": "2026-12-19T09:36:48.000Z",
-    "publication_epoch": 1797673008,
-    "engines": [],
-    "event": "public_watch_revision",
-    "api_acceptance": "not_submitted_for_revision",
-    "public_watch": {
-      "mode": "read_only",
-      "status": "pending",
-      "expected": {
-        "canonical": "https://tennis2025.ru/wawrinka_geneva_1912",
-        "marker": "scheduled",
-        "graph": {
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "WebPage",
-              "@id": "https://tennis2025.ru/wawrinka_geneva_1912",
-              "url": "https://tennis2025.ru/wawrinka_geneva_1912",
-              "name": "Прощальный турнир Стэна Вавринки в Женеве — смотреть онлайн 19 декабря 2026 | Tennis2025",
-              "description": "Стэн Вавринка и Гаэль Монфис в 22:00, парный матч с Роджером Федерером и Энди Марреем в 23:30 МСК. Единый эфир из Женевы 19 декабря 2026.",
-              "inLanguage": "ru",
-              "primaryImageOfPage": {
-                "@id": "https://tennis2025.ru/wawrinka_geneva_1912#cover"
-              },
-              "mainEntity": {
-                "@id": "https://tennis2025.ru/wawrinka_geneva_1912#video"
-              },
-              "video": {
-                "@id": "https://tennis2025.ru/wawrinka_geneva_1912#video"
-              },
-              "about": [
-                {
-                  "@id": "https://tennis2025.ru/wawrinka_geneva_1912#event"
-                },
-                {
-                  "@id": "https://tennis2025.ru/wawrinka_geneva_1912#doubles"
-                }
-              ]
-            },
-            {
-              "@type": "ImageObject",
-              "@id": "https://tennis2025.ru/wawrinka_geneva_1912#cover",
-              "url": "https://static.tildacdn.com/tila3462-3964-4836-b438-646533633334/gpt26sunburst-892044.jpg",
-              "contentUrl": "https://static.tildacdn.com/tila3462-3964-4836-b438-646533633334/gpt26sunburst-892044.jpg",
-              "caption": "Прощальный турнир Стэна Вавринки в Женеве"
-            },
-            {
-              "@type": "SportsEvent",
-              "@id": "https://tennis2025.ru/wawrinka_geneva_1912#event",
-              "url": "https://tennis2025.ru/wawrinka_geneva_1912",
-              "name": "Стэн Вавринка — Гаэль Монфис",
-              "alternateName": [
-                "Stan Wawrinka — Gaël Monfils",
-                "Stan Wawrinka One Last Backhand",
-                "Выставочный турнир Женева · Genève"
-              ],
-              "description": "Стэн Вавринка и Гаэль Монфис в 22:00, парный матч с Роджером Федерером и Энди Марреем в 23:30 МСК. Единый эфир из Женевы 19 декабря 2026.",
-              "startDate": "2026-12-19T22:00:00+03:00",
-              "endDate": "2026-12-19T23:30:00+03:00",
-              "sport": "Tennis",
-              "eventStatus": "https://schema.org/EventScheduled",
-              "location": {
-                "@type": "Place",
-                "name": "Center",
-                "address": {
-                  "@type": "PostalAddress",
-                  "addressLocality": "Genève",
-                  "addressCountry": "CH"
-                }
-              },
-              "competitor": [
-                {
-                  "@type": "Person",
-                  "name": "Стэн Вавринка",
-                  "alternateName": [
-                    "Stan Wawrinka",
-                    "Wawrinka Stan"
-                  ]
-                },
-                {
-                  "@type": "Person",
-                  "name": "Гаэль Монфис",
-                  "alternateName": [
-                    "Gaël Monfils",
-                    "Monfils Gaël"
-                  ]
-                }
-              ],
-              "performer": [
-                {
-                  "@type": "Person",
-                  "name": "Стэн Вавринка",
-                  "alternateName": [
-                    "Stan Wawrinka",
-                    "Wawrinka Stan"
-                  ]
-                },
-                {
-                  "@type": "Person",
-                  "name": "Гаэль Монфис",
-                  "alternateName": [
-                    "Gaël Monfils",
-                    "Monfils Gaël"
-                  ]
-                }
-              ],
-              "image": "https://static.tildacdn.com/tila3462-3964-4836-b438-646533633334/gpt26sunburst-892044.jpg"
-            },
-            {
-              "@type": "SportsEvent",
-              "@id": "https://tennis2025.ru/wawrinka_geneva_1912#doubles",
-              "url": "https://tennis2025.ru/wawrinka_geneva_1912",
-              "name": "Стэн Вавринка / Роджер Федерер — Гаэль Монфис / Энди Маррей",
-              "alternateName": [
-                "Stan Wawrinka / Roger Federer — Gaël Monfils / Andy Murray",
-                "Stan Wawrinka One Last Backhand",
-                "Выставочный турнир Женева · Genève"
-              ],
-              "description": "Стэн Вавринка и Гаэль Монфис в 22:00, парный матч с Роджером Федерером и Энди Марреем в 23:30 МСК. Единый эфир из Женевы 19 декабря 2026.",
-              "startDate": "2026-12-19T23:30:00+03:00",
-              "endDate": "2026-12-20T02:30:00+03:00",
-              "sport": "Tennis",
-              "eventStatus": "https://schema.org/EventScheduled",
-              "location": {
-                "@type": "Place",
-                "name": "Center",
-                "address": {
-                  "@type": "PostalAddress",
-                  "addressLocality": "Genève",
-                  "addressCountry": "CH"
-                }
-              },
-              "competitor": [
-                {
-                  "@type": "Person",
-                  "name": "Стэн Вавринка",
-                  "alternateName": [
-                    "Stan Wawrinka",
-                    "Wawrinka Stan"
-                  ]
-                },
-                {
-                  "@type": "Person",
-                  "name": "Роджер Федерер",
-                  "alternateName": [
-                    "Roger Federer",
-                    "Federer Roger"
-                  ]
-                },
-                {
-                  "@type": "Person",
-                  "name": "Гаэль Монфис",
-                  "alternateName": [
-                    "Gaël Monfils",
-                    "Monfils Gaël"
-                  ]
-                },
-                {
-                  "@type": "Person",
-                  "name": "Энди Маррей",
-                  "alternateName": [
-                    "Andy Murray",
-                    "Murray Andy"
-                  ]
-                }
-              ],
-              "performer": [
-                {
-                  "@type": "Person",
-                  "name": "Стэн Вавринка",
-                  "alternateName": [
-                    "Stan Wawrinka",
-                    "Wawrinka Stan"
-                  ]
-                },
-                {
-                  "@type": "Person",
-                  "name": "Роджер Федерер",
-                  "alternateName": [
-                    "Roger Federer",
-                    "Federer Roger"
-                  ]
-                },
-                {
-                  "@type": "Person",
-                  "name": "Гаэль Монфис",
-                  "alternateName": [
-                    "Gaël Monfils",
-                    "Monfils Gaël"
-                  ]
-                },
-                {
-                  "@type": "Person",
-                  "name": "Энди Маррей",
-                  "alternateName": [
-                    "Andy Murray",
-                    "Murray Andy"
-                  ]
-                }
-              ],
-              "image": "https://static.tildacdn.com/tila3462-3964-4836-b438-646533633334/gpt26sunburst-892044.jpg"
-            },
-            {
-              "@type": "VideoObject",
-              "@id": "https://tennis2025.ru/wawrinka_geneva_1912#video",
-              "name": "Прощальный турнир Стэна Вавринки в Женеве",
-              "description": "Стэн Вавринка и Гаэль Монфис в 22:00, парный матч с Роджером Федерером и Энди Марреем в 23:30 МСК. Единый эфир из Женевы 19 декабря 2026.",
-              "thumbnailUrl": "https://static.tildacdn.com/tila3462-3964-4836-b438-646533633334/gpt26sunburst-892044.jpg",
-              "uploadDate": "2026-12-19T02:22:25+03:00",
-              "embedUrl": "https://ok.ru/videoembed/17460960435917?nochat=1&autoplay=1",
-              "publication": {
-                "@type": "BroadcastEvent",
-                "isLiveBroadcast": true,
-                "startDate": "2026-12-19T22:00:00+03:00",
-                "endDate": "2026-12-20T02:30:00+03:00"
-              },
-              "mainEntityOfPage": {
-                "@id": "https://tennis2025.ru/wawrinka_geneva_1912"
-              },
-              "about": [
-                {
-                  "@id": "https://tennis2025.ru/wawrinka_geneva_1912#event"
-                },
-                {
-                  "@id": "https://tennis2025.ru/wawrinka_geneva_1912#doubles"
-                }
-              ]
-            }
-          ]
-        },
-        "geo": "(function(){\n\"use strict\";\nvar boxes=Array.prototype.slice.call(document.querySelectorAll('template[data-ts-stream]'));\nif(!boxes.length)return;\nvar denied='AE BH DJ DZ EG IQ JO KM KW LB LY MA MR OM PS QA SA SD SO SY TN YE'.split(' '),valid='AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW'.split(' '),seq=0,live=false;\nfunction reset(txt){\nlive=false;\nboxes.forEach(function(t){\nvar host=t.nextElementSibling;\nif(!host||!host.hasAttribute('data-ts-view'))return;\nhost.textContent='';\nif(!txt)return;\nvar status=document.createElement('div');\nstatus.style.cssText='background:#07131e;color:#fff;border-radius:12px;text-align:center;padding:28px 16px;line-height:1.6';\nstatus.setAttribute('role','status');status.textContent=txt;\n\nhost.appendChild(status);\n});\n}\nfunction showPlayers(){\nif(live)return;\nboxes.forEach(function(t){var host=t.nextElementSibling;if(!host||!host.hasAttribute('data-ts-view'))return;host.textContent='';host.appendChild(document.importNode(t.content,true))});\nlive=true;\n}\nfunction check(){\nvar id=++seq;\nfunction lookup(index){\nif(id!==seq)return;\nif(index>1||typeof fetch!=='function'){showPlayers();return}\nvar done=false,ctl=null;\nvar timeout=setTimeout(function(){fail();if(ctl)ctl.abort()},3500);\nfunction fail(){if(done||id!==seq)return;done=true;clearTimeout(timeout);lookup(index+1)}\ntry{\nctl=typeof AbortController==='function'?new AbortController():null;\nvar opt={cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'};\nif(ctl)opt.signal=ctl.signal;\nfetch(index?'https://free.freeipapi.com/api/v1/json':'https://api.country.is/',opt).then(function(r){if(!r.ok)throw Error();return r.json()}).then(function(res){\nif(done||id!==seq)return;\nvar cc=res&&(index?res.countryCode:res.country);\ncc=typeof cc==='string'?cc.trim().toUpperCase():'';\nif(valid.indexOf(cc)<0){fail();return}\ndone=true;clearTimeout(timeout);\nif(denied.indexOf(cc)>=0){reset('Трансляция недоступна в вашем регионе. · البث غير متاح في منطقتك');return}\nshowPlayers();\n}).catch(fail);\n}catch(e){fail()}\n}\nlookup(0)\n}\ncheck();window.addEventListener('online',check);\nwindow.addEventListener('pageshow',function(e){if(e.persisted)check()});\nwindow.addEventListener('pagehide',function(){seq++;reset('')});\nsetInterval(function(){if(live)check()},300000);\n})();",
-        "visible_dates": [
-          "2026-12-19T22:00:00+03:00",
-          "2026-12-19T23:30:00+03:00",
-          "2026-12-20T02:30:00+03:00"
-        ],
-        "main_embed": "https://ok.ru/videoembed/17460960435917?nochat=1&autoplay=1",
-        "cover": "https://static.tildacdn.com/tila3462-3964-4836-b438-646533633334/gpt26sunburst-892044.jpg"
-      },
-      "playback": "pending",
-      "smart_tv": "pending",
-      "video_index": "pending",
-      "observation": {
-        "mode": "read_only",
-        "checked_at": "2026-12-19T13:26:56Z",
-        "status": "html_verified_playback_pending",
-        "http": 200,
-        "sitemap_lastmod": "2026-12-19T09:36:48+00:00",
-        "checks": {
-          "canonical": true,
-          "marker": true,
-          "graph_exact": true,
-          "player_primary": true,
-          "embed_preserved": true,
-          "reserved_view": true,
-          "geo_preserved": true,
-          "visible_dates": true,
-          "cover_preserved": true,
-          "support_copy": true,
-          "ads_preserved": true,
-          "sitemap_fresh": true
-        }
-      }
-    },
-    "inspection_followup": {
-      "mode": "read_only",
-      "checked_at": "2026-12-19T13:27:01Z",
-      "next_check": 1797690410,
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-19T13:27:01.600677+00:00",
-          "http": 403,
-          "search_index": "unavailable",
-          "reason": "unknown",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending"
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T13:27:01.341450+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T02:29:55.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending"
-        }
-      ]
-    },
-    "google_access_observation": {
-      "mode": "read_only",
-      "requested_role": "restricted",
-      "property": "https://tennis2025.ru/",
-      "grant_status": "unconfirmed_in_console",
-      "retry_submission": false,
-      "api_check": "pending"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/gakhov_nagel_1912",
     "recorded_at": "2026-12-19T13:46:12Z",
     "revision": {
@@ -36935,6 +36628,42 @@
     "revision": {
       "google": "upcoming:f7e76d05c4fda9c63f6f0120668d8532d0894b0fcc0c133ea94521e68a1bce4e",
       "yandex": "upcoming:b7030cfec82e7bcd015ae3991c2417d5dc7cfe26d45f60c0499eb27cc78c0c21"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/shelton_shevchenko_2027_0201",
+    "recorded_at": "2027-01-01T22:26:08Z",
+    "revision": {
+      "google": "upcoming:7d849ea98f168ace22787a213eb205c48895d674b5052f224966f9880bdf9137",
+      "yandex": "upcoming:0e153c2f4a33cb43951240f76992aadf4f289737c6da45f497a7a92f9420ea85"
     },
     "engines": [
       {
