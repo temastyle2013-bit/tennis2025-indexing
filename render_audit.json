@@ -37650,5 +37650,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/nohaakugue_gadecki_2027_0201",
+    "recorded_at": "2027-01-01T22:14:24Z",
+    "revision": {
+      "google": "upcoming:40100887fafacfdca34500f31023058a0a671df996fe3ed5ea730d66523ec6e1",
+      "yandex": "upcoming:8a3bdc947392606995ad60f9202bc9609fa69f505973f7c783f08ffeaa4c5ed6"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
