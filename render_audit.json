@@ -36496,5 +36496,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/selekhmeteva_barry_2027_0201",
+    "recorded_at": "2027-01-01T21:06:12Z",
+    "revision": {
+      "google": "upcoming:30c21afaf378c1fccbc9fe7ea71dbe8724fcf71933b803abd5be5927ca788980",
+      "yandex": "upcoming:0d7e0f7c22248ac3a334e6962b6bc8023334dd8f128c9d102020a6f6f68d36ac"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
