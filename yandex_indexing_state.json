@@ -242,7 +242,7 @@
   "accepted-ended:yandex:https://tennis2025.ru/alcaraz_zverev_3012:ended:90ad55bb4c210a9b817678a7003821e0b8a79e2b2ea1a7261afd176246468e77": "ended:90ad55bb4c210a9b817678a7003821e0b8a79e2b2ea1a7261afd176246468e77",
   "accepted-ended:yandex:https://tennis2025.ru/alcaraz_zverev_3012:ended:99c941bf57a2e62762d5db000587e7fb180abe759c8295e35a6fd7f1ff189a0a": "ended:99c941bf57a2e62762d5db000587e7fb180abe759c8295e35a6fd7f1ff189a0a",
   "accepted-ended:yandex:https://tennis2025.ru/musetti_djokovic_3012:ended:f35b54fbc906b4c756fb81e568e2bfcc88e7f6151be82abc7705b10883a41d84": "ended:f35b54fbc906b4c756fb81e568e2bfcc88e7f6151be82abc7705b10883a41d84",
-  "https://tennis2025.ru/shevchenko_prizmic_2027_0101": "aefc7dc34b3e6846bd42269d4d0e9fe7c2c99398325154f95cc000fe2954588f",
+  "https://tennis2025.ru/shevchenko_prizmic_2027_0101": "ended:587672e093f3343dccb3b8803dbe04eb74e57854beb3a9b5bdbc4442e1b71c9f",
   "https://tennis2025.ru/putintseva_vekic_2027_0101": "2fe3c009f01c865e0c9c839e377e8b0e4965c178bb51bf279f7b1c78a783d668",
   "https://tennis2025.ru/kazakhstan_croatia_mixed_2027_0101": "upcoming:8df42a42c76e5f97f170ce49f2078641889947854e16415e5e2f71ccba33bc3d",
   "https://tennis2025.ru/chwalinska_bencic_2027_0101": "upcoming:8a8de23f3e043dd8cf2a05c8e2445cc537715b35bf29cfe9eb3fe5592476cb7d",
@@ -267,5 +267,6 @@
   "accepted-ended:yandex:https://tennis2025.ru/sasnovich_inglis_2027_0101:ended:24bfa2b7c0f2736650537e1bf9011d329998e1681a4110b246aab5bc424af57d": "ended:24bfa2b7c0f2736650537e1bf9011d329998e1681a4110b246aab5bc424af57d",
   "accepted-ended:yandex:https://tennis2025.ru/zakharova_begucrivoi_2027_0101:ended:7c5888ddfae49751b3b2c809daa30b72dbbd99c71619836130c3ab9ff4792ac2": "ended:7c5888ddfae49751b3b2c809daa30b72dbbd99c71619836130c3ab9ff4792ac2",
   "accepted-ended:yandex:https://tennis2025.ru/zhang_hunter_2027_0101:ended:6387bc7d0b8045f5507a2b17538773a0155afc1e0a63e2dd4d537f1c4ac84684": "ended:6387bc7d0b8045f5507a2b17538773a0155afc1e0a63e2dd4d537f1c4ac84684",
-  "accepted-ended:yandex:https://tennis2025.ru/liutova_cabrera_2027_0101:ended:f3cc21efe1a8a4f0db9d280e2bf9072b504796e70ada53b837d11996f2bbe929": "ended:f3cc21efe1a8a4f0db9d280e2bf9072b504796e70ada53b837d11996f2bbe929"
+  "accepted-ended:yandex:https://tennis2025.ru/liutova_cabrera_2027_0101:ended:f3cc21efe1a8a4f0db9d280e2bf9072b504796e70ada53b837d11996f2bbe929": "ended:f3cc21efe1a8a4f0db9d280e2bf9072b504796e70ada53b837d11996f2bbe929",
+  "accepted-ended:yandex:https://tennis2025.ru/shevchenko_prizmic_2027_0101:ended:587672e093f3343dccb3b8803dbe04eb74e57854beb3a9b5bdbc4442e1b71c9f": "ended:587672e093f3343dccb3b8803dbe04eb74e57854beb3a9b5bdbc4442e1b71c9f"
 }

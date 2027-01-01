@@ -25206,5 +25206,41 @@
       "queue_status": "scheduled",
       "next_check": 1798779034
     }
+  },
+  {
+    "url": "https://tennis2025.ru/shevchenko_prizmic_2027_0101",
+    "recorded_at": "2027-01-01T04:36:54Z",
+    "revision": {
+      "google": "ended:a5836d00c5099fc3a8eec7d5f1af936526670e426f0cc7d24c1ddcf8b20c304a",
+      "yandex": "ended:587672e093f3343dccb3b8803dbe04eb74e57854beb3a9b5bdbc4442e1b71c9f"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
