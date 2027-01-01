@@ -248,7 +248,7 @@
   "https://tennis2025.ru/chwalinska_bencic_2027_0101": "upcoming:8a8de23f3e043dd8cf2a05c8e2445cc537715b35bf29cfe9eb3fe5592476cb7d",
   "https://tennis2025.ru/hurkacz_kym_2027_0101": "upcoming:b8cf894ab74c79677bca9dc17e9d7c986739ec00a4db2829756185c8ba069295",
   "https://tennis2025.ru/poland_switzerland_mixed_2027_0101": "upcoming:c913303b2f340d8d075480f10ea0489a9d72ce7e1572d4e9034fb19664c3542d",
-  "https://tennis2025.ru/liutova_cabrera_2027_0101": "ended:f3cc21efe1a8a4f0db9d280e2bf9072b504796e70ada53b837d11996f2bbe929",
+  "https://tennis2025.ru/liutova_cabrera_2027_0101": "ended:fcda333aea8e89b1ecce8130282cc4c36ad3bd7567fb1aa1e1e4d6cc42150259",
   "https://tennis2025.ru/sasnovich_inglis_2027_0101": "ended:24bfa2b7c0f2736650537e1bf9011d329998e1681a4110b246aab5bc424af57d",
   "https://tennis2025.ru/zakharova_begucrivoi_2027_0101": "ended:7c5888ddfae49751b3b2c809daa30b72dbbd99c71619836130c3ab9ff4792ac2",
   "https://tennis2025.ru/oliynykova_gadecki_2027_0101": "ended:dc75ee509cbecd89f53f42d6690e676a0ac4cc504d2e52aba47848ebee749a8b",
@@ -269,5 +269,6 @@
   "accepted-ended:yandex:https://tennis2025.ru/zhang_hunter_2027_0101:ended:6387bc7d0b8045f5507a2b17538773a0155afc1e0a63e2dd4d537f1c4ac84684": "ended:6387bc7d0b8045f5507a2b17538773a0155afc1e0a63e2dd4d537f1c4ac84684",
   "accepted-ended:yandex:https://tennis2025.ru/liutova_cabrera_2027_0101:ended:f3cc21efe1a8a4f0db9d280e2bf9072b504796e70ada53b837d11996f2bbe929": "ended:f3cc21efe1a8a4f0db9d280e2bf9072b504796e70ada53b837d11996f2bbe929",
   "accepted-ended:yandex:https://tennis2025.ru/shevchenko_prizmic_2027_0101:ended:587672e093f3343dccb3b8803dbe04eb74e57854beb3a9b5bdbc4442e1b71c9f": "ended:587672e093f3343dccb3b8803dbe04eb74e57854beb3a9b5bdbc4442e1b71c9f",
-  "accepted-ended:yandex:https://tennis2025.ru/sobolieva_nohaakugue_2027_0101:ended:67a3114776adf16412f1036a6773bb85475fe9185e882f8b456623fb2d838bbf": "ended:67a3114776adf16412f1036a6773bb85475fe9185e882f8b456623fb2d838bbf"
+  "accepted-ended:yandex:https://tennis2025.ru/sobolieva_nohaakugue_2027_0101:ended:67a3114776adf16412f1036a6773bb85475fe9185e882f8b456623fb2d838bbf": "ended:67a3114776adf16412f1036a6773bb85475fe9185e882f8b456623fb2d838bbf",
+  "accepted-ended:yandex:https://tennis2025.ru/liutova_cabrera_2027_0101:ended:fcda333aea8e89b1ecce8130282cc4c36ad3bd7567fb1aa1e1e4d6cc42150259": "ended:fcda333aea8e89b1ecce8130282cc4c36ad3bd7567fb1aa1e1e4d6cc42150259"
 }
