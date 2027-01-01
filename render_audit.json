@@ -23493,5 +23493,47 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/oliynykova_gadecki_2027_0101",
+    "recorded_at": "2027-01-01T03:21:40Z",
+    "revision": {
+      "google": "ended:6d04da139f8475f0548cdb794c75478d7c3e4bbf201278298b158ea097f0313a",
+      "yandex": "ended:dc75ee509cbecd89f53f42d6690e676a0ac4cc504d2e52aba47848ebee749a8b"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]

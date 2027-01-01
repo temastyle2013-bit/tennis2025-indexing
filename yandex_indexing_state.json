@@ -251,7 +251,7 @@
   "https://tennis2025.ru/liutova_cabrera_2027_0101": "ended:39c4f5dca7c8b80e531ec1473f9a2310ff9411c804edc62ad8e3855f8f699e33",
   "https://tennis2025.ru/sasnovich_inglis_2027_0101": "ended:9a78fac2496cce8583a56e064bb2ef0a09cae769d322d81ec2822058d074244d",
   "https://tennis2025.ru/zakharova_begucrivoi_2027_0101": "ended:e24f63800276fafd8dd92d79cce1791c7a6f6e7a0990df649fc0ab8d03d21c51",
-  "https://tennis2025.ru/oliynykova_gadecki_2027_0101": "e78286d614d3ddca4de257e53b38c3e6da066cfde9110ff6a3ec264fb9406999",
+  "https://tennis2025.ru/oliynykova_gadecki_2027_0101": "ended:dc75ee509cbecd89f53f42d6690e676a0ac4cc504d2e52aba47848ebee749a8b",
   "https://tennis2025.ru/kudermetova_sramkova_2027_0101": "0f5071a8e74fa4100d147bdd0f1c1a1014362d20cade203cb4559dc1bf8460f2",
   "https://tennis2025.ru/sobolieva_nohaakugue_2027_0101": "upcoming:740776c6f26324e72a8616e06118167ff02c6ba6b7274c3097a3aadc0d410045",
   "https://tennis2025.ru/zhang_hunter_2027_0101": "8cf5f45e3d834f5a1a645ffa85298822113cde75719d67d1a87a082de86000dd",
@@ -259,5 +259,6 @@
   "https://tennis2025.ru/teichmann_kawa_2027_0101": "upcoming:d4d9c630e59359fd7131af0b9053d144cae95d59b47f8662b0b9edc48c44bf6d",
   "accepted-ended:yandex:https://tennis2025.ru/sasnovich_inglis_2027_0101:ended:9a78fac2496cce8583a56e064bb2ef0a09cae769d322d81ec2822058d074244d": "ended:9a78fac2496cce8583a56e064bb2ef0a09cae769d322d81ec2822058d074244d",
   "accepted-ended:yandex:https://tennis2025.ru/zakharova_begucrivoi_2027_0101:ended:e24f63800276fafd8dd92d79cce1791c7a6f6e7a0990df649fc0ab8d03d21c51": "ended:e24f63800276fafd8dd92d79cce1791c7a6f6e7a0990df649fc0ab8d03d21c51",
-  "accepted-ended:yandex:https://tennis2025.ru/liutova_cabrera_2027_0101:ended:39c4f5dca7c8b80e531ec1473f9a2310ff9411c804edc62ad8e3855f8f699e33": "ended:39c4f5dca7c8b80e531ec1473f9a2310ff9411c804edc62ad8e3855f8f699e33"
+  "accepted-ended:yandex:https://tennis2025.ru/liutova_cabrera_2027_0101:ended:39c4f5dca7c8b80e531ec1473f9a2310ff9411c804edc62ad8e3855f8f699e33": "ended:39c4f5dca7c8b80e531ec1473f9a2310ff9411c804edc62ad8e3855f8f699e33",
+  "accepted-ended:yandex:https://tennis2025.ru/oliynykova_gadecki_2027_0101:ended:dc75ee509cbecd89f53f42d6690e676a0ac4cc504d2e52aba47848ebee749a8b": "ended:dc75ee509cbecd89f53f42d6690e676a0ac4cc504d2e52aba47848ebee749a8b"
 }
