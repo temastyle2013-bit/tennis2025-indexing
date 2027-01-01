@@ -33570,5 +33570,40 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/cobolli_rune_2027_0201",
+    "recorded_at": "2027-01-01T12:56:56Z",
+    "revision": {
+      "google": "upcoming:789b63d1236e1b08278ae0c019108d6c6ca358605c5e472a6e8eb847c34eea9f",
+      "yandex": "upcoming:63afa6da168d0eb48dcd2552a9de5f93532b235d4146679a03cba253572f85cd"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "check_edition": true,
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
