@@ -33675,5 +33675,47 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/stoiana_gorgodze_2027_0201",
+    "recorded_at": "2027-01-01T12:59:36Z",
+    "revision": {
+      "google": "upcoming:493ad4ef421b3b05a17af2f8db9d3f34f90029f2532e2fe52235b146227baee1",
+      "yandex": "upcoming:6f91e35bbbb14ed6f1c984d4c106fe84845d54bd413426f94bbb2731753cc4c6"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
