@@ -36784,5 +36784,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/samson_sakkari_2027_0201",
+    "recorded_at": "2027-01-01T21:13:59Z",
+    "revision": {
+      "google": "upcoming:11bc7ecfd5bf16d633c3a10d742419e9d94e9e636fa304f80d895c5a71e49fe3",
+      "yandex": "upcoming:309223565257ff26cbb72686e28f2a22b3663973b1dac71f410581f4dcb235d5"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
