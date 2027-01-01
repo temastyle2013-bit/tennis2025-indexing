@@ -37614,5 +37614,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/rocha_kwon_2027_0201",
+    "recorded_at": "2027-01-01T22:13:37Z",
+    "revision": {
+      "google": "upcoming:f16cc7f101fac3af6851dee88beb4b25547723c0b5fa94c69fc977f5c8ee383e",
+      "yandex": "upcoming:93313cc399797765c88e148c9759477b3814ca944322aaae6b7fa0b6ce3d3f00"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
