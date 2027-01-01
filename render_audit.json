@@ -24848,7 +24848,72 @@
           "search_index": "not_checked"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2027-01-01T05:06:38.433751+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
+          "sitemap_count": 0,
+          "main_sitemap": false,
+          "referrer_count": 1,
+          "from_home": false,
+          "google_canonical": "https://tennis2025.ru/liutova_cabrera_2027_0101",
+          "user_canonical": "https://tennis2025.ru/liutova_cabrera_2027_0101",
+          "last_crawl": "2026-12-31T07:58:41Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "confirmed",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_before_event"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798780869
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2027-01-01T05:06:32.688121+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2027-01-01T06:04:11.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_before_event",
+            "canonical_unavailable"
+          ],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "scheduled",
+          "next_check": 1798783569
+        }
+      ],
+      "checked_at": "2027-01-01T05:06:38Z",
+      "queue_status": "scheduled",
+      "next_check": 1798780869
+    }
   },
   {
     "url": "https://tennis2025.ru/shevchenko_prizmic_2027_0101",
@@ -25443,7 +25508,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T04:44:19.285786+00:00",
+          "checked_at": "2027-01-01T05:06:51.749372+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -25470,9 +25535,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798779536
+          "next_check": 1798781769
         },
         {
           "engine": "yandex",
@@ -25498,9 +25563,9 @@
           "next_check": 1798782236
         }
       ],
-      "checked_at": "2027-01-01T04:44:21Z",
+      "checked_at": "2027-01-01T05:06:51Z",
       "queue_status": "scheduled",
-      "next_check": 1798779536
+      "next_check": 1798781769
     }
   },
   {
@@ -25686,6 +25751,71 @@
           "search_index": "not_checked"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2027-01-01T05:06:26.885708+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
+          "sitemap_count": 0,
+          "main_sitemap": false,
+          "referrer_count": 1,
+          "from_home": false,
+          "google_canonical": "https://tennis2025.ru/kazakhstan_croatia_mixed_2027_0101",
+          "user_canonical": "https://tennis2025.ru/kazakhstan_croatia_mixed_2027_0101",
+          "last_crawl": "2026-12-30T22:26:52Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "confirmed",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_before_event"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798780869
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2027-01-01T05:06:19.987121+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2026-12-31T04:28:57.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_before_event",
+            "canonical_unavailable"
+          ],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "scheduled",
+          "next_check": 1798783569
+        }
+      ],
+      "checked_at": "2027-01-01T05:06:27Z",
+      "queue_status": "scheduled",
+      "next_check": 1798780869
+    }
   }
 ]
