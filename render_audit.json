@@ -1,51 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/gulin_travaglia_1912",
-    "recorded_at": "2026-12-19T14:01:13Z",
-    "revision": {
-      "google": "dae1ca459df366bc3e966a36c8ac6a04f9f100ecfe6a1438265c625b03a99ae6",
-      "yandex": "a2276f42bcb93e5495895a4ba77e507a0d08cbd0464775fb6737aa7637be64cd"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "unavailable",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-19T14:01:13.005982+00:00",
-          "http": 403,
-          "search_index": "unavailable",
-          "reason": "unknown"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T14:01:12.242116+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T02:24:50.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ]
-  },
-  {
     "url": "https://tennis2025.ru/sharipov_trotter_1912",
     "recorded_at": "2026-12-19T14:04:09Z",
     "revision": {
@@ -36859,6 +36813,48 @@
     "revision": {
       "google": "upcoming:6516dc04ddc10bb513709e903e0372e8404b18c391857f74155d15c23073b9ac",
       "yandex": "upcoming:8cde9f6e89333a65dba946e15f4c825ee33482449dec900d72b3f93348be7251"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/nohaakugue_gadecki_2027_0201",
+    "recorded_at": "2027-01-01T23:04:38Z",
+    "revision": {
+      "google": "upcoming:74a66187c18bc813571157833c2e5a1f9ccbc3b0cdd4020a92934cc2788db068",
+      "yandex": "upcoming:8f2a88a34f00815934c0ed402f780e0df3ba3c38457e32708d1e027b45770577"
     },
     "engines": [
       {
