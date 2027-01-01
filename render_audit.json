@@ -33346,5 +33346,47 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/fils_fery_2027_0201",
+    "recorded_at": "2027-01-01T12:52:04Z",
+    "revision": {
+      "google": "upcoming:c6991082d20b28509e086defe7ab514fd944de9d174a872c4b35474b10ef35bc",
+      "yandex": "upcoming:8933df0c18d07c94a139cdacd73c080d5bf7a14899f4c4ccc3bbb435b39228d5"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
