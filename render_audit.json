@@ -21469,7 +21469,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2026-12-31T18:49:05.342735+00:00",
+          "checked_at": "2027-01-01T03:15:33.810923+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -21496,9 +21496,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 6,
+          "attempts": 7,
           "followup_status": "scheduled",
-          "next_check": 1798771699
+          "next_check": 1798802119
         },
         {
           "engine": "yandex",
@@ -21524,9 +21524,9 @@
           ]
         }
       ],
-      "checked_at": "2026-12-31T18:49:07Z",
+      "checked_at": "2027-01-01T03:15:35Z",
       "queue_status": "scheduled",
-      "next_check": 1798771699
+      "next_check": 1798802119
     }
   },
   {
@@ -22969,7 +22969,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T02:19:21.511126+00:00",
+          "checked_at": "2027-01-01T03:15:49.846787+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -22996,9 +22996,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798771717
+          "next_check": 1798776919
         },
         {
           "engine": "yandex",
@@ -23024,9 +23024,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T02:19:22Z",
+      "checked_at": "2027-01-01T03:15:51Z",
       "queue_status": "scheduled",
-      "next_check": 1798771717
+      "next_check": 1798776919
     }
   },
   {
@@ -23219,7 +23219,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T02:30:40.011485+00:00",
+          "checked_at": "2027-01-01T03:16:06.154173+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -23227,8 +23227,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/zakharova_begucrivoi_2027_0101",
@@ -23246,9 +23246,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798772395
+          "next_check": 1798776919
         },
         {
           "engine": "yandex",
@@ -23274,9 +23274,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T02:30:40Z",
+      "checked_at": "2027-01-01T03:16:06Z",
       "queue_status": "scheduled",
-      "next_check": 1798772395
+      "next_check": 1798776919
     }
   },
   {
