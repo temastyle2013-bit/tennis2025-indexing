@@ -36640,5 +36640,41 @@
         }
       }
     ]
+  },
+  {
+    "url": "https://tennis2025.ru/timofeeva_teichmann_2027_0201",
+    "recorded_at": "2027-01-01T21:09:49Z",
+    "revision": {
+      "google": "upcoming:975f70c79221073ae950deadcbc6309398b0e70b6c52a2e22491d84848dd5808",
+      "yandex": "upcoming:383e63562487aec99746fb5a829b5d965d9672628b3f2e88da9caf88e6b40c3f"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
