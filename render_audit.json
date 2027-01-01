@@ -1,81 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/sharipov_trotter_1912",
-    "recorded_at": "2026-12-19T13:50:21Z",
-    "revision": {
-      "google": "ended:25dee4c45a1f78d81def474ceb51c68f4437b3dd7ad23597b698790e326e1952",
-      "yandex": "ended:86174b6e3d9f6f3f6948d79fa1f0d1206fc5452e479a3a1ec2cffb2e02bf4b7f"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "unavailable",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-19T13:50:21.011843+00:00",
-          "http": 403,
-          "search_index": "unavailable",
-          "reason": "unknown"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T13:50:20.839521+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T01:10:41.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "checked_at": "2026-12-19T13:57:10Z",
-      "next_check": 1797692225,
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-19T13:57:09.539692+00:00",
-          "http": 403,
-          "search_index": "unavailable",
-          "reason": "unknown",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending"
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T13:57:08.941263+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T01:10:41.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending"
-        }
-      ]
-    }
-  },
-  {
     "url": "https://tennis2025.ru/egorova_efremova_1912",
     "recorded_at": "2026-12-19T13:54:16Z",
     "revision": {
@@ -36929,6 +36853,48 @@
     "revision": {
       "google": "upcoming:a744764cd0a7858151612c52e71da432d0094d7fe475b5ca761db9dcbc57566d",
       "yandex": "upcoming:70df744789bb985116aa5179e741da65fe8898b04e88cb55afeacdd34e18b41b"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/sasnovich_cabrera_2027_0201",
+    "recorded_at": "2027-01-01T23:02:50Z",
+    "revision": {
+      "google": "upcoming:9e50bd58941f557ded0cc486b004b6f179b0fb625182c5af2e3e42de1c09d147",
+      "yandex": "upcoming:cbf225d4aaee70d11e8b5edc709b9e8231ab1a4d0fd6dbdd9108ce1880d6c1f8"
     },
     "engines": [
       {
