@@ -36860,7 +36860,72 @@
           "search_index": "not_checked"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2027-01-01T23:55:44.978616+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
+          "sitemap_count": 1,
+          "main_sitemap": true,
+          "referrer_count": 1,
+          "from_home": false,
+          "google_canonical": "https://tennis2025.ru/rocha_kwon_2027_0201",
+          "user_canonical": "https://tennis2025.ru/rocha_kwon_2027_0201",
+          "last_crawl": "2027-01-01T15:55:58Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "confirmed",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_before_event"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798848611
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2027-01-01T23:55:38.181340+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2027-01-02T02:07:28.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "search_confirmed_only",
+          "next_check": null,
+          "verification_gaps": [
+            "canonical_unavailable"
+          ]
+        }
+      ],
+      "checked_at": "2027-01-01T23:55:47Z",
+      "queue_status": "scheduled",
+      "next_check": 1798848611
+    }
   },
   {
     "url": "https://tennis2025.ru/nohaakugue_gadecki_2027_0201",
@@ -37103,6 +37168,71 @@
           "search_index": "not_checked"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2027-01-01T23:55:25.778806+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
+          "sitemap_count": 0,
+          "main_sitemap": false,
+          "referrer_count": 1,
+          "from_home": false,
+          "google_canonical": "https://tennis2025.ru/stoiana_gorgodze_2027_0201",
+          "user_canonical": "https://tennis2025.ru/stoiana_gorgodze_2027_0201",
+          "last_crawl": "2027-01-01T15:55:56Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "confirmed",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_before_event"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798848611
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2027-01-01T23:55:18.082509+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2027-01-02T02:51:16.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "search_confirmed_only",
+          "next_check": null,
+          "verification_gaps": [
+            "canonical_unavailable"
+          ]
+        }
+      ],
+      "checked_at": "2027-01-01T23:55:27Z",
+      "queue_status": "scheduled",
+      "next_check": 1798848611
+    }
   }
 ]
