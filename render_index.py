@@ -2116,6 +2116,44 @@ def draws_relay_2027():
             print('INDEX_DRAW27 retry',type(exc).__name__,getattr(getattr(exc,'response',None),'status_code',0),flush=True)
         time.sleep(20)
 
+def check_jan2_search():
+    """Read the January 2 Webmaster sample once for all published fixtures."""
+    if not enabled() or not 1798789800 < time.time() < 1798797600:return
+    import requests
+    from inspect_index import yandex_result
+    slugs=["stoiana_gorgodze_2027_0201","parry_raducanu_2027_0201","nohaakugue_gadecki_2027_0201","sasnovich_cabrera_2027_0201","fils_fery_2027_0201","cocciaretto_tauson_2027_0201","zhang_yaneva_2027_0201","day_begucrivoi_2027_0201","bronzetti_sramkova_2027_0201","selekhmeteva_barry_2027_0201","montgomery_podoroska_2027_0201","france_greatbritain_mixed_2027_0201","cobolli_rune_2027_0201","timofeeva_teichmann_2027_0201","italy_denmark_mixed_2027_0201","noskova_sakkari_2027_0201","lehecka_tsitsipas_2027_0201","gauff_putintseva_2027_0201","czechia_greece_mixed_2027_0201","shelton_shevchenko_2027_0201","usa_kazakhstan_mixed_2027_0201"]
+    base="https://api.webmaster.yandex.net/v4/user"
+    headers={"Authorization":"OAuth "+ENV["YANDEX_OAUTH_TOKEN"]}
+    def get(api,**params):
+        r=requests.get(api,headers=headers,params=params,timeout=(4,12),allow_redirects=False)
+        r.raise_for_status()
+        return r.json()
+    try:
+        uid=int(get(base)['user_id'])
+        host=f"{base}/{uid}/hosts/https:tennis2025.ru:443"
+        url=host+'/search-urls/in-search/samples'
+        first=get(url,offset=0,limit=100)
+        items=list(first['samples'])
+        count=int(first['count'])
+        def fetch(offset):
+            return get(url,offset=offset,limit=100)['samples']
+        with ThreadPoolExecutor(3) as pool:
+            for batch in pool.map(fetch,range(100,min(count,3000),100)):items.extend(batch)
+        hits=[s for s in slugs if yandex_result(items,RANK_SITE+s)['search_index']=='confirmed']
+        print('JAN2_SEARCH',len(items),count,len(hits),json.dumps(hits),flush=True)
+        status={}
+        for offset in range(0,500,50):
+            tasks=get(host+'/recrawl/queue',offset=offset,limit=50,date_from='2027-01-01T07:57:00Z')['tasks']
+            for row in tasks:
+                target=row['url'].rstrip('/')
+                key=target.split('/')[-1]
+                if key in slugs and target==RANK_SITE+key:
+                    status[key]=max(status.get(key,('','')),(row.get('added_time') or '',row['state']))
+            if len(tasks)<50 or len(status)==len(slugs):break
+        print('JAN2_QUEUE',json.dumps({s:v[1] for s,v in status.items()}),flush=True)
+    except Exception as exc:
+        print('JAN2_CHECK_FAILED',type(exc).__name__,flush=True)
+
 def check_jan1_publications():
     """Confirm Jan 1 meta revisions against the Webmaster queue. Leave ambiguous entries on hold."""
     from datetime import datetime
@@ -2232,6 +2270,7 @@ if __name__=="__main__":
     else:
         if enabled():match_notice(RANK_SITE+'fixture_only_2027_0101',test=True)
         threading.Thread(target=preflight,daemon=True).start()
+        threading.Thread(target=check_jan2_search,daemon=True).start()
         threading.Thread(target=check_jan1_publications,daemon=True).start()
         threading.Thread(target=watch_ok,daemon=True).start()
         threading.Thread(target=cycle_monitor,daemon=True).start()
