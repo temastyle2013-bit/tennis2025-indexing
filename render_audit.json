@@ -36244,7 +36244,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T14:46:56.601098+00:00",
+          "checked_at": "2027-01-01T19:01:54.002062+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -36252,8 +36252,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/poland_switzerland_mixed_2027_0101",
@@ -36271,9 +36271,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798815678
+          "next_check": 1798831879
         },
         {
           "engine": "yandex",
@@ -36299,9 +36299,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T14:46:58Z",
+      "checked_at": "2027-01-01T19:01:56Z",
       "queue_status": "scheduled",
-      "next_check": 1798815678
+      "next_check": 1798831879
     }
   },
   {
@@ -36351,7 +36351,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T14:46:37.001343+00:00",
+          "checked_at": "2027-01-01T19:01:37.059606+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -36378,9 +36378,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798815678
+          "next_check": 1798831879
         },
         {
           "engine": "yandex",
@@ -36406,9 +36406,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T14:46:38Z",
+      "checked_at": "2027-01-01T19:01:37Z",
       "queue_status": "scheduled",
-      "next_check": 1798815678
+      "next_check": 1798831879
     }
   }
 ]
