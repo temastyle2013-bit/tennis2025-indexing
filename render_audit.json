@@ -33586,7 +33586,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T13:36:36.500721+00:00",
+          "checked_at": "2027-01-01T17:52:10.301665+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -33600,22 +33600,20 @@
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/fils_fery_2027_0201",
           "user_canonical": "https://tennis2025.ru/fils_fery_2027_0201",
-          "last_crawl": "2027-01-01T08:01:03Z",
+          "last_crawl": "2027-01-01T15:55:55Z",
           "indexing_state": "INDEXING_ALLOWED",
           "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
           "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ],
-          "attempts": 1,
-          "followup_status": "scheduled",
-          "next_check": 1798811476
+          "current_revision_status": "confirmed",
+          "pending_reasons": [],
+          "attempts": 2,
+          "followup_status": "revision_confirmed",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -33641,9 +33639,8 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T13:36:38Z",
-      "queue_status": "scheduled",
-      "next_check": 1798811476
+      "checked_at": "2027-01-01T17:52:12Z",
+      "queue_status": "closed"
     }
   },
   {
@@ -34093,7 +34090,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T13:36:56.001468+00:00",
+          "checked_at": "2027-01-01T17:52:30.302200+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -34101,28 +34098,26 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/cocciaretto_tauson_2027_0201",
           "user_canonical": "https://tennis2025.ru/cocciaretto_tauson_2027_0201",
-          "last_crawl": "2027-01-01T08:00:33Z",
+          "last_crawl": "2027-01-01T15:55:56Z",
           "indexing_state": "INDEXING_ALLOWED",
           "fetch_state": "SUCCESSFUL",
           "auth_source": "service_readonly",
           "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
           "revision_history_matches": true,
           "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ],
-          "attempts": 1,
-          "followup_status": "scheduled",
-          "next_check": 1798811476
+          "current_revision_status": "confirmed",
+          "pending_reasons": [],
+          "attempts": 2,
+          "followup_status": "revision_confirmed",
+          "next_check": null
         },
         {
           "engine": "yandex",
@@ -34148,9 +34143,8 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T13:36:58Z",
-      "queue_status": "scheduled",
-      "next_check": 1798811476
+      "checked_at": "2027-01-01T17:52:31Z",
+      "queue_status": "closed"
     }
   },
   {
