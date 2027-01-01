@@ -23839,5 +23839,47 @@
       "queue_status": "scheduled",
       "next_check": 1798774894
     }
+  },
+  {
+    "url": "https://tennis2025.ru/kudermetova_sramkova_2027_0101",
+    "recorded_at": "2027-01-01T03:39:30Z",
+    "revision": {
+      "google": "ended:918a262a2f314cc91441cb790a8289e22afa4b889895224ae0e2a3dd7fcb1d39",
+      "yandex": "ended:4970760daeec4af3e00591645e71068b94e28d36071363056728d52616a4b96e"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
