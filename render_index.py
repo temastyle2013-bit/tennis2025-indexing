@@ -2121,8 +2121,8 @@ def check_jan1_publications():
     from datetime import datetime
     import requests
     from bs4 import BeautifulSoup
-    after={"liutova_cabrera_2027_0101":1798777255,"sasnovich_inglis_2027_0101":1798776900,"zakharova_begucrivoi_2027_0101":1798776932,"shevchenko_prizmic_2027_0101":1798777272,"kudermetova_sramkova_2027_0101":1798777028,"oliynykova_gadecki_2027_0101":1798777007,"sobolieva_nohaakugue_2027_0101":1798777526,"putintseva_vekic_2027_0101":1798777054,"timofeeva_kostovic_2027_0101":1798777304,"zhang_hunter_2027_0101":1798777080,"teichmann_kawa_2027_0101":1798777129,"kazakhstan_croatia_mixed_2027_0101":1798777157,"chwalinska_bencic_2027_0101":1798777179,"hurkacz_kym_2027_0101":1798777325,"poland_switzerland_mixed_2027_0101":1798777223}
-    if not enabled() or not 1798776900<=time.time()<1798797600:return
+    after={"oliynykova_gadecki_2027_0101":1798780314,"chwalinska_bencic_2027_0101":1798780602,"sasnovich_inglis_2027_0101":1798780223,"zhang_hunter_2027_0101":1798780412,"timofeeva_kostovic_2027_0101":1798780503,"sobolieva_nohaakugue_2027_0101":1798780365,"kazakhstan_croatia_mixed_2027_0101":1798780579,"poland_switzerland_mixed_2027_0101":1798780690,"shevchenko_prizmic_2027_0101":1798780287,"liutova_cabrera_2027_0101":1798780171,"zakharova_begucrivoi_2027_0101":1798780247,"hurkacz_kym_2027_0101":1798780663,"kudermetova_sramkova_2027_0101":1798780343,"putintseva_vekic_2027_0101":1798780709,"teichmann_kawa_2027_0101":1798780731}
+    if not enabled() or not 1798780080<=time.time()<1798797600:return
     api="https://api.webmaster.yandex.net/v4/user"
     auth={"Authorization":"OAuth "+ENV["YANDEX_OAUTH_TOKEN"]}
     def get(url,params=None):
@@ -2140,7 +2140,7 @@ def check_jan1_publications():
             complete=False
             uncertain=False
             for offset in range(0,500,50):
-                batch=get(queue,dict(offset=offset,limit=50,date_from='2027-01-01T04:13:00Z')).get('tasks')
+                batch=get(queue,dict(offset=offset,limit=50,date_from='2027-01-01T05:08:00Z')).get('tasks')
                 if not isinstance(batch,list):raise ValueError()
                 for item in batch:
                     url=item['url'].rstrip('/')
@@ -2155,7 +2155,7 @@ def check_jan1_publications():
                 if len(batch)<50:
                     complete=True
                     break
-            print('PT_YA_QUEUE',json.dumps({s:latest.get(s,(0,'absent'))[1] for s in after}),flush=True)
+            print('EDITION_YA_QUEUE',json.dumps({s:latest.get(s,(0,'absent'))[1] for s in after}),flush=True)
             if all(s in latest and latest[s][1]=='DONE' for s in after):return
             # Reconcile the one interrupted delivery only when the history proves absence.
             if (not attempted and not uncertain and key not in latest and complete and len(latest)>=13
@@ -2167,11 +2167,21 @@ def check_jan1_publications():
                 if (r.status_code!=200 or len(tags)!=1 or tags[0].get('content')!='2027-01-01T06:20:11+03:00'
                     or [x.get('href') for x in page.select('head link[rel="canonical"]')]!=[url]
                     or not page.select_one('[data-broadcast-status="ended"]')):continue
+                # A past delivery with missing receipt must never be resubmitted.
+                # Only reconcile the new public edition and only after the history
+                # contains the other pages of this batch.
+                from email.utils import parsedate_to_datetime
+                updated=parsedate_to_datetime(r.headers['Last-Modified']).timestamp()
+                if int(updated)!=after[key]:continue
+                documents=[json.loads(s.get_text()) for s in page.select('script[type="application/ld+json"]')]
+                editions=[item.get('datePublished') for d in documents if isinstance(d,dict)
+                          for item in d.get('@graph',[]) if item.get('@type')=='WebPage' and item.get('url')==url]
+                if editions!=[tags[0]['content']]:continue
                 attempted=True
                 result=requests.post(queue,headers=auth,json={'url':url},timeout=20,allow_redirects=False)
-                print('PT_YA_RECOVERY',key,result.status_code,flush=True)
+                print('EDITION_YA_RECOVERY',key,result.status_code,flush=True)
         except Exception as exc:
-            print('PT_YA_PENDING',type(exc).__name__,getattr(getattr(exc,'response',None),'status_code',None),flush=True)
+            print('EDITION_YA_PENDING',type(exc).__name__,getattr(getattr(exc,'response',None),'status_code',None),flush=True)
 
 if __name__=="__main__":
     scripts()
