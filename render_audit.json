@@ -28786,7 +28786,73 @@
         }
       }
     ],
-    "discovery": "announcement_v1"
+    "discovery": "announcement_v1",
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2027-01-01T09:51:33.217470+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
+          "sitemap_count": 0,
+          "main_sitemap": false,
+          "referrer_count": 1,
+          "from_home": false,
+          "google_canonical": "https://tennis2025.ru/france_greatbritain_mixed_2027_0201",
+          "user_canonical": "https://tennis2025.ru/france_greatbritain_mixed_2027_0201",
+          "last_crawl": "2027-01-01T08:02:58Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "confirmed",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "revision_unavailable",
+            "crawl_before_event"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798797963
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2027-01-01T09:51:27.074985+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2027-01-01T11:13:10.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "search_confirmed_only",
+          "next_check": null,
+          "verification_gaps": [
+            "canonical_unavailable"
+          ]
+        }
+      ],
+      "checked_at": "2027-01-01T09:51:33Z",
+      "queue_status": "scheduled",
+      "next_check": 1798797963
+    }
   },
   {
     "url": "https://tennis2025.ru/cobolli_rune_2027_0201",
@@ -30595,7 +30661,75 @@
         }
       }
     ],
-    "discovery": "announcement_v1"
+    "discovery": "announcement_v1",
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2027-01-01T09:51:50.117444+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "not_confirmed",
+          "verdict": "NEUTRAL",
+          "canonical_matches": null,
+          "coverage_state": "URL is unknown to Google",
+          "robots_state": "ROBOTS_TXT_STATE_UNSPECIFIED",
+          "sitemap_count": 0,
+          "main_sitemap": false,
+          "referrer_count": 0,
+          "from_home": false,
+          "google_canonical": null,
+          "user_canonical": null,
+          "last_crawl": null,
+          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
+          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "unavailable",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "revision_unavailable",
+            "crawl_unavailable",
+            "index_not_confirmed",
+            "canonical_unavailable"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798797963
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2027-01-01T09:51:43.318498+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2027-01-01T12:44:58.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "search_confirmed_only",
+          "next_check": null,
+          "verification_gaps": [
+            "canonical_unavailable"
+          ]
+        }
+      ],
+      "checked_at": "2027-01-01T09:51:53Z",
+      "queue_status": "scheduled",
+      "next_check": 1798797963
+    }
   },
   {
     "url": "https://tennis2025.ru/chwalinska_bencic_2027_0101",
@@ -30629,6 +30763,71 @@
           "search_index": "not_checked"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2027-01-01T09:51:19.118293+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
+          "sitemap_count": 0,
+          "main_sitemap": false,
+          "referrer_count": 1,
+          "from_home": false,
+          "google_canonical": "https://tennis2025.ru/chwalinska_bencic_2027_0101",
+          "user_canonical": "https://tennis2025.ru/chwalinska_bencic_2027_0101",
+          "last_crawl": "2026-12-30T22:26:56Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "confirmed",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_before_event"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798797963
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2027-01-01T09:51:12.017268+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2027-01-01T12:09:16.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_before_event",
+            "canonical_unavailable"
+          ],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "scheduled",
+          "next_check": 1798800663
+        }
+      ],
+      "checked_at": "2027-01-01T09:51:19Z",
+      "queue_status": "scheduled",
+      "next_check": 1798797963
+    }
   }
 ]
