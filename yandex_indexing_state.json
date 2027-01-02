@@ -283,7 +283,7 @@
   "accepted-ended:yandex:https://tennis2025.ru/putintseva_vekic_2027_0101:ended:011d41487ee17add24a53be78f2df6b86d3511c3f1e0cfe7fbe8c588bb6b44ea": "ended:011d41487ee17add24a53be78f2df6b86d3511c3f1e0cfe7fbe8c588bb6b44ea",
   "accepted-ended:yandex:https://tennis2025.ru/timofeeva_kostovic_2027_0101:ended:1690c160c31e881f57cff0280a4a815022617a32bad3790fd0b9e042daf077f6": "ended:1690c160c31e881f57cff0280a4a815022617a32bad3790fd0b9e042daf077f6",
   "https://tennis2025.ru/stoiana_gorgodze_2027_0201": "ended:4584d57b3cc246a87bf6c14bc6d134f4d9f8e8c4c4d610481ab906a43d332ef7",
-  "https://tennis2025.ru/parry_raducanu_2027_0201": "5be4f23740cc0945220da2204fff788a3573a58ab4e9e497ac7a2303f5e6efb9",
+  "https://tennis2025.ru/parry_raducanu_2027_0201": "ended:1866a97c9209405aef0d1fa5fc0602558ce826fe59d0fe91acc0704141ca92e5",
   "https://tennis2025.ru/nohaakugue_gadecki_2027_0201": "20c6524248c97b05f5e67bc5fc623a8e29d895999b137862cd56448bc5a9d98d",
   "https://tennis2025.ru/sasnovich_cabrera_2027_0201": "ended:5ae3d13adcac191b3355c6733caadcccb882ae115b06c9ac0d1e01b30d6351b3",
   "https://tennis2025.ru/fils_fery_2027_0201": "adaa6c3c7cd772503564ecc8f759359afaa3149c4cf7cd2a9405303ad3fc5560",
@@ -317,5 +317,6 @@
   "accepted-ended:yandex:https://tennis2025.ru/hurkacz_kym_2027_0101:ended:5ad7b6bf385e50099cc8b6047fe4eb4c38370e3403539b8d1a7d41209d95b2b9": "ended:5ad7b6bf385e50099cc8b6047fe4eb4c38370e3403539b8d1a7d41209d95b2b9",
   "accepted-ended:yandex:https://tennis2025.ru/stoiana_gorgodze_2027_0201:ended:df4e72687772dbaa302dfa3650806a9146f7193c60e9c659736b0be8b6fe0c3f": "ended:df4e72687772dbaa302dfa3650806a9146f7193c60e9c659736b0be8b6fe0c3f",
   "accepted-ended:yandex:https://tennis2025.ru/stoiana_gorgodze_2027_0201:ended:4584d57b3cc246a87bf6c14bc6d134f4d9f8e8c4c4d610481ab906a43d332ef7": "ended:4584d57b3cc246a87bf6c14bc6d134f4d9f8e8c4c4d610481ab906a43d332ef7",
-  "accepted-ended:yandex:https://tennis2025.ru/sasnovich_cabrera_2027_0201:ended:5ae3d13adcac191b3355c6733caadcccb882ae115b06c9ac0d1e01b30d6351b3": "ended:5ae3d13adcac191b3355c6733caadcccb882ae115b06c9ac0d1e01b30d6351b3"
+  "accepted-ended:yandex:https://tennis2025.ru/sasnovich_cabrera_2027_0201:ended:5ae3d13adcac191b3355c6733caadcccb882ae115b06c9ac0d1e01b30d6351b3": "ended:5ae3d13adcac191b3355c6733caadcccb882ae115b06c9ac0d1e01b30d6351b3",
+  "accepted-ended:yandex:https://tennis2025.ru/parry_raducanu_2027_0201:ended:1866a97c9209405aef0d1fa5fc0602558ce826fe59d0fe91acc0704141ca92e5": "ended:1866a97c9209405aef0d1fa5fc0602558ce826fe59d0fe91acc0704141ca92e5"
 }
