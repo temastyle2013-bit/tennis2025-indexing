@@ -1,122 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/milovanova_desai_2212",
-    "recorded_at": "2026-12-22T07:18:32Z",
-    "revision": {
-      "google": "ended:319d824ac8ebb62926f86620c5caac7bc34562e0b3083aacb2d7758e1bf5e279",
-      "yandex": "ended:d68eadaf69e9af11538d802ff2ec90f098764383edc8a86da855671066da52aa"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-22T07:18:31.780134+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/milovanova_desai_2212",
-          "user_canonical": "https://tennis2025.ru/milovanova_desai_2212",
-          "last_crawl": "2026-12-21T16:17:42Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-22T07:18:25.387129+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-22T06:56:09.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T05:58:52.037007+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/milovanova_desai_2212",
-          "user_canonical": "https://tennis2025.ru/milovanova_desai_2212",
-          "last_crawl": "2026-12-21T16:17:42Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch",
-            "crawl_before_event"
-          ],
-          "attempts": 51,
-          "followup_status": "review_required",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-22T18:36:05.740441+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-22T10:18:55.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T05:58:52Z",
-      "queue_status": "closed"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/kuharenko_seidel_2212",
     "recorded_at": "2026-12-22T07:21:51Z",
     "revision": {
@@ -34883,6 +34766,41 @@
     "revision": {
       "google": "upcoming:1964abe0a0d75728947c3ec7a5301809942753c4aac635446ea003bc9e921345",
       "yandex": "upcoming:b665238efea4c07c46d52604453d984e76429a0c0711f306c6b9603de4dd1343"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "check_edition": true,
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/bronzetti_sramkova_2027_0201",
+    "recorded_at": "2027-01-02T01:32:57Z",
+    "revision": {
+      "google": "upcoming:03ef59e795344842abf6a74bf2b5a38b691975b1c97fab5088830f7659d7051b",
+      "yandex": "upcoming:e021bd2b667326b3d96098a79942fa692203628dda1facc09aae6345b6af78e0"
     },
     "engines": [
       {
