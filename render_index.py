@@ -719,7 +719,18 @@ def map_pass(jobs):
     if time.time()-sent<300:return set()
     status=put_main_map(endpoint)
     print('TS_ANNOUNCE_MAP_PUT',status,sorted(ready),flush=True)
-    return ready if status in (200,204) else set()
+    if status in (200,204):
+        for delay in (8,30):
+            time.sleep(delay)
+            try:
+                reply=requests.get(endpoint,headers=headers,timeout=6,allow_redirects=False)
+                reply.raise_for_status()
+                result=reply.json()
+                print('TS_MAP_RECEIPT',json.dumps({k:result.get(k) for k in ('lastSubmitted','lastDownloaded','isPending','errors','warnings')}),flush=True)
+                if not result.get('isPending') and result.get('lastDownloaded')!=doc.get('lastDownloaded'):break
+            except Exception as exc:print('TS_MAP_RECEIPT_PENDING',type(exc).__name__,flush=True)
+        return ready
+    return set()
 
 def watch_announcements():
     if not enabled():return
@@ -1087,7 +1098,7 @@ def catch_up_public_map(doc,targets):
         except (ValueError,AttributeError):return 0
     seen=max(epoch(doc.get(k)) for k in ('lastDownloaded','lastSubmitted'))
     now=time.time()
-    if not seen or now-seen<300:return
+    if not seen or now-seen<3600:return
     candidates=[RANK_SITE+s for s,events in targets.items() if pre_visible(events,now)
                 and re.fullmatch('[a-z0-9_-]{1,120}',s)]
     if not candidates:return
@@ -1124,7 +1135,7 @@ def google_sitemap_health(targets=None):
                 result['review']=bool(int(doc.get('errors') or 0) or lag is None or lag>86400)
                 _gsc_map_due=time.time()+(900 if result['review'] else 3600)
             print('TS_GOOGLE_MAP '+json.dumps(result),flush=True)
-            if response.status_code==200 and targets and result.get('review'):
+            if response.status_code==200 and targets and (result.get('review') or (lag is not None and lag>=3600)):
                 catch_up_public_map(doc,targets)
             if response.status_code not in (403,404):break
     except Exception as exc:print('TS_GOOGLE_MAP_PENDING '+type(exc).__name__,flush=True)
