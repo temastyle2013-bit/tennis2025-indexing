@@ -29326,7 +29326,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T01:53:15.116971+00:00",
+          "checked_at": "2027-01-02T08:46:30.709000+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -29353,9 +29353,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798855672
+          "next_check": 1798881377
         },
         {
           "engine": "yandex",
@@ -29381,9 +29381,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T01:53:17Z",
+      "checked_at": "2027-01-02T08:46:31Z",
       "queue_status": "scheduled",
-      "next_check": 1798855672
+      "next_check": 1798881377
     }
   },
   {
@@ -29433,7 +29433,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T02:07:43.516950+00:00",
+          "checked_at": "2027-01-02T08:46:44.941359+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -29441,8 +29441,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/nohaakugue_gadecki_2027_0201",
@@ -29460,9 +29460,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798856544
+          "next_check": 1798881377
         },
         {
           "engine": "yandex",
@@ -29488,9 +29488,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T02:07:45Z",
+      "checked_at": "2027-01-02T08:46:45Z",
       "queue_status": "scheduled",
-      "next_check": 1798856544
+      "next_check": 1798881377
     }
   },
   {
@@ -33951,7 +33951,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T08:23:45.420929+00:00",
+          "checked_at": "2027-01-02T08:46:59.008785+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -33978,9 +33978,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798879110
+          "next_check": 1798881377
         },
         {
           "engine": "yandex",
@@ -34006,9 +34006,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T08:23:45Z",
+      "checked_at": "2027-01-02T08:47:00Z",
       "queue_status": "scheduled",
-      "next_check": 1798879110
+      "next_check": 1798881377
     }
   },
   {
