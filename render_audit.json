@@ -1,115 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/sharipov_moriya_2012",
-    "recorded_at": "2026-12-20T14:24:10Z",
-    "revision": {
-      "google": "ended:67ea6a4ec4c5b4147e2777ff5ca5a22890b85948a9a9a94d84262cf99b308a4d",
-      "yandex": "ended:0410487fa42f960bfd0afee2d9bf0f6ca640973ce092b5c7712c8f847aaeb16f"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-20T14:24:10.202617+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/sharipov_moriya_2012",
-          "user_canonical": "https://tennis2025.ru/sharipov_moriya_2012",
-          "last_crawl": "2026-12-20T06:59:59Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-20T14:24:03.161091+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T07:16:07.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T04:05:03.781161+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/sharipov_moriya_2012",
-          "user_canonical": "https://tennis2025.ru/sharipov_moriya_2012",
-          "last_crawl": "2026-12-21T12:01:02Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch"
-          ],
-          "attempts": 49,
-          "followup_status": "review_required",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-22T18:51:25.367084+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T17:24:22.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T04:05:05Z",
-      "queue_status": "closed"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/efremova_johnson_2012",
     "recorded_at": "2026-12-20T14:26:01Z",
     "revision": {
@@ -35859,6 +35749,48 @@
     "revision": {
       "google": "upcoming:09ebc3f2be6df1372f3273ec0163f11384dbe44eee4025739ed96294548da3f5",
       "yandex": "upcoming:67f9acb05f2d914e96947a279e6a62ef40fd221455b2a316a1d48baf28c9090c"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/bu_hewitt_2027_0201",
+    "recorded_at": "2027-01-02T01:16:55Z",
+    "revision": {
+      "google": "upcoming:e4f87dd79b8fb3369c0a1c021f6060c5fe53f0a5544c369f3c86c2563860e89d",
+      "yandex": "upcoming:dbe1c2e6d8e41725e20ffef54ef7c849f692a3df257084e4504c3032d38e5f59"
     },
     "engines": [
       {
