@@ -1,123 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/arifullina_sziedat_2512",
-    "recorded_at": "2026-12-24T15:12:44Z",
-    "revision": {
-      "google": "upcoming:54f2fc8135a470d8318de42c031efd9388d60c72f15db6755f4780a375a4980b",
-      "yandex": "upcoming:7aea1d7a0f91258ca653b7e7aafd58b45923d910bd0979106ec7cc5e67ed096d"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-24T15:12:41.727951+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-24T15:12:33.331569+00:00",
-          "http": 200,
-          "samples_checked": 2176,
-          "sample_total": 2176,
-          "sample_cache_age_seconds": 30,
-          "search_index": "not_confirmed",
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-25T05:35:02.539529+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/arifullina_sziedat_2512",
-          "user_canonical": "https://tennis2025.ru/arifullina_sziedat_2512",
-          "last_crawl": "2026-12-24T16:08:35Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch"
-          ],
-          "attempts": 13,
-          "followup_status": "scheduled",
-          "next_check": 1798180465
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-24T16:59:44.651118+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-24T18:12:53.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 2,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-25T05:35:03Z",
-      "queue_status": "scheduled",
-      "next_check": 1798180465
-    }
-  },
-  {
     "url": "https://tennis2025.ru/milovanova_bednarz_2512",
     "recorded_at": "2026-12-24T15:13:28Z",
     "revision": {
@@ -34259,6 +34141,42 @@
         "indexnow_http": [],
         "exit_code": 0,
         "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/cobolli_rune_2027_0201",
+    "recorded_at": "2027-01-02T03:12:30Z",
+    "revision": {
+      "google": "upcoming:fa72ff1ed849be4e927cb42dc6c46bdd9a0fa8f15b00d1fc9d5a958c493d0e75",
+      "yandex": "upcoming:57492f3e9f9f169452836baa38ebce61a5b5171a6c39d6105e12e37966cdf179"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
         "search_index": "not_checked",
         "inspection": {
           "engine": "google",
