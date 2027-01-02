@@ -127,7 +127,7 @@
     "https://tennis2025.ru/samson_sakkari_2027_0201": "ended:0a25a6f8de473d958b7ff4b8b891d2d608459d9f8999111b11e48643d5d537a0",
     "https://tennis2025.ru/lehecka_tsitsipas_2027_0201": "1aae738760a482a7183d2cf4ae2d2a01e3e2e3ce050da9821f63b066b75f4c4a",
     "https://tennis2025.ru/gauff_putintseva_2027_0201": "ended:260d9d47e002c7110de1f85921b200dbbffc8b4455cbc7492850d598b00d431e",
-    "https://tennis2025.ru/czechia_greece_mixed_2027_0201": "1d58159de77558f642716bd154247c01cee3fc48f5e95a1c37b57fc4349511b0",
+    "https://tennis2025.ru/czechia_greece_mixed_2027_0201": "ended:0a5a8cb4925813ed7deee88836fcb1c0ce45ab40a9fa59d577faf4288b42f79c",
     "https://tennis2025.ru/trungelliti_purcell_2027_0201": "ended:089cee52c2662eba99f5f0971ac890029ed23eaebd6b54b352723ad513ef7972",
     "https://tennis2025.ru/svajda_dimitrov_2027_0201": "ended:3a56a458a389e2eeb87782d3de2dd3d02019d912c8e30e1451b9032bbafec6ba",
     "https://tennis2025.ru/fearnley_muller_2027_0201": "ended:b807fab5f7ad650188b81d35af02b2ac291688ecb63423759fa48c54d9be5f5a",
@@ -148,7 +148,7 @@
     "https://tennis2025.ru/zhang_yaneva_2027_0201": "ended:63ad804be3b08494967bbde41901234a66530a5d0e82dae43db3b85fa4e220f3",
     "https://tennis2025.ru/timofeeva_teichmann_2027_0201": "ended:2a61d147325e3e1f9da6f231ceb3e64e2e06893dd2dc3da46f9134ba5e6d6659"
   },
-  "count": 14,
+  "count": 15,
   "day": "2027-01-02",
   "previous_ended": {
     "https://tennis2025.ru/demin_honda_1412": "ended:28effbb8d3a7423982f66e89a9e68759382bf822291672871f3bb8ed0e080ad3",
@@ -377,6 +377,7 @@
     "accepted-ended:google:https://tennis2025.ru/virtanen_gojo_2027_0201:ended:715547db2935fbae72e1a4525d4662aa1ccfb4f0b241f89294af336720ed431c": "ended:715547db2935fbae72e1a4525d4662aa1ccfb4f0b241f89294af336720ed431c",
     "accepted-ended:google:https://tennis2025.ru/basavareddy_shimabukuro_2027_0201:ended:3bbd42c7268b4ffbc386e318ef3aa05923a0dd81b355984d0238a349426d32b9": "ended:3bbd42c7268b4ffbc386e318ef3aa05923a0dd81b355984d0238a349426d32b9",
     "accepted-ended:google:https://tennis2025.ru/italy_denmark_mixed_2027_0201:ended:7f917f64c1c495bedbef63ceb9b9a7afdcc0098313607fd465dd26079802248c": "ended:7f917f64c1c495bedbef63ceb9b9a7afdcc0098313607fd465dd26079802248c",
-    "accepted-ended:google:https://tennis2025.ru/gauff_putintseva_2027_0201:ended:260d9d47e002c7110de1f85921b200dbbffc8b4455cbc7492850d598b00d431e": "ended:260d9d47e002c7110de1f85921b200dbbffc8b4455cbc7492850d598b00d431e"
+    "accepted-ended:google:https://tennis2025.ru/gauff_putintseva_2027_0201:ended:260d9d47e002c7110de1f85921b200dbbffc8b4455cbc7492850d598b00d431e": "ended:260d9d47e002c7110de1f85921b200dbbffc8b4455cbc7492850d598b00d431e",
+    "accepted-ended:google:https://tennis2025.ru/czechia_greece_mixed_2027_0201:ended:0a5a8cb4925813ed7deee88836fcb1c0ce45ab40a9fa59d577faf4288b42f79c": "ended:0a5a8cb4925813ed7deee88836fcb1c0ce45ab40a9fa59d577faf4288b42f79c"
   }
 }

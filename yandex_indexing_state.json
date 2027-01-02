@@ -300,7 +300,7 @@
   "https://tennis2025.ru/noskova_sakkari_2027_0201": "38e9e483f0a84b76366204ffa7bcf6dcfa74639531abd57aeaf065e310a56ad6",
   "https://tennis2025.ru/lehecka_tsitsipas_2027_0201": "2e2cc4862b020c9647d25af889c225785700867d9797fdfa6bdeb8f948afb8f6",
   "https://tennis2025.ru/gauff_putintseva_2027_0201": "ended:663ec47f631410bb4fdb067e1ef0c74e3150431635854af526e0cbb1c5619e54",
-  "https://tennis2025.ru/czechia_greece_mixed_2027_0201": "f392faacc8e7e80dc01dfc2d4341e436a8a53a5d618523571bd9259056a96440",
+  "https://tennis2025.ru/czechia_greece_mixed_2027_0201": "ended:10e71e68bd5e1328e6fdad6581a87fb9c2931a955444b6191f32e1e492035d88",
   "https://tennis2025.ru/shelton_shevchenko_2027_0201": "e5d30ddffbccba1356681b3d708d8b2275270110dbc87644be602478ca420148",
   "https://tennis2025.ru/usa_kazakhstan_mixed_2027_0201": "upcoming:71c684e01cac4773b1a8bc54a7ac1bd46b039c2f7d7ec123e265c6afb55a2624",
   "https://tennis2025.ru/trungelliti_purcell_2027_0201": "ended:9dfc6ac4637ac0ea2b8478580ca57d895b7ef865be81636918090bb4fb628400",
@@ -340,5 +340,6 @@
   "accepted-ended:yandex:https://tennis2025.ru/virtanen_gojo_2027_0201:ended:47bf6ff541218e9415c806233c7b6426784a8d9462bb049cf7cb45671d85f9bc": "ended:47bf6ff541218e9415c806233c7b6426784a8d9462bb049cf7cb45671d85f9bc",
   "accepted-ended:yandex:https://tennis2025.ru/basavareddy_shimabukuro_2027_0201:ended:08a42a1732df021db90f368693f571b7db2d056d0776d99c0072e60a92bfe88f": "ended:08a42a1732df021db90f368693f571b7db2d056d0776d99c0072e60a92bfe88f",
   "accepted-ended:yandex:https://tennis2025.ru/italy_denmark_mixed_2027_0201:ended:e768ee130912e2c9b86e37e0012fff38ff005953dcffd9b014ff155f08a6accb": "ended:e768ee130912e2c9b86e37e0012fff38ff005953dcffd9b014ff155f08a6accb",
-  "accepted-ended:yandex:https://tennis2025.ru/gauff_putintseva_2027_0201:ended:663ec47f631410bb4fdb067e1ef0c74e3150431635854af526e0cbb1c5619e54": "ended:663ec47f631410bb4fdb067e1ef0c74e3150431635854af526e0cbb1c5619e54"
+  "accepted-ended:yandex:https://tennis2025.ru/gauff_putintseva_2027_0201:ended:663ec47f631410bb4fdb067e1ef0c74e3150431635854af526e0cbb1c5619e54": "ended:663ec47f631410bb4fdb067e1ef0c74e3150431635854af526e0cbb1c5619e54",
+  "accepted-ended:yandex:https://tennis2025.ru/czechia_greece_mixed_2027_0201:ended:10e71e68bd5e1328e6fdad6581a87fb9c2931a955444b6191f32e1e492035d88": "ended:10e71e68bd5e1328e6fdad6581a87fb9c2931a955444b6191f32e1e492035d88"
 }
