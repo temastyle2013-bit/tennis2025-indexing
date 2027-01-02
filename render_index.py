@@ -1217,17 +1217,91 @@ def watch_positions():
         pause=min((t['due']-time.time() for t in RANK_TRACK.values()),default=600)
         RANK_WAKE.wait(min(600,max(30,pause)))
 
+_coverage_ready=threading.Event()
+_coverage={}
+_covered={}
+_coverage_lock=threading.Lock()
+
+def cover_match(url,start,checks):
+    if not enabled() or checks.get('robots_block') is not False:return
+    if not all(checks.get(k) for k in ('direct','canonical','sitemap','dates','clocks','video_fields','embeds')):return
+    phase={'scheduled':'upcoming','live_start':'live','live':'live','ended':'ended'}.get(checks.get('marker'))
+    if not phase or not re.fullmatch(r'https://tennis2025\.ru/[a-z0-9_-]{1,120}',url):return
+    with _coverage_lock:
+        _coverage[url]=(start,phase)
+
+def cover_due(work):
+    now=time.time()
+    with _coverage_lock:
+        for u,(start,_) in list(_coverage.items()):
+            if start<now-86400:
+                del _coverage[u]
+                _covered.pop(u,None)
+        targets=list(_coverage.items())
+    pending=work/'render_pending.json'
+    blocked=set(holds(work))|set(json.loads(pending.read_text()) if pending.exists() else {})
+    jobs=[]
+    for url,(start,phase) in targets:
+        if url in blocked or (start+10800)//86400!=(now+10800)//86400:continue
+        if phase=='upcoming' and not 0<start-now<=3600:continue
+        prev=_covered.get(url)
+        if prev and prev[:2]==(start,phase) and (phase!='upcoming' or now-prev[2]<900):continue
+        jobs.append((url,start,phase))
+    return sorted(jobs,key=lambda job:(job[2]!='live',_covered.get(job[0],(0,0,0))[2],job[1]))[:8]
+
+def coverage_needed(work,url,phase,modified):
+    if url in holds(work) or url in REMOVED_THROUGH:return False
+    state=revision_state(work,url)
+    def stage(v):
+        if not v:return 'missing'
+        return v.split(':')[0] if ':' in v else 'live'
+    phases=[stage(v) for v in state.values()]
+    if any(advanced(phase,p) for p in phases):return False
+    audit=work/'render_audit.json'
+    rows=json.loads(audit.read_text()) if audit.exists() else []
+    latest=next((r for r in reversed(rows) if r.get('url')==url),None)
+    if latest:
+        if latest.get('public_watch') or retired_receipt(latest):return False
+        stamp=RankTime.fromisoformat(latest['recorded_at'].replace('Z','+00:00')).timestamp()
+        if stamp>=modified and all(p==phase for p in phases):return False
+    return True
+
+def cover_public(url,start,phase):
+    from email.utils import parsedate_to_datetime
+    import requests
+    from bs4 import BeautifulSoup
+    r=requests.get(url,timeout=(3,6),allow_redirects=False,headers={'Cache-Control':'no-cache'})
+    if r.status_code!=200:return
+    modified=parsedate_to_datetime(r.headers['Last-Modified']).timestamp()
+    if not start-86400<=modified<=time.time()-75:return
+    page=BeautifulSoup(r.content,'html.parser')
+    if [t.get('href') for t in page.select('link[rel="canonical"]')]!=[url]:return
+    if phase=='upcoming' and not page.select_one('p[data-ts-fresh^="hour:"]'):return
+    if public_phase(url)!=phase:return
+    prev=_covered.get(url)
+    if prev and prev[:2]==(start,phase) and prev[3]==modified:return
+    ok=run(url,coverage=(phase,modified))
+    _covered[url]=(start,phase,time.time(),modified)
+    print('TS_COVER',url,phase,ok,flush=True)
+
+def transient_refusal(record):
+    return record.get('http') in ([500],[502],[503],[504]) and not record.get('indexnow_http')
+
 def watch_inspection():
     # Use existing Render service, not ChatGPT or Actions scheduling.
-    time.sleep(10)
+    _coverage_ready.wait(65)
     while True:
         try:
             if enabled():
-                for url,rev in run(None,scan=True):
+                finals,jobs=run(None,scan=True)
+                for url,rev in finals:
                     try:
                         if public_final(url):
                             print('FINAL_RECONCILE',url,run(url,recover=rev),flush=True)
                     except Exception as exc:print('FINAL_PENDING',url,type(exc).__name__,flush=True)
+                for job in jobs:
+                    try:cover_public(*job)
+                    except Exception as exc:print('TS_COVER_PENDING',job[0],type(exc).__name__,flush=True)
                 run(None,read_only=True)
         except Exception as exc:
             print('INDEX_READ_ONLY pending',type(exc).__name__,flush=True)
@@ -1309,7 +1383,7 @@ def verify_jan1_edition():
         time.sleep(20)
         edition_recrawl(url,inspect_only=True)
 
-def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=None):
+def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=None, coverage=None):
     with LOCK, tempfile.TemporaryDirectory() as tmp:
         base={"PATH":ENV["PATH"],"HOME":tmp,"LANG":"C.UTF-8"}
         ask=Path(tmp)/"ask"
@@ -1324,7 +1398,7 @@ def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=No
         for name in FILES[:2]:
             if not isinstance(json.loads((work/name).read_text()),dict):
                 raise ValueError()
-        if scan:return recovery_rows(work)
+        if scan:return recovery_rows(work),cover_due(work)
         if read_only:
             reconcile(work,git)
             pending=work/"render_pending.json"
@@ -1341,6 +1415,8 @@ def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=No
             return next((u for u in reversed(pages) if re.fullmatch(r"https://tennis2025\.ru/[a-z0-9_-]{1,120}",u)),None)
         pending=work/"render_pending.json"
         queue=json.loads(pending.read_text()) if pending.exists() else {}
+        if coverage is not None:
+            if url in queue or not coverage_needed(work,url,*coverage):return 'already_checked_or_protected'
         def save():
             pending.write_text(json.dumps(queue,sort_keys=True,indent=2)+"\n")
             git("add","--",pending.name,*[f for f in FILES if (work/f).exists()])
@@ -1369,7 +1445,7 @@ def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=No
         queue[url]="inflight"
         save()
         if accepted: accepted.set()
-        def execute(pair):
+        def execute(pair,second=False):
             i,code=pair
             try:
                 env=dict(base,TENNIS2025_TARGET_URL=url)
@@ -1381,6 +1457,10 @@ def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=No
                     re.findall(r"^(?:New submissions|Errors|Remaining quota|Remaining daily limit|Deferred public reads): [0-9]+$",result.stdout,re.M),flush=True)
                 ok=result.returncode==0 and "Errors: 0" in result.stdout and not re.search(r"Daily limit reached|Daily quota exhausted|Deferred until next run|Deferred public reads: [1-9]|Temporary failures: [1-9]|Blocked pages .*: [1-9]",result.stdout)
                 evidence=engine_evidence(i,result.stdout,url,result.returncode)
+                if not second and not ok and transient_refusal(evidence):
+                    print('TS_ENGINE_RETRY',url,i,evidence['http'],flush=True)
+                    time.sleep(3)
+                    return execute(pair,True)
                 if i==1 and ok and 'New submissions: 0' in result.stdout and 'Skipped noncanonical:' not in result.stdout and 'Skipped previously accepted' not in result.stdout and not evidence['http']:
                     evidence['check_edition']=True
                 return ok,evidence
@@ -1397,12 +1477,13 @@ def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=No
                 evidence=by_engine[record['engine']]
                 record['search_index']=evidence['search_index']
                 record['inspection']=evidence
-            append_audit(work,url,records)
+            if coverage is None or any(not success or rec['http'] or rec['indexnow_http'] for success,rec in results):
+                append_audit(work,url,records)
             failed=[i for i,(success,record) in zip(engines,results)
                     if not success and record.get('api_acceptance')!='confirmed']
             ok=not failed
         if ok: del queue[url]
-        else: queue[url]=failed if accepted or recover is not None else "retry"
+        else: queue[url]=failed if accepted or recover is not None or coverage is not None else "retry"
         save()
         print('INDEX_RECEIPT_SAVED',url,ok,flush=True)
         if ok and 1 in engines and results[engines.index(1)][1].get('check_edition') and not retry and recover is None:
@@ -1880,11 +1961,13 @@ def cycle_read():
                 geo=bool(page.select_one('script#ts-geo-v1')),sitemap=(url in sitemap if sitemap else None),
                 canonical=[a.get('href') for a in page.select('link[rel="canonical"]')]==[url])
             remember_verified_match(slug,page._ts_raw,result)
+            cover_match(url,ru[slug][0].timestamp(),result)
             if announcement:
                 for field in ('video_fields','focus','url_sync','embeds'):result[field]=None
         except Exception as exc:result={'pending':type(exc).__name__}
         print('TS_CYCLE',slug,json.dumps(result),flush=True)
     with ThreadPoolExecutor(2) as pool:list(pool.map(check,list(ru)[:60]))
+    _coverage_ready.set()
     print('TS_CYCLE_COUNT',len(ru),len(en),flush=True)
 
 cycle_event=threading.Event()
