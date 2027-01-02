@@ -1,105 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/efremova_johnson_2012",
-    "recorded_at": "2026-12-19T23:42:18Z",
-    "revision": {
-      "google": "upcoming:05df8bdd7420a9c0c9238f56a1a42eea1476eac0190c148bfbd71585c91a1286",
-      "yandex": "upcoming:a020186275512f2ca72800913d2be722bd1ed2a3025d08245bccd230dad8e5f8"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-19T23:42:18.850522+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T23:42:12.183209+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T01:48:18.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "checked_at": "2026-12-20T03:53:52Z",
-      "next_check": 1797742400,
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-20T03:53:52.220407+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/efremova_johnson_2012",
-          "user_canonical": "https://tennis2025.ru/efremova_johnson_2012",
-          "last_crawl": "2026-12-20T00:22:17Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "confirmed",
-          "pending_reasons": []
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-20T03:53:45.651072+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T02:42:24.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "canonical_unavailable"
-          ]
-        }
-      ]
-    }
-  },
-  {
     "url": "https://tennis2025.ru/alexandrova_garland_2012",
     "recorded_at": "2026-12-19T23:43:01Z",
     "revision": {
@@ -36890,6 +36790,42 @@
     "revision": {
       "google": "25e945278734d702fc2f09fac20daafe01e7c16c813f4d22bfad4da4b8b28aaf",
       "yandex": "20c6524248c97b05f5e67bc5fc623a8e29d895999b137862cd56448bc5a9d98d"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/sasnovich_cabrera_2027_0201",
+    "recorded_at": "2027-01-02T00:54:13Z",
+    "revision": {
+      "google": "e844dbbcd75a901a9b8bb40ee199425bf32be7607178fe41763864dc7c4dac82",
+      "yandex": "c9f21039a6f3ff3d1d875b3529ea4af9a7d05f6477c76f2e472ce28bd0049fed"
     },
     "engines": [
       {
