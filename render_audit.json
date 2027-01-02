@@ -1,109 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/alexandrova_garland_2012",
-    "recorded_at": "2026-12-19T22:13:29Z",
-    "revision": {
-      "google": null,
-      "yandex": "9f514631b8f29f79a973ba2255c829282d657aaefc295ed9f3c1b803ce6475b2"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-19T22:13:29.260892+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T22:13:20.683090+00:00",
-          "http": 200,
-          "samples_checked": 2719,
-          "sample_total": 2719,
-          "sample_cache_age_seconds": 98,
-          "search_index": "not_confirmed"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "checked_at": "2026-12-19T23:38:14Z",
-      "next_check": 1797727063,
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-19T23:38:11.980686+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "different",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch",
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_different"
-          ]
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T23:38:14.379673+00:00",
-          "http": 200,
-          "samples_checked": 2723,
-          "sample_total": 2723,
-          "search_index": "not_confirmed",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_unavailable"
-          ]
-        }
-      ]
-    }
-  },
-  {
     "url": "https://tennis2025.ru/sharipov_moriya_2012",
     "recorded_at": "2026-12-19T23:40:25Z",
     "revision": {
@@ -37155,6 +37051,48 @@
         "indexnow_http": [],
         "exit_code": 0,
         "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/lehecka_tsitsipas_2027_0201",
+    "recorded_at": "2027-01-02T00:48:49Z",
+    "revision": {
+      "google": "upcoming:eb7ad4e629c4093bd3dd782ca7d7711a4e1c559a8e936772e0e3fe21785a901a",
+      "yandex": "upcoming:1afeddbe868b7977ec9b0bc78694213c0719e68527112904d0d96da89ef25df3"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
         "search_index": "not_checked",
         "inspection": {
           "engine": "google",
