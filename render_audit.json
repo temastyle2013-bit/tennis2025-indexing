@@ -1,120 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/medvedev_musetti_2712",
-    "recorded_at": "2026-12-26T19:59:05Z",
-    "revision": {
-      "google": null,
-      "yandex": "42e05fab8b0fb4e1957c59da96932feb1ede5df37612f11410c0e5f80d7ef719"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-26T19:59:02.494350+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T19:58:54.495725+00:00",
-          "http": 200,
-          "samples_checked": 2837,
-          "sample_total": 2837,
-          "sample_cache_age_seconds": 17,
-          "search_index": "not_confirmed",
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-26T20:10:05.448061+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "different",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch",
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_different"
-          ],
-          "attempts": 1,
-          "followup_status": "scheduled",
-          "next_check": 1798319364
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T20:09:59.357717+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-26T22:59:09.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-26T20:10:05Z",
-      "queue_status": "scheduled",
-      "next_check": 1798319364
-    }
-  },
-  {
     "url": "https://tennis2025.ru/zverev_ruud_2712",
     "recorded_at": "2026-12-26T19:59:34Z",
     "revision": {
@@ -33975,6 +33860,48 @@
     "revision": {
       "google": "ended:2a61d147325e3e1f9da6f231ceb3e64e2e06893dd2dc3da46f9134ba5e6d6659",
       "yandex": "ended:ea525a49b2e4ec644c4a1159766fab98753a7a18f6d5106396a7a4d1e3e79b5a"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/gauff_putintseva_2027_0201",
+    "recorded_at": "2027-01-02T08:04:18Z",
+    "revision": {
+      "google": "upcoming:f679c9e54fea148d78dd798d9e6d5698fd09cf0cc44d082aca35f779ba2c8b07",
+      "yandex": "upcoming:d3fc8983aeef46863a62264043a84153390b07cd690642e682a9e8045b37891d"
     },
     "engines": [
       {
