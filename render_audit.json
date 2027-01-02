@@ -29183,7 +29183,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T04:29:16.011251+00:00",
+          "checked_at": "2027-01-02T10:05:57.841198+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -29210,9 +29210,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798865023
+          "next_check": 1798886144
         },
         {
           "engine": "yandex",
@@ -29238,9 +29238,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T04:29:17Z",
+      "checked_at": "2027-01-02T10:05:58Z",
       "queue_status": "scheduled",
-      "next_check": 1798865023
+      "next_check": 1798886144
     }
   },
   {
@@ -31150,7 +31150,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T04:42:28.708086+00:00",
+          "checked_at": "2027-01-02T10:06:11.709287+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -31177,9 +31177,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798865829
+          "next_check": 1798886144
         },
         {
           "engine": "yandex",
@@ -31205,9 +31205,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T04:42:29Z",
+      "checked_at": "2027-01-02T10:06:12Z",
       "queue_status": "scheduled",
-      "next_check": 1798865829
+      "next_check": 1798886144
     }
   },
   {
@@ -33789,7 +33789,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T09:32:43.009790+00:00",
+          "checked_at": "2027-01-02T10:06:24.713150+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -33797,8 +33797,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/italy_denmark_mixed_2027_0201",
@@ -33816,9 +33816,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798884119
+          "next_check": 1798887944
         },
         {
           "engine": "yandex",
@@ -33844,9 +33844,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T09:32:45Z",
+      "checked_at": "2027-01-02T10:06:26Z",
       "queue_status": "scheduled",
-      "next_check": 1798884119
+      "next_check": 1798887944
     }
   },
   {
