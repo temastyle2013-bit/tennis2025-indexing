@@ -1,123 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/rublev_zhang_2612",
-    "recorded_at": "2026-12-26T02:14:06Z",
-    "revision": {
-      "google": "bbd73cf3a26222a30fc11b28f45b67f1f36d3b2f42dbf28af9258cb41712d0ad",
-      "yandex": "b68030ad020e451555b10d0207e1501374fe572bd3578257014d140e3b4e0eff"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-26T02:14:04.796751+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/rublev_zhang_2612",
-          "user_canonical": "https://tennis2025.ru/rublev_zhang_2612",
-          "last_crawl": "2026-12-26T00:06:02Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T02:13:59.595798+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-26T02:07:35.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-26T04:35:10.335379+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/rublev_zhang_2612",
-          "user_canonical": "https://tennis2025.ru/rublev_zhang_2612",
-          "last_crawl": "2026-12-26T00:06:02Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch",
-            "crawl_before_event"
-          ],
-          "attempts": 3,
-          "followup_status": "scheduled",
-          "next_check": 1798263273
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T02:26:02.998021+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-26T05:14:38.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-26T04:35:10Z",
-      "queue_status": "scheduled",
-      "next_check": 1798263273
-    }
-  },
-  {
     "url": "https://tennis2025.ru/lys_wang_xiyu_2612",
     "recorded_at": "2026-12-26T03:42:42Z",
     "revision": {
@@ -34142,6 +34024,42 @@
         "indexnow_http": [],
         "exit_code": 0,
         "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/basavareddy_shimabukuro_2027_0201",
+    "recorded_at": "2027-01-02T05:04:51Z",
+    "revision": {
+      "google": "upcoming:eb74d19e57a4ca457689d428648bfb0bdab3290cd07fa0704324f1a8e9d29cfe",
+      "yandex": "upcoming:4faeb7b461e10ed4e89c240f304e31cf092baef9dc27477db3072270db5dd590"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
         "search_index": "not_checked",
         "inspection": {
           "engine": "google",
