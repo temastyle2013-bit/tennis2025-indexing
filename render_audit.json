@@ -1,117 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/alexandrova_garland_2012",
-    "recorded_at": "2026-12-20T14:37:23Z",
-    "revision": {
-      "google": "bfd5f011f0946fc75d982e8b9594b2ca571881a712e7e16489ef3dcd309cdb62",
-      "yandex": "26a9f0c35db54cb69a8d685214a2e9150587e858a2574b1efb114c7b52f07bd3"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-20T14:37:23.463098+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/alexandrova_garland_2012",
-          "user_canonical": "https://tennis2025.ru/alexandrova_garland_2012",
-          "last_crawl": "2026-12-20T14:33:38Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-20T14:37:17.189336+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T03:47:23.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T05:42:57.880676+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/alexandrova_garland_2012",
-          "user_canonical": "https://tennis2025.ru/alexandrova_garland_2012",
-          "last_crawl": "2026-12-23T22:43:11Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch"
-          ],
-          "attempts": 48,
-          "followup_status": "review_required",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-22T19:08:51.027247+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-21T12:21:07.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T05:42:58Z",
-      "queue_status": "closed"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/gakhov_weis_2012",
     "recorded_at": "2026-12-20T16:16:04Z",
     "revision": {
@@ -35587,6 +35475,48 @@
     "revision": {
       "google": "bfe53fd2cb22af8dc7f5f224704bfa0a07d93713ac039450bb593e13ab6a0f4c",
       "yandex": "dfc1ceb3537e14e940286059d31c3da82f1bea8840541178b29978ac735764f0"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/czechia_greece_mixed_2027_0201",
+    "recorded_at": "2027-01-02T01:22:35Z",
+    "revision": {
+      "google": "upcoming:d717c8cf1c43bb1dc8bf3635e97f2f13b007da69d609450ac29eaf026ce5f4f1",
+      "yandex": "upcoming:2a7250bc5df0f15615cf546317c98761b46ba81bcbb2edb80c269fe16464ca81"
     },
     "engines": [
       {
