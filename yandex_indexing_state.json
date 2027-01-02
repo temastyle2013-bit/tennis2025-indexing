@@ -288,7 +288,7 @@
   "https://tennis2025.ru/sasnovich_cabrera_2027_0201": "ended:5ae3d13adcac191b3355c6733caadcccb882ae115b06c9ac0d1e01b30d6351b3",
   "https://tennis2025.ru/fils_fery_2027_0201": "ended:c5cbf1c68cc3f4e998b14fbe0a109f67ff7bf0eec50c33b9bc2be39ec6551974",
   "https://tennis2025.ru/cocciaretto_tauson_2027_0201": "ended:968bdb832b5a67a30aacc17b86c8dd9913513ca82bf2ab6c00321a4a60d2c14b",
-  "https://tennis2025.ru/zhang_yaneva_2027_0201": "43788317e19af0efd903a8538ba3d4f252401c6d41b1e1a9974ffb66fdbd6927",
+  "https://tennis2025.ru/zhang_yaneva_2027_0201": "ended:f78c3ad50d6ac47ebbb207de1ab3a649c9f25353e566ecc82136ed800a3f3fc9",
   "https://tennis2025.ru/day_begucrivoi_2027_0201": "ended:996eb5b38c9852df7b6569950a09511ef961836889722c4ed95374c47b239d40",
   "https://tennis2025.ru/bronzetti_sramkova_2027_0201": "ended:6f6fa1fb933aab2b4bcddacf306c6c316bd7aa449bdd720a1e15e164ec36c944",
   "https://tennis2025.ru/selekhmeteva_barry_2027_0201": "ended:844270e7906059cfb91c5503428dc41a73a5a79f3be74803c3826fc21977d85b",
@@ -332,5 +332,6 @@
   "accepted-ended:yandex:https://tennis2025.ru/fils_fery_2027_0201:ended:c5cbf1c68cc3f4e998b14fbe0a109f67ff7bf0eec50c33b9bc2be39ec6551974": "ended:c5cbf1c68cc3f4e998b14fbe0a109f67ff7bf0eec50c33b9bc2be39ec6551974",
   "accepted-ended:yandex:https://tennis2025.ru/france_greatbritain_mixed_2027_0201:ended:83fdf8f629c58344a753f33d58578fc6efc7135637fcd3e963a24d6aaa99b108": "ended:83fdf8f629c58344a753f33d58578fc6efc7135637fcd3e963a24d6aaa99b108",
   "accepted-ended:yandex:https://tennis2025.ru/svajda_dimitrov_2027_0201:ended:74b589cfa1d61507b7e85fdbe0e10b9e257c3173b8170260c54bac484d80dd0b": "ended:74b589cfa1d61507b7e85fdbe0e10b9e257c3173b8170260c54bac484d80dd0b",
-  "accepted-ended:yandex:https://tennis2025.ru/bronzetti_sramkova_2027_0201:ended:6f6fa1fb933aab2b4bcddacf306c6c316bd7aa449bdd720a1e15e164ec36c944": "ended:6f6fa1fb933aab2b4bcddacf306c6c316bd7aa449bdd720a1e15e164ec36c944"
+  "accepted-ended:yandex:https://tennis2025.ru/bronzetti_sramkova_2027_0201:ended:6f6fa1fb933aab2b4bcddacf306c6c316bd7aa449bdd720a1e15e164ec36c944": "ended:6f6fa1fb933aab2b4bcddacf306c6c316bd7aa449bdd720a1e15e164ec36c944",
+  "accepted-ended:yandex:https://tennis2025.ru/zhang_yaneva_2027_0201:ended:f78c3ad50d6ac47ebbb207de1ab3a649c9f25353e566ecc82136ed800a3f3fc9": "ended:f78c3ad50d6ac47ebbb207de1ab3a649c9f25353e566ecc82136ed800a3f3fc9"
 }

@@ -1,92 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/milovanova_seidel_2612",
-    "recorded_at": "2026-12-26T09:06:00Z",
-    "revision": {
-      "google": "ended:269602e27ae0f29b584d57732f7fd4c24adc0dfb6e5d212b25891a751f888f97",
-      "yandex": "ended:8dc218648b19cdb22155e88bbfdea1ca8b2cd4505694ff7c0eadc6c4299e763a"
-    },
-    "engines": [
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T09:05:53.568750+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-26T09:56:27.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T02:27:29.682572+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/milovanova_seidel_2612",
-          "user_canonical": "https://tennis2025.ru/milovanova_seidel_2612",
-          "last_crawl": "2026-12-26T08:27:28Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ],
-          "attempts": 14,
-          "followup_status": "review_required",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T10:09:47.861399+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-26T12:06:38.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 2,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T02:27:31Z",
-      "queue_status": "closed"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/andreeva_swiatek_2612",
     "recorded_at": "2026-12-26T09:31:34Z",
     "revision": {
@@ -33972,6 +33885,48 @@
     "revision": {
       "google": "upcoming:593f13d2ca2fc4886251abd08379bc015b223d705b466641287f8f76a9d7a0d5",
       "yandex": "upcoming:0a0dd3ecde50713070fb7c088eb08e4902b3c7acdc75eb074b0e53020ab84356"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/zhang_yaneva_2027_0201",
+    "recorded_at": "2027-01-02T05:41:18Z",
+    "revision": {
+      "google": "ended:63ad804be3b08494967bbde41901234a66530a5d0e82dae43db3b85fa4e220f3",
+      "yandex": "ended:f78c3ad50d6ac47ebbb207de1ab3a649c9f25353e566ecc82136ed800a3f3fc9"
     },
     "engines": [
       {
