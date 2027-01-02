@@ -1,105 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/chwalinska_wang_2712",
-    "recorded_at": "2026-12-27T21:06:07Z",
-    "revision": {
-      "google": "ended:14905b709dd7fa1b58d8a6bb0ae350c4ca403a4e9e0227712d29909424c5e3f7",
-      "yandex": "ended:2287413f4a37197f54b836b83d9831b380976cf2428dc0425a7a3bf64b343c00"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "google",
-          "search_index": "not_checked"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "yandex",
-          "search_index": "not_checked"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-30T05:34:27.664190+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "coverage_state": "Submitted and indexed",
-          "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
-          "referrer_count": 0,
-          "from_home": false,
-          "google_canonical": "https://tennis2025.ru/chwalinska_wang_2712",
-          "user_canonical": "https://tennis2025.ru/chwalinska_wang_2712",
-          "last_crawl": "2026-12-27T08:31:37Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ],
-          "attempts": 12,
-          "followup_status": "review_required",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-31T04:38:27.194294+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-27T07:28:55.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event",
-            "canonical_unavailable"
-          ],
-          "attempts": 8,
-          "canonical_conflict_open": false,
-          "followup_status": "review_required",
-          "next_check": null
-        }
-      ],
-      "checked_at": "2026-12-31T04:38:28Z",
-      "queue_status": "closed"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/zverev_djokovic_2812",
     "recorded_at": "2026-12-27T21:26:29Z",
     "revision": {
@@ -32837,6 +32737,43 @@
     "revision": {
       "google": null,
       "yandex": "0e7a13e8aefd6cba3bed62604b122554163f62cc1a851cc36237d269a43bc7d4"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ],
+    "discovery": "announcement_v1"
+  },
+  {
+    "url": "https://tennis2025.ru/dedura_faria_2027_0301",
+    "recorded_at": "2027-01-02T14:16:05Z",
+    "revision": {
+      "google": null,
+      "yandex": "b47267f12959370185bbc2808b32f34919cd0901a632f918a9078a158ec2bc3c"
     },
     "engines": [
       {
