@@ -1,111 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/kuharenko_seidel_2212",
-    "recorded_at": "2026-12-21T13:12:52Z",
-    "revision": {
-      "google": "upcoming:dd5857da06dec050f6ab64f13c454fb5129a70587207a5a423cd84b5c95f60a6",
-      "yandex": "upcoming:4eb67326066e00f847c4fc817430fdb4bdab0f199d04cec1dac715b5565c7681"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-21T13:12:52.136352+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-21T13:12:43.382535+00:00",
-          "http": 200,
-          "samples_checked": 2166,
-          "sample_total": 2166,
-          "sample_cache_age_seconds": 48,
-          "search_index": "not_confirmed"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "checked_at": "2026-12-22T02:50:33Z",
-      "next_check": 1797911405,
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-22T02:50:33.324491+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/kuharenko_seidel_2212",
-          "user_canonical": "https://tennis2025.ru/kuharenko_seidel_2212",
-          "last_crawl": "2026-12-21T16:17:43Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "confirmed",
-          "pending_reasons": []
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-22T02:50:27.213257+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-21T16:13:22.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "canonical_unavailable"
-          ]
-        }
-      ]
-    }
-  },
-  {
     "url": "https://tennis2025.ru/milovanova_desai_2212",
     "recorded_at": "2026-12-22T03:55:57Z",
     "revision": {
@@ -35243,6 +35137,48 @@
     "revision": {
       "google": "upcoming:03ae24fbb12d208d6e8ab432be611ac036d97f6dfd586d2958cf484628cf3d5f",
       "yandex": "upcoming:978d28f4e9a0808e88593fc6da95819514edd6797c3cc7e9cf2d21c5292f6ab8"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/day_begucrivoi_2027_0201",
+    "recorded_at": "2027-01-02T01:28:15Z",
+    "revision": {
+      "google": "upcoming:1964abe0a0d75728947c3ec7a5301809942753c4aac635446ea003bc9e921345",
+      "yandex": "upcoming:b665238efea4c07c46d52604453d984e76429a0c0711f306c6b9603de4dd1343"
     },
     "engines": [
       {
