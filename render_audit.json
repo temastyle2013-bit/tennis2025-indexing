@@ -1,117 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/gakhov_weis_2012",
-    "recorded_at": "2026-12-20T16:16:04Z",
-    "revision": {
-      "google": "ended:a017e98bc9cc98472b5b05103ad771ceea4ff2667a0ca8541ece884de5f009d7",
-      "yandex": "ended:86518ee3fd164190739f5cbf4a9b58f1a960320e30cfe8234ef6d12698282335"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-20T16:16:03.776664+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/gakhov_weis_2012",
-          "user_canonical": "https://tennis2025.ru/gakhov_weis_2012",
-          "last_crawl": "2026-12-20T06:53:23Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-20T16:15:57.669504+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T16:50:23.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T02:27:00.283307+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/gakhov_weis_2012",
-          "user_canonical": "https://tennis2025.ru/gakhov_weis_2012",
-          "last_crawl": "2026-12-20T17:31:21Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch"
-          ],
-          "attempts": 48,
-          "followup_status": "review_required",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-22T19:08:30.869651+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-21T11:25:45.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T02:27:02Z",
-      "queue_status": "closed"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/efremova_johnson_2012",
     "recorded_at": "2026-12-20T16:21:21Z",
     "revision": {
@@ -35517,6 +35405,48 @@
     "revision": {
       "google": "upcoming:d717c8cf1c43bb1dc8bf3635e97f2f13b007da69d609450ac29eaf026ce5f4f1",
       "yandex": "upcoming:2a7250bc5df0f15615cf546317c98761b46ba81bcbb2edb80c269fe16464ca81"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/cocciaretto_tauson_2027_0201",
+    "recorded_at": "2027-01-02T01:24:03Z",
+    "revision": {
+      "google": "upcoming:648b11f1b4791340a03e187c065747d58e8a50639ae70e5f581fb21a3e66a368",
+      "yandex": "upcoming:1c01c84fa7c65249b20c7fb7d525832cb22905264ad2607e85f6dbea3d1f0b33"
     },
     "engines": [
       {
