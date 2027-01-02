@@ -25497,7 +25497,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T10:39:55.910216+00:00",
+          "checked_at": "2027-01-02T20:04:00.451809+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -25524,9 +25524,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798889967
+          "next_check": 1798927421
         },
         {
           "engine": "yandex",
@@ -25552,9 +25552,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T10:39:57Z",
+      "checked_at": "2027-01-02T20:04:01Z",
       "queue_status": "scheduled",
-      "next_check": 1798889967
+      "next_check": 1798927421
     }
   },
   {
@@ -28243,7 +28243,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T10:51:18.709732+00:00",
+          "checked_at": "2027-01-02T20:04:18.950856+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -28251,8 +28251,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/basavareddy_shimabukuro_2027_0201",
@@ -28270,9 +28270,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798890637
+          "next_check": 1798927421
         },
         {
           "engine": "yandex",
@@ -28298,9 +28298,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T10:51:19Z",
+      "checked_at": "2027-01-02T20:04:21Z",
       "queue_status": "scheduled",
-      "next_check": 1798890637
+      "next_check": 1798927421
     }
   },
   {
