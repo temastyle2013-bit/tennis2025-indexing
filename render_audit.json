@@ -1,106 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/bublik_zhang_2712",
-    "recorded_at": "2026-12-27T09:13:12Z",
-    "revision": {
-      "google": "ended:4b19ff2a88dc51bb20aa4772fc71bbaf32fdfa8fadf52f2946dc54aa970f6647",
-      "yandex": "ended:c0e97c7787508242b6f88b7f83fc6ccae83886a7f57e68880933964cd48c1b9b"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "google",
-          "search_index": "not_checked"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "yandex",
-          "search_index": "not_checked"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T17:22:10.312557+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/bublik_zhang_2712",
-          "user_canonical": "https://tennis2025.ru/bublik_zhang_2712",
-          "last_crawl": "2026-12-27T08:31:36Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ],
-          "attempts": 6,
-          "followup_status": "scheduled",
-          "next_check": 1798420920
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-27T09:21:23.793742+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-27T12:15:05.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T17:22:11Z",
-      "queue_status": "scheduled",
-      "next_check": 1798420920
-    }
-  },
-  {
     "url": "https://tennis2025.ru/bu_zhang_rublev_bublik_2712",
     "recorded_at": "2026-12-27T10:41:06Z",
     "revision": {
@@ -33590,6 +33489,43 @@
     "revision": {
       "google": null,
       "yandex": "4f50bd1c6136ea88bcff1ace48bd20889a601c48b3e013252039bb5f27f75396"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ],
+    "discovery": "announcement_v1"
+  },
+  {
+    "url": "https://tennis2025.ru/maristany_hontama_2027_0301",
+    "recorded_at": "2027-01-02T14:01:26Z",
+    "revision": {
+      "google": null,
+      "yandex": "728de4b5cf437b59e56c4705cc7d4b4dfe154e2c97cfcde9fb9dbd02f8e2aa7e"
     },
     "engines": [
       {
