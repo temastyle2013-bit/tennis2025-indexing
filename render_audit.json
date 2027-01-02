@@ -1,122 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/sabalenka_rybakina_2612",
-    "recorded_at": "2026-12-25T21:14:10Z",
-    "revision": {
-      "google": "upcoming:b9e27e761325b9bb63a00bc70342d61835a486ccf079f61911b30ce3ce7286d5",
-      "yandex": "upcoming:51d5610ae1afccc64426874482b2d0b0983d695387b6f03063bbd2f36fd98fcc"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-25T21:14:08.842270+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-25T21:13:59.140295+00:00",
-          "http": 200,
-          "samples_checked": 2827,
-          "sample_total": 2827,
-          "sample_cache_age_seconds": 75,
-          "search_index": "not_confirmed",
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T05:26:48.282627+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/sabalenka_rybakina_2612",
-          "user_canonical": "https://tennis2025.ru/sabalenka_rybakina_2612",
-          "last_crawl": "2026-12-26T15:29:00Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch"
-          ],
-          "attempts": 23,
-          "followup_status": "review_required",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-25T21:42:29.542631+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-26T00:14:10.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T05:26:50Z",
-      "queue_status": "closed"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/bublik_bu_2612",
     "recorded_at": "2026-12-25T21:15:04Z",
     "revision": {
@@ -34471,5 +34354,47 @@
       "queue_status": "scheduled",
       "next_check": 1798866523
     }
+  },
+  {
+    "url": "https://tennis2025.ru/virtanen_gojo_2027_0201",
+    "recorded_at": "2027-01-02T05:01:21Z",
+    "revision": {
+      "google": "upcoming:29f0789b196218bc86b8119659287a5c847c93891750f77f68940c51339df1f0",
+      "yandex": "upcoming:520f3234d30bc248b76c4b072740ed460087ea32a1bd64da01ae59900c9310b9"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
