@@ -1,122 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/bartone_nulkar_2212",
-    "recorded_at": "2026-12-22T05:04:24Z",
-    "revision": {
-      "google": "ended:83f688ee3d7cf73a76c560e7d8283bab60dd448182fca05e4c5ff9553b391676",
-      "yandex": "ended:6776de2eba9726f2ec86af564b359b2841e8445714f32183802428035feabdc2"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-22T05:04:24.323297+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/bartone_nulkar_2212",
-          "user_canonical": "https://tennis2025.ru/bartone_nulkar_2212",
-          "last_crawl": "2026-12-21T16:17:43Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-22T05:04:18.190742+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-22T07:08:17.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T06:31:07.857074+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/bartone_nulkar_2212",
-          "user_canonical": "https://tennis2025.ru/bartone_nulkar_2212",
-          "last_crawl": "2026-12-21T16:17:43Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch",
-            "crawl_before_event"
-          ],
-          "attempts": 50,
-          "followup_status": "review_required",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-22T18:51:36.623646+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-22T08:11:09.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T06:31:07Z",
-      "queue_status": "closed"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/milovanova_desai_2212",
     "recorded_at": "2026-12-22T07:18:32Z",
     "revision": {
@@ -34965,6 +34848,41 @@
     "revision": {
       "google": "upcoming:648b11f1b4791340a03e187c065747d58e8a50639ae70e5f581fb21a3e66a368",
       "yandex": "upcoming:1c01c84fa7c65249b20c7fb7d525832cb22905264ad2607e85f6dbea3d1f0b33"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "check_edition": true,
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/day_begucrivoi_2027_0201",
+    "recorded_at": "2027-01-02T01:32:02Z",
+    "revision": {
+      "google": "upcoming:1964abe0a0d75728947c3ec7a5301809942753c4aac635446ea003bc9e921345",
+      "yandex": "upcoming:b665238efea4c07c46d52604453d984e76429a0c0711f306c6b9603de4dd1343"
     },
     "engines": [
       {
