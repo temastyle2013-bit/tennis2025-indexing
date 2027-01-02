@@ -292,7 +292,7 @@
   "https://tennis2025.ru/day_begucrivoi_2027_0201": "ended:996eb5b38c9852df7b6569950a09511ef961836889722c4ed95374c47b239d40",
   "https://tennis2025.ru/bronzetti_sramkova_2027_0201": "a6cbe5b567f1471baca7641dfbce2675baa5a1e5e959f67dd8f43634858281a2",
   "https://tennis2025.ru/selekhmeteva_barry_2027_0201": "ended:844270e7906059cfb91c5503428dc41a73a5a79f3be74803c3826fc21977d85b",
-  "https://tennis2025.ru/montgomery_podoroska_2027_0201": "342502f14cbf8011d3f0c8e4653e14145ecb64aa6db34a7efcad27ad8156128b",
+  "https://tennis2025.ru/montgomery_podoroska_2027_0201": "ended:1d0e0a4503a65f7ac8711a3aad06aeb0e3fe442ed5961793ab6971630dc0aec2",
   "https://tennis2025.ru/france_greatbritain_mixed_2027_0201": "862573135fe2073d1945a2d3de032b9492ea38d462403962414fd11e7383dd80",
   "https://tennis2025.ru/cobolli_rune_2027_0201": "upcoming:57492f3e9f9f169452836baa38ebce61a5b5171a6c39d6105e12e37966cdf179",
   "https://tennis2025.ru/timofeeva_teichmann_2027_0201": "e3fc7d1d9d4490b7cb8480a5d163ccbd484b876c26f6f213442cfda35a49ed8c",
@@ -326,5 +326,6 @@
   "accepted-ended:yandex:https://tennis2025.ru/trungelliti_purcell_2027_0201:ended:9dfc6ac4637ac0ea2b8478580ca57d895b7ef865be81636918090bb4fb628400": "ended:9dfc6ac4637ac0ea2b8478580ca57d895b7ef865be81636918090bb4fb628400",
   "accepted-ended:yandex:https://tennis2025.ru/fearnley_muller_2027_0201:ended:c78564aa0680692288855fc4a7901862d52cfc40318e379df1177db4e3bbe0e6": "ended:c78564aa0680692288855fc4a7901862d52cfc40318e379df1177db4e3bbe0e6",
   "accepted-ended:yandex:https://tennis2025.ru/bu_hewitt_2027_0201:ended:bbffa686db1144a76bed888f5f6a9d1491ea4cd5df9cbdd2694285a8c45ce55f": "ended:bbffa686db1144a76bed888f5f6a9d1491ea4cd5df9cbdd2694285a8c45ce55f",
-  "accepted-ended:yandex:https://tennis2025.ru/day_begucrivoi_2027_0201:ended:996eb5b38c9852df7b6569950a09511ef961836889722c4ed95374c47b239d40": "ended:996eb5b38c9852df7b6569950a09511ef961836889722c4ed95374c47b239d40"
+  "accepted-ended:yandex:https://tennis2025.ru/day_begucrivoi_2027_0201:ended:996eb5b38c9852df7b6569950a09511ef961836889722c4ed95374c47b239d40": "ended:996eb5b38c9852df7b6569950a09511ef961836889722c4ed95374c47b239d40",
+  "accepted-ended:yandex:https://tennis2025.ru/montgomery_podoroska_2027_0201:ended:1d0e0a4503a65f7ac8711a3aad06aeb0e3fe442ed5961793ab6971630dc0aec2": "ended:1d0e0a4503a65f7ac8711a3aad06aeb0e3fe442ed5961793ab6971630dc0aec2"
 }
