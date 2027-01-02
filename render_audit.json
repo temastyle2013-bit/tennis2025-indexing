@@ -1,124 +1,6 @@
 [
   {
     "url": "https://tennis2025.ru/milovanova_bednarz_2512",
-    "recorded_at": "2026-12-25T07:08:47Z",
-    "revision": {
-      "google": "c5bbc7a49e5e71f2b9b51a2c472cdff0cc65661825d818436bf5d98a32c3eeb8",
-      "yandex": "f2884d14bd18234899e777d870dbfa4c777da6f8c8fb4ef7067fa5b6512aa144"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-25T07:08:46.641076+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/milovanova_bednarz_2512",
-          "user_canonical": "https://tennis2025.ru/milovanova_bednarz_2512",
-          "last_crawl": "2026-12-24T16:08:37Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-25T07:08:40.442157+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-24T18:13:59.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-25T08:14:50.244381+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/milovanova_bednarz_2512",
-          "user_canonical": "https://tennis2025.ru/milovanova_bednarz_2512",
-          "last_crawl": "2026-12-24T16:08:37Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch",
-            "crawl_before_event"
-          ],
-          "attempts": 2,
-          "followup_status": "scheduled",
-          "next_check": 1798190057
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-25T08:14:43.875257+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-25T10:08:44.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event",
-            "canonical_unavailable"
-          ],
-          "attempts": 2,
-          "canonical_conflict_open": false,
-          "followup_status": "scheduled",
-          "next_check": 1798193657
-        }
-      ],
-      "checked_at": "2026-12-25T08:14:51Z",
-      "queue_status": "scheduled",
-      "next_check": 1798190057
-    }
-  },
-  {
-    "url": "https://tennis2025.ru/milovanova_bednarz_2512",
     "recorded_at": "2026-12-25T08:30:23Z",
     "revision": {
       "google": "ended:4ca0f9fabdd48689148fde86e0feb33cef21c12708b0930d2d415856271c46ab",
@@ -34313,6 +34195,48 @@
     "revision": {
       "google": "ended:4ed02bcaba65e259b8fbfa329a21d1f84218237ca137e185c3527b821569a852",
       "yandex": "ended:bbffa686db1144a76bed888f5f6a9d1491ea4cd5df9cbdd2694285a8c45ce55f"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/day_begucrivoi_2027_0201",
+    "recorded_at": "2027-01-02T04:02:22Z",
+    "revision": {
+      "google": "ended:c58642dafc893584278d9482c7d7da12c96789ab54c8a918f12c090fd754d5e4",
+      "yandex": "ended:996eb5b38c9852df7b6569950a09511ef961836889722c4ed95374c47b239d40"
     },
     "engines": [
       {

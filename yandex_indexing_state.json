@@ -289,7 +289,7 @@
   "https://tennis2025.ru/fils_fery_2027_0201": "7c7102563f7a4ca1206608dbfd50666d545d3a49a6ade13ce2f1781686b892c4",
   "https://tennis2025.ru/cocciaretto_tauson_2027_0201": "a7d4aadc9bb43938e6a38c7e475dc18a041607effc581424631f7b314c94c905",
   "https://tennis2025.ru/zhang_yaneva_2027_0201": "upcoming:e8fd23c9e9438f2c44a35bd3e21a63d9148e50b9fb5e71e1ee115b8f71ea92bc",
-  "https://tennis2025.ru/day_begucrivoi_2027_0201": "ended:dbf17b7633dafaa81f143e220e5375e31df3db0c63e8dc8f7a254d628f23f3b1",
+  "https://tennis2025.ru/day_begucrivoi_2027_0201": "ended:996eb5b38c9852df7b6569950a09511ef961836889722c4ed95374c47b239d40",
   "https://tennis2025.ru/bronzetti_sramkova_2027_0201": "a6cbe5b567f1471baca7641dfbce2675baa5a1e5e959f67dd8f43634858281a2",
   "https://tennis2025.ru/selekhmeteva_barry_2027_0201": "ended:844270e7906059cfb91c5503428dc41a73a5a79f3be74803c3826fc21977d85b",
   "https://tennis2025.ru/montgomery_podoroska_2027_0201": "342502f14cbf8011d3f0c8e4653e14145ecb64aa6db34a7efcad27ad8156128b",
@@ -325,5 +325,6 @@
   "accepted-ended:yandex:https://tennis2025.ru/day_begucrivoi_2027_0201:ended:dbf17b7633dafaa81f143e220e5375e31df3db0c63e8dc8f7a254d628f23f3b1": "ended:dbf17b7633dafaa81f143e220e5375e31df3db0c63e8dc8f7a254d628f23f3b1",
   "accepted-ended:yandex:https://tennis2025.ru/trungelliti_purcell_2027_0201:ended:9dfc6ac4637ac0ea2b8478580ca57d895b7ef865be81636918090bb4fb628400": "ended:9dfc6ac4637ac0ea2b8478580ca57d895b7ef865be81636918090bb4fb628400",
   "accepted-ended:yandex:https://tennis2025.ru/fearnley_muller_2027_0201:ended:c78564aa0680692288855fc4a7901862d52cfc40318e379df1177db4e3bbe0e6": "ended:c78564aa0680692288855fc4a7901862d52cfc40318e379df1177db4e3bbe0e6",
-  "accepted-ended:yandex:https://tennis2025.ru/bu_hewitt_2027_0201:ended:bbffa686db1144a76bed888f5f6a9d1491ea4cd5df9cbdd2694285a8c45ce55f": "ended:bbffa686db1144a76bed888f5f6a9d1491ea4cd5df9cbdd2694285a8c45ce55f"
+  "accepted-ended:yandex:https://tennis2025.ru/bu_hewitt_2027_0201:ended:bbffa686db1144a76bed888f5f6a9d1491ea4cd5df9cbdd2694285a8c45ce55f": "ended:bbffa686db1144a76bed888f5f6a9d1491ea4cd5df9cbdd2694285a8c45ce55f",
+  "accepted-ended:yandex:https://tennis2025.ru/day_begucrivoi_2027_0201:ended:996eb5b38c9852df7b6569950a09511ef961836889722c4ed95374c47b239d40": "ended:996eb5b38c9852df7b6569950a09511ef961836889722c4ed95374c47b239d40"
 }
