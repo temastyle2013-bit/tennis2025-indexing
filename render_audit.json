@@ -1,130 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/alexandrova_zheng_1912",
-    "recorded_at": "2026-12-19T15:22:34Z",
-    "revision": {
-      "google": "7a8e097edec24df1fea3545a323d362bfc2be5c851f3c640cc24cf27bfe661d7",
-      "yandex": "53c9ec0c0e15c947a6fdbc61488d19ff5c7a911c6052013d28ac025fd378f0d6"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "unavailable",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-19T15:22:34.363281+00:00",
-          "http": 403,
-          "search_index": "unavailable",
-          "reason": "unknown",
-          "inspection_attempts": [
-            {
-              "property": "https://tennis2025.ru/",
-              "http": 403,
-              "status": "PERMISSION_DENIED",
-              "reasons": []
-            },
-            {
-              "property": "sc-domain:tennis2025.ru",
-              "http": 403,
-              "status": "PERMISSION_DENIED",
-              "reasons": []
-            }
-          ],
-          "url_prefix_access": {
-            "http": 404,
-            "reasons": [
-              "notFound"
-            ]
-          }
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T15:22:34.035003+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T02:29:58.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T04:53:57.406355+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/alexandrova_zheng_1912",
-          "user_canonical": "https://tennis2025.ru/alexandrova_zheng_1912",
-          "last_crawl": "2026-12-19T00:25:47Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch",
-            "crawl_before_event"
-          ],
-          "attempts": 50,
-          "followup_status": "review_required",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-22T18:25:42.707563+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T07:26:24.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T04:53:57Z",
-      "queue_status": "closed"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/gakhov_nagel_1912",
     "recorded_at": "2026-12-19T16:35:37Z",
     "revision": {
@@ -37234,5 +37109,47 @@
       "queue_status": "scheduled",
       "next_check": 1798848611
     }
+  },
+  {
+    "url": "https://tennis2025.ru/parry_raducanu_2027_0201",
+    "recorded_at": "2027-01-02T00:00:35Z",
+    "revision": {
+      "google": "d40523830183f5f609205aa939f2c910f9ccfaa93813cedd99ce2da6c3b14dbf",
+      "yandex": "fad9ea7153208b7138f3469c792d1f802cafe70a01c11347fa4d85598cf375ad"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
