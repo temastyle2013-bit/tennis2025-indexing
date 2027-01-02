@@ -295,7 +295,7 @@
   "https://tennis2025.ru/montgomery_podoroska_2027_0201": "ended:1d0e0a4503a65f7ac8711a3aad06aeb0e3fe442ed5961793ab6971630dc0aec2",
   "https://tennis2025.ru/france_greatbritain_mixed_2027_0201": "ended:83fdf8f629c58344a753f33d58578fc6efc7135637fcd3e963a24d6aaa99b108",
   "https://tennis2025.ru/cobolli_rune_2027_0201": "ended:ed67b9146d03d3c270167bd3d0863914b9b7d2701dabdd24ce88792a02beb485",
-  "https://tennis2025.ru/timofeeva_teichmann_2027_0201": "e3fc7d1d9d4490b7cb8480a5d163ccbd484b876c26f6f213442cfda35a49ed8c",
+  "https://tennis2025.ru/timofeeva_teichmann_2027_0201": "ended:ea525a49b2e4ec644c4a1159766fab98753a7a18f6d5106396a7a4d1e3e79b5a",
   "https://tennis2025.ru/italy_denmark_mixed_2027_0201": "74acc7cca209eb719e2cefae8fb18967e63e25ae4b8caadc11e244e7d299afdd",
   "https://tennis2025.ru/noskova_sakkari_2027_0201": "38e9e483f0a84b76366204ffa7bcf6dcfa74639531abd57aeaf065e310a56ad6",
   "https://tennis2025.ru/lehecka_tsitsipas_2027_0201": "upcoming:d0e6a4ba24ceb618c1ab530f3de14cb4b3ac9cc73e2ad5e73df2fbe4041b65e8",
@@ -335,5 +335,6 @@
   "accepted-ended:yandex:https://tennis2025.ru/bronzetti_sramkova_2027_0201:ended:6f6fa1fb933aab2b4bcddacf306c6c316bd7aa449bdd720a1e15e164ec36c944": "ended:6f6fa1fb933aab2b4bcddacf306c6c316bd7aa449bdd720a1e15e164ec36c944",
   "accepted-ended:yandex:https://tennis2025.ru/zhang_yaneva_2027_0201:ended:f78c3ad50d6ac47ebbb207de1ab3a649c9f25353e566ecc82136ed800a3f3fc9": "ended:f78c3ad50d6ac47ebbb207de1ab3a649c9f25353e566ecc82136ed800a3f3fc9",
   "accepted-ended:yandex:https://tennis2025.ru/cobolli_rune_2027_0201:ended:ed67b9146d03d3c270167bd3d0863914b9b7d2701dabdd24ce88792a02beb485": "ended:ed67b9146d03d3c270167bd3d0863914b9b7d2701dabdd24ce88792a02beb485",
-  "accepted-ended:yandex:https://tennis2025.ru/samson_sakkari_2027_0201:ended:9c5fe400c738b45850e36be40b1537fb1b5dc61d998b8ee7d869f2dd8abb1b5d": "ended:9c5fe400c738b45850e36be40b1537fb1b5dc61d998b8ee7d869f2dd8abb1b5d"
+  "accepted-ended:yandex:https://tennis2025.ru/samson_sakkari_2027_0201:ended:9c5fe400c738b45850e36be40b1537fb1b5dc61d998b8ee7d869f2dd8abb1b5d": "ended:9c5fe400c738b45850e36be40b1537fb1b5dc61d998b8ee7d869f2dd8abb1b5d",
+  "accepted-ended:yandex:https://tennis2025.ru/timofeeva_teichmann_2027_0201:ended:ea525a49b2e4ec644c4a1159766fab98753a7a18f6d5106396a7a4d1e3e79b5a": "ended:ea525a49b2e4ec644c4a1159766fab98753a7a18f6d5106396a7a4d1e3e79b5a"
 }

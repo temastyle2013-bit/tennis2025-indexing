@@ -1,119 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/bu_zhang_rublev_bublik_2712",
-    "recorded_at": "2026-12-26T19:58:38Z",
-    "revision": {
-      "google": null,
-      "yandex": "b4c20c4f494daa204137d527afd463dc0c260506cd81f03811d848dad372c4a8"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-26T19:58:32.696403+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T19:58:36.997344+00:00",
-          "http": 200,
-          "samples_checked": 2837,
-          "sample_total": 2837,
-          "search_index": "not_confirmed",
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-26T20:25:45.929312+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "different",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch",
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_different"
-          ],
-          "attempts": 1,
-          "followup_status": "scheduled",
-          "next_check": 1798320314
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T20:25:39.638645+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-26T22:58:45.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-26T20:25:46Z",
-      "queue_status": "scheduled",
-      "next_check": 1798320314
-    }
-  },
-  {
     "url": "https://tennis2025.ru/medvedev_musetti_2712",
     "recorded_at": "2026-12-26T19:59:05Z",
     "revision": {
@@ -34047,6 +33933,48 @@
     "revision": {
       "google": "ended:0a25a6f8de473d958b7ff4b8b891d2d608459d9f8999111b11e48643d5d537a0",
       "yandex": "ended:9c5fe400c738b45850e36be40b1537fb1b5dc61d998b8ee7d869f2dd8abb1b5d"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/timofeeva_teichmann_2027_0201",
+    "recorded_at": "2027-01-02T08:03:29Z",
+    "revision": {
+      "google": "ended:2a61d147325e3e1f9da6f231ceb3e64e2e06893dd2dc3da46f9134ba5e6d6659",
+      "yandex": "ended:ea525a49b2e4ec644c4a1159766fab98753a7a18f6d5106396a7a4d1e3e79b5a"
     },
     "engines": [
       {
