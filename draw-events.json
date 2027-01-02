@@ -93,5 +93,10 @@
     "url": "https://www.protennislive.com/posting/2027/339/op.pdf",
     "checked": "2027-01-02T00:00:01.020624+00:00",
     "city": "BRISBANE"
+  },
+  "WTA-1049-mds": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/1049/MDS.pdf",
+    "checked": "2027-01-02T01:30:10.524467+00:00",
+    "city": "AUCKLAND"
   }
 }
