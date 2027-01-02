@@ -1868,6 +1868,64 @@ def schedule_audit(page,path,day):
     print('TS_SCHEDULE_SEO',path or '/',expected,json.dumps(fields),flush=True)
     return all(fields.values())
 
+_page_metrics_due=0
+
+def page_metrics(slugs):
+    """Report exact page averages separately from paired-name queries and live ranks."""
+    global _page_metrics_due
+    if not enabled() or time.monotonic()<_page_metrics_due:return
+    import requests
+    from inspect_index import service_token
+    from urllib.parse import quote
+    urls={RANK_SITE+s:s for s in slugs if re.fullmatch('[a-z0-9_-]{1,100}',s)}
+    if not urls:return
+    _page_metrics_due=time.monotonic()+3600
+    today=RankTime.now(RankZone.utc).date()
+    since=(today-RankDelta(days=3)).isoformat()
+    def report(engine,rows):
+        matched={}
+        for url,day,pos,shows in rows:
+            if url not in urls or not day or day<since or not shows or not pos or pos<1:continue
+            key=urls[url]
+            if key not in matched or day>matched[key][0]:
+                matched[key]=[day,round(pos,2),int(shows)]
+        for slug in sorted(urls.values()):
+            print('TS_PAGE_AVG '+engine+' '+slug+' '+json.dumps(matched.get(slug)),flush=True)
+    def read(endpoint,headers,body=None):
+        opts={} if body is None else {'json':body}
+        r=requests.request('GET' if body is None else 'POST',endpoint,headers=headers,
+                           timeout=(4,15),allow_redirects=False,**opts)
+        r.raise_for_status()
+        return r.json()
+    try:
+        g={'Authorization':'Bearer '+service_token()}
+        api='https://www.googleapis.com/webmasters/v3/sites/'+quote(RANK_SITE,safe='')+'/searchAnalytics/query'
+        data=read(api,g,dict(type='web',dimensions=['page','date'],startDate=since,endDate=today.isoformat(),
+                             dataState='all',rowLimit=25000,aggregationType='byPage'))
+        report('google',[(r['keys'][0],r['keys'][1],r.get('position'),r.get('impressions')) for r in data.get('rows',[])])
+    except Exception as exc:print('TS_PAGE_ERROR google',type(exc).__name__,getattr(getattr(exc,'response',None),'status_code',0),flush=True)
+    try:
+        y={'Authorization':'OAuth '+ENV['YANDEX_OAUTH_TOKEN']}
+        base='https://api.webmaster.yandex.net/v4/user'
+        api=base+'/'+str(int(read(base,y)['user_id']))+'/hosts/https:tennis2025.ru:443/query-analytics/list'
+        rows=[]
+        for offset in range(0,2000,500):
+            data=read(api,y,dict(text_indicator='URL',device_type_indicator='ALL',search_location='WEB_LOCATION',limit=500,offset=offset))
+            batch=data.get('text_indicator_to_statistics',[])
+            for item in batch:
+                key=item['text_indicator']
+                if key['type']!='URL':continue
+                addr=key['value']
+                if addr.startswith('/'):addr=RANK_SITE.rstrip('/')+addr
+                if addr.startswith('tennis2025.ru/'):addr='https://'+addr
+                daily={}
+                for field in item['statistics']:
+                    daily.setdefault(field['date'],{})[field['field']]=field['value']
+                rows.extend((addr,d,v.get('POSITION'),v.get('IMPRESSIONS')) for d,v in daily.items())
+            if not batch or offset+len(batch)>=data['count']:break
+        report('yandex',rows)
+    except Exception as exc:print('TS_PAGE_ERROR yandex',type(exc).__name__,getattr(getattr(exc,'response',None),'status_code',0),flush=True)
+
 def cycle_read():
     import requests
     from bs4 import BeautifulSoup
@@ -1925,6 +1983,7 @@ def cycle_read():
             return {}
     ru=verified_rows('')
     en=verified_rows('en')
+    if ru:threading.Thread(target=page_metrics,args=(list(ru)[:60],),daemon=True).start()
     sitemap=read_watch_sitemap()
     def check(slug):
         url=base+slug
