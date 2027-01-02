@@ -26923,7 +26923,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T11:15:08.608104+00:00",
+          "checked_at": "2027-01-02T20:16:09.551578+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -26931,8 +26931,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/zhang_yaneva_2027_0201",
@@ -26950,9 +26950,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798892078
+          "next_check": 1798928133
         },
         {
           "engine": "yandex",
@@ -26978,9 +26978,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T11:15:10Z",
+      "checked_at": "2027-01-02T20:16:10Z",
       "queue_status": "scheduled",
-      "next_check": 1798892078
+      "next_check": 1798928133
     }
   },
   {
@@ -27351,7 +27351,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T11:26:57.713881+00:00",
+          "checked_at": "2027-01-02T20:15:50.454560+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -27359,8 +27359,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/cobolli_rune_2027_0201",
@@ -27378,9 +27378,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798890971
+          "next_check": 1798924533
         },
         {
           "engine": "yandex",
@@ -27406,9 +27406,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T11:27:00Z",
+      "checked_at": "2027-01-02T20:15:51Z",
       "queue_status": "scheduled",
-      "next_check": 1798890971
+      "next_check": 1798924533
     }
   },
   {
