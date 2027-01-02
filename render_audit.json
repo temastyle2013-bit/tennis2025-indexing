@@ -1,104 +1,6 @@
 [
   {
     "url": "https://tennis2025.ru/medvedev_musetti_2712",
-    "recorded_at": "2026-12-27T19:08:53Z",
-    "revision": {
-      "google": "ended:a3f33a7d0d5a4422895ce924e53544918b17bf136525c4bdfa723eab6b6d8426",
-      "yandex": "ended:c78b841b8897505d52de38b9c2243f1a7ed1ced5cfd5938d592946a02f9d2af1"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "google",
-          "search_index": "not_checked"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "yandex",
-          "search_index": "not_checked"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T20:05:50.673264+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/medvedev_musetti_2712",
-          "user_canonical": "https://tennis2025.ru/medvedev_musetti_2712",
-          "last_crawl": "2026-12-27T20:04:54Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "confirmed",
-          "pending_reasons": [],
-          "attempts": 3,
-          "followup_status": "revision_confirmed",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-27T19:14:24.158038+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-27T22:10:34.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T20:05:51Z",
-      "queue_status": "closed"
-    }
-  },
-  {
-    "url": "https://tennis2025.ru/medvedev_musetti_2712",
     "recorded_at": "2026-12-27T21:04:02Z",
     "revision": {
       "google": "ended:a3f33a7d0d5a4422895ce924e53544918b17bf136525c4bdfa723eab6b6d8426",
@@ -33334,6 +33236,43 @@
     "revision": {
       "google": null,
       "yandex": "5475748b564e0ad395f0f18de423e71de8bd2c325a3d5aa72e28e6c729e50c3e"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ],
+    "discovery": "announcement_v1"
+  },
+  {
+    "url": "https://tennis2025.ru/bu_travaglia_2027_0301",
+    "recorded_at": "2027-01-02T14:05:46Z",
+    "revision": {
+      "google": null,
+      "yandex": "dfe45881b35e267f4c2cd96febded3128858b1801a468e24ccd05043ef09effb"
     },
     "engines": [
       {
