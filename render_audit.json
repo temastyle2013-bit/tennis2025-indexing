@@ -10974,7 +10974,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T06:17:36.810448+00:00",
+          "checked_at": "2027-01-02T13:34:34.508487+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -10982,8 +10982,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/kudermetova_sramkova_2027_0101",
@@ -11001,9 +11001,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 5,
+          "attempts": 6,
           "followup_status": "scheduled",
-          "next_check": 1798885025
+          "next_check": 1798925661
         },
         {
           "engine": "yandex",
@@ -11029,9 +11029,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T06:17:37Z",
+      "checked_at": "2027-01-02T13:34:36Z",
       "queue_status": "scheduled",
-      "next_check": 1798885025
+      "next_check": 1798925661
     }
   },
   {
@@ -29228,7 +29228,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T09:55:00.109664+00:00",
+          "checked_at": "2027-01-02T13:34:45.709249+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -29236,8 +29236,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/trungelliti_purcell_2027_0201",
@@ -29255,9 +29255,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798885471
+          "next_check": 1798900461
         },
         {
           "engine": "yandex",
@@ -29283,9 +29283,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T09:55:02Z",
+      "checked_at": "2027-01-02T13:34:48Z",
       "queue_status": "scheduled",
-      "next_check": 1798885471
+      "next_check": 1798900461
     }
   },
   {
@@ -33685,7 +33685,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T13:12:45.908290+00:00",
+          "checked_at": "2027-01-02T13:34:57.900015+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -33693,8 +33693,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/lehecka_tsitsipas_2027_0201",
@@ -33712,9 +33712,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798896449
+          "next_check": 1798898661
         },
         {
           "engine": "yandex",
@@ -33740,9 +33740,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T13:12:47Z",
+      "checked_at": "2027-01-02T13:34:58Z",
       "queue_status": "scheduled",
-      "next_check": 1798896449
+      "next_check": 1798898661
     }
   }
 ]
