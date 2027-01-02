@@ -18987,7 +18987,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T20:36:54.379838+00:00",
+          "checked_at": "2027-01-02T07:37:13.608215+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -18995,8 +18995,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/chwalinska_bencic_2027_0101",
@@ -19014,9 +19014,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "followup_status": "scheduled",
-          "next_check": 1798842971
+          "next_check": 1798889802
         },
         {
           "engine": "yandex",
@@ -19042,9 +19042,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T20:36:57Z",
+      "checked_at": "2027-01-02T07:37:15Z",
       "queue_status": "scheduled",
-      "next_check": 1798842971
+      "next_check": 1798889802
     }
   },
   {
@@ -34089,6 +34089,71 @@
           "search_index": "not_checked"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2027-01-02T07:36:58.709479+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
+          "sitemap_count": 1,
+          "main_sitemap": true,
+          "referrer_count": 1,
+          "from_home": false,
+          "google_canonical": "https://tennis2025.ru/lehecka_tsitsipas_2027_0201",
+          "user_canonical": "https://tennis2025.ru/lehecka_tsitsipas_2027_0201",
+          "last_crawl": "2027-01-01T15:55:55Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "confirmed",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_before_event"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798876302
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2027-01-02T07:36:51.811398+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2027-01-02T10:32:05.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_before_event",
+            "canonical_unavailable"
+          ],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "scheduled",
+          "next_check": 1798879002
+        }
+      ],
+      "checked_at": "2027-01-02T07:36:59Z",
+      "queue_status": "scheduled",
+      "next_check": 1798876302
+    }
   }
 ]
