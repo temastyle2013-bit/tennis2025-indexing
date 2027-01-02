@@ -1,100 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/zverev_ruud_2712",
-    "recorded_at": "2026-12-27T21:05:35Z",
-    "revision": {
-      "google": "3699b1c719a21f4464f2821bba77a247a856a27c38ee79febaeb173999bd8860",
-      "yandex": "916dba29b5cf4debb15dbcb62c7b346a723bef138819f7ca59140460c5a9dfdc"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "google",
-          "search_index": "not_checked"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "yandex",
-          "search_index": "not_checked"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T21:33:22.302501+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/zverev_ruud_2712",
-          "user_canonical": "https://tennis2025.ru/zverev_ruud_2712",
-          "last_crawl": "2026-12-27T08:31:40Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ],
-          "attempts": 2,
-          "followup_status": "scheduled",
-          "next_check": 1798408959
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-27T21:12:18.741378+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-28T00:06:53.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T21:33:22Z",
-      "queue_status": "scheduled",
-      "next_check": 1798408959
-    }
-  },
-  {
     "url": "https://tennis2025.ru/bu_zhang_rublev_bublik_2712",
     "recorded_at": "2026-12-27T21:05:52Z",
     "revision": {
@@ -32958,6 +32863,43 @@
     "revision": {
       "google": null,
       "yandex": "13052f622bc13557898824f2dd53f1dd56e882454c320efc1d039ea02b5949d9"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ],
+    "discovery": "announcement_v1"
+  },
+  {
+    "url": "https://tennis2025.ru/belgium_argentina_mixed_2027_0301",
+    "recorded_at": "2027-01-02T14:13:27Z",
+    "revision": {
+      "google": null,
+      "yandex": "6a6b82bcb89ca722eeeab46bc8d788c6cc9a71237495c5c495a1d9006587ddc2"
     },
     "engines": [
       {
