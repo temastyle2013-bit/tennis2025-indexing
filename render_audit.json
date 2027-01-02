@@ -14013,7 +14013,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T16:53:58.602238+00:00",
+          "checked_at": "2027-01-02T06:17:36.810448+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -14021,8 +14021,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/kudermetova_sramkova_2027_0101",
@@ -14040,9 +14040,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "followup_status": "scheduled",
-          "next_check": 1798829626
+          "next_check": 1798885025
         },
         {
           "engine": "yandex",
@@ -14068,9 +14068,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T16:54:00Z",
+      "checked_at": "2027-01-02T06:17:37Z",
       "queue_status": "scheduled",
-      "next_check": 1798829626
+      "next_check": 1798885025
     }
   },
   {
@@ -15299,7 +15299,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T16:54:17.005329+00:00",
+          "checked_at": "2027-01-02T06:17:22.412874+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -15307,8 +15307,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/putintseva_vekic_2027_0101",
@@ -15326,9 +15326,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "followup_status": "scheduled",
-          "next_check": 1798829626
+          "next_check": 1798885025
         },
         {
           "engine": "yandex",
@@ -15354,9 +15354,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T16:54:18Z",
+      "checked_at": "2027-01-02T06:17:25Z",
       "queue_status": "scheduled",
-      "next_check": 1798829626
+      "next_check": 1798885025
     }
   },
   {
