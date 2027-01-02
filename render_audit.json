@@ -25176,7 +25176,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T10:28:45.610210+00:00",
+          "checked_at": "2027-01-02T19:28:56.351953+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -25184,8 +25184,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/bu_hewitt_2027_0201",
@@ -25203,9 +25203,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798887498
+          "next_check": 1798921711
         },
         {
           "engine": "yandex",
@@ -25231,9 +25231,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T10:28:46Z",
+      "checked_at": "2027-01-02T19:28:58Z",
       "queue_status": "scheduled",
-      "next_check": 1798887498
+      "next_check": 1798921711
     }
   },
   {
@@ -28457,7 +28457,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T10:06:24.713150+00:00",
+          "checked_at": "2027-01-02T19:29:15.950415+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -28484,9 +28484,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798887944
+          "next_check": 1798925311
         },
         {
           "engine": "yandex",
@@ -28512,9 +28512,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T10:06:26Z",
+      "checked_at": "2027-01-02T19:29:17Z",
       "queue_status": "scheduled",
-      "next_check": 1798887944
+      "next_check": 1798925311
     }
   },
   {
