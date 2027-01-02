@@ -1,104 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/gakhov_weis_2012",
-    "recorded_at": "2026-12-20T04:47:05Z",
-    "revision": {
-      "google": "upcoming:5d7b2c9348015c17f161b08a0dced72449c8e49dfff8c6a4288dc377d74470f7",
-      "yandex": "upcoming:34b85210bb0161a3798506af194ffb1a22a3292ae6b8b53e8ddeb555d9bc754c"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-20T04:47:05.084914+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/gakhov_weis_2012",
-          "user_canonical": "https://tennis2025.ru/gakhov_weis_2012",
-          "last_crawl": "2026-12-19T23:46:56Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-20T04:46:58.924486+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T03:43:05.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "checked_at": "2026-12-20T13:39:18Z",
-      "next_check": 1797777525,
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-20T13:39:17.936588+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/gakhov_weis_2012",
-          "user_canonical": "https://tennis2025.ru/gakhov_weis_2012",
-          "last_crawl": "2026-12-20T06:53:23Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch"
-          ]
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-20T13:39:11.743723+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T03:43:05.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event",
-            "canonical_unavailable"
-          ]
-        }
-      ]
-    }
-  },
-  {
     "url": "https://tennis2025.ru/alexandrova_garland_2012",
     "recorded_at": "2026-12-20T04:47:40Z",
     "revision": {
@@ -36448,6 +36349,48 @@
     "revision": {
       "google": "upcoming:6138256113e4d7778c9e92a9ca503a6978a7f33ecbced4b9e40b9c37d3443ce5",
       "yandex": "upcoming:cc47d0246ad3a9ed9c5b10f1ddd019d0b063b97a1edf1b39ac889f40765df3a2"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/selekhmeteva_barry_2027_0201",
+    "recorded_at": "2027-01-02T01:05:17Z",
+    "revision": {
+      "google": "upcoming:8da5ba583a901fb9ffbc09cdb042aec3bd74f758a91c5ac8d741b32f9e2a16f3",
+      "yandex": "upcoming:e3551a3c3cc3e73a216e0383c523811112c7ea116d221f4732f6db20ff355a17"
     },
     "engines": [
       {
