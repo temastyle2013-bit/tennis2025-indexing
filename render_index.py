@@ -628,6 +628,9 @@ RANK_WAKE=threading.Event()
 RANK_PENDING={}
 RANK_TRACK={}
 RANK_SEEN={}
+# Permanent redirect verified against project 11765689. History stays immutable.
+RANK_MOVES={'noskova_sakkari_2027_0201':'samson_sakkari_2027_0201'}
+
 
 
 # An announcement has no eligible Google Indexing API payload. Submit only
@@ -759,6 +762,9 @@ def watch_announcements():
 def rank_notice(url,stamp):
     if not isinstance(url,str) or not re.fullmatch(r'https://tennis2025\.ru/[a-z0-9_-]{1,120}',url):return
     slug=url[len(RANK_SITE):]
+    if slug in RANK_MOVES:
+        print('TS_MATCH_MOVED',slug,RANK_MOVES[slug],flush=True)
+        slug=RANK_MOVES[slug]
     with RANK_LOCK:
         if RANK_SEEN.get(slug,'')>=stamp:return
         RANK_SEEN[slug]=stamp
@@ -769,7 +775,8 @@ def rank_restore(history):
     floor=time.time()-14*86400
     for row in reversed(current_rows(history)):
         try:
-            queue_map(row)
+            if row.get('url','').removeprefix(RANK_SITE) not in RANK_MOVES:
+                queue_map(row)
             stamp=row['recorded_at']
             if RankTime.fromisoformat(stamp.replace('Z','+00:00')).timestamp()>=floor:
                 rank_notice(row['url'],stamp)
@@ -1166,6 +1173,17 @@ def position_events(slug,get):
     if cached and time.monotonic()-cached[0]<120:return cached[1]
     r=get(RANK_SITE+slug,timeout=(3,7),allow_redirects=False,
           headers={'Cache-Control':'no-cache','User-Agent':'Tennis2025-public-verification/1.0'})
+    if r.status_code in (301,308):
+        location=r.headers.get('Location','')
+        target=location.removeprefix(RANK_SITE) if location.startswith(RANK_SITE) else location.removeprefix('/')
+        # Only trust an already verified target. No arbitrary redirect requests.
+        with RANK_LOCK:
+            pair=RANK_VERIFIED.get(target)
+        if (target!=slug and re.fullmatch('[a-z0-9_-]{1,120}',target)
+                and location in ('/'+target,RANK_SITE+target) and pair and time.monotonic()-pair[0]<120):
+            print('TS_MATCH_MOVED',slug,target,flush=True)
+            rank_notice(RANK_SITE+target,RANK_SEEN.get(slug) or RankTime.now(RankZone.utc).isoformat())
+            return []
     if r.status_code!=200:raise ValueError('page HTTP '+str(r.status_code))
     return rank_parse(r.content.decode('utf-8','replace'),slug)
 
@@ -1182,6 +1200,10 @@ def watch_positions():
             for slug in batch:
                 try:
                     events=position_events(slug,requests.get)
+                    if not events:
+                        RANK_TRACK.pop(slug,None)
+                        PRE_DISCOVERY.pop(slug,None)
+                        continue
                     T60.observe(slug,[e["start"] for e in events])
                     expiry=max(e['start'] for e in events)+14*86400
                     if expiry>=now:
@@ -2031,6 +2053,11 @@ def cycle_read():
                 geo=bool(page.select_one('script#ts-geo-v1')),sitemap=(url in sitemap if sitemap else None),
                 canonical=[a.get('href') for a in page.select('link[rel="canonical"]')]==[url])
             remember_verified_match(slug,page._ts_raw,result)
+            if 'data-ts-watch-page=' in page._ts_raw:
+                active_html=re.sub(r'<!--.*?-->', '',page._ts_raw,flags=re.S)
+                result['yan_split']=bool('id="ts-yan-slot-v3"' in active_html and 'statId:' in active_html)
+                result['yan_auto']=active_html.count('data-page-id="19245216"')==1
+                result['yan_manual']=active_html.count('blockId:"R-A-19372595-23"')==1
             cover_match(url,ru[slug][0].timestamp(),result)
             if announcement:
                 for field in ('video_fields','focus','url_sync','embeds'):result[field]=None
@@ -2355,7 +2382,7 @@ def check_jan2_search():
     if not enabled() or not 1798789800 < time.time() < 1798797600:return
     import requests
     from inspect_index import yandex_result
-    slugs=["stoiana_gorgodze_2027_0201","parry_raducanu_2027_0201","nohaakugue_gadecki_2027_0201","sasnovich_cabrera_2027_0201","fils_fery_2027_0201","cocciaretto_tauson_2027_0201","zhang_yaneva_2027_0201","day_begucrivoi_2027_0201","bronzetti_sramkova_2027_0201","selekhmeteva_barry_2027_0201","montgomery_podoroska_2027_0201","france_greatbritain_mixed_2027_0201","cobolli_rune_2027_0201","timofeeva_teichmann_2027_0201","italy_denmark_mixed_2027_0201","noskova_sakkari_2027_0201","lehecka_tsitsipas_2027_0201","gauff_putintseva_2027_0201","czechia_greece_mixed_2027_0201","shelton_shevchenko_2027_0201","usa_kazakhstan_mixed_2027_0201"]
+    slugs=["stoiana_gorgodze_2027_0201","parry_raducanu_2027_0201","nohaakugue_gadecki_2027_0201","sasnovich_cabrera_2027_0201","fils_fery_2027_0201","cocciaretto_tauson_2027_0201","zhang_yaneva_2027_0201","day_begucrivoi_2027_0201","bronzetti_sramkova_2027_0201","selekhmeteva_barry_2027_0201","montgomery_podoroska_2027_0201","france_greatbritain_mixed_2027_0201","cobolli_rune_2027_0201","timofeeva_teichmann_2027_0201","italy_denmark_mixed_2027_0201","samson_sakkari_2027_0201","lehecka_tsitsipas_2027_0201","gauff_putintseva_2027_0201","czechia_greece_mixed_2027_0201","shelton_shevchenko_2027_0201","usa_kazakhstan_mixed_2027_0201"]
     base="https://api.webmaster.yandex.net/v4/user"
     headers={"Authorization":"OAuth "+ENV["YANDEX_OAUTH_TOKEN"]}
     def get(api,**params):

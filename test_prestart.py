@@ -179,5 +179,33 @@ class Checkpoint(unittest.TestCase):
                 relay.deliver('a'*64,{'checked':'t','url':URL},folder='seo-t60')
 
 
+class EditionTests(unittest.TestCase):
+    def test_move(self):
+        new = 'samson_sakkari_2027_0201'
+        old = 'noskova_sakkari_2027_0201'
+        with patch.dict(api.RANK_SEEN,clear=True),patch.dict(api.RANK_PENDING,clear=True):
+            api.rank_notice(api.RANK_SITE+old,'2027-01-01T22:00:00Z')
+            api.rank_notice(api.RANK_SITE+new,'2027-01-01T23:00:00Z')
+            self.assertEqual(list(api.RANK_PENDING),[new])
+            self.assertEqual(api.RANK_SEEN[new],'2027-01-01T23:00:00Z')
+
+    def test_only_verified_permanent_redirect(self):
+        get=Mock(return_value=Mock(status_code=301,headers={'Location':'/'+SLUG}))
+        with self.assertRaises(ValueError):api.position_events('other',get)
+        with patch.dict(api.RANK_VERIFIED,{SLUG:(api.time.monotonic(),[EVENT])}),patch.object(api,'rank_notice') as notify:
+            self.assertEqual(api.position_events('other',get),[])
+            notify.assert_called_once()
+            for code,location in [(302,'/'+SLUG),(301,'//'+SLUG),(308,'https://elsewhere.test/'+SLUG)]:
+                get.return_value=Mock(status_code=code,headers={'Location':location})
+                with self.assertRaises(ValueError):api.position_events('other',get)
+            notify.assert_called_once()
+
+    def test_gsc_edition(self):
+        data=dict(search_index='confirmed',http=200,last_crawl='2027-01-01T21:30:00Z')
+        self.assertTrue(hour.needs_map_check(data,'2027-01-02T00:31:00+03:00'))
+        for stamp in ('2027-01-02T00:30:00+03:00',None,'bad','2027-01-01T21:31:00'):
+            self.assertFalse(hour.needs_map_check(data,stamp))
+        self.assertFalse(hour.needs_map_check(dict(data,http=429),'2027-01-02T00:31:00+03:00'))
+
 if __name__=='__main__':
     unittest.main()

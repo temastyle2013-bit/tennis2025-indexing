@@ -177,6 +177,19 @@ def signal(slug, start, errors):
                      kwargs={'folder': 'seo-t60'}, daemon=True).start()
 
 
+def needs_map_check(google, lastmod):
+    if google.get('search_index') == 'not_confirmed':
+        return True
+    if google.get('search_index') != 'confirmed' or google.get('http') != 200:
+        return False
+    try:
+        crawl, changed = (datetime.fromisoformat(x.replace('Z','+00:00'))
+                          for x in (google['last_crawl'], lastmod))
+        return bool(crawl.tzinfo and changed.tzinfo and crawl < changed)
+    except (AttributeError, TypeError, KeyError, ValueError):
+        return False
+
+
 def check(api, planner, key, job):
     import requests
     slug, start = key
@@ -265,7 +278,7 @@ def check(api, planner, key, job):
         retry = True
     elif url not in urls:
         errors.add('sitemap')
-    elif not errors and not job.get('map_checked') and google.get('search_index') == 'not_confirmed':
+    elif not errors and not job.get('map_checked') and needs_map_check(google, urls[url]):
         # The existing worker validates canonical, robots and stale sitemap before PUT.
         api.refresh_public_map(url, urls[url])
         job['map_checked'] = True
