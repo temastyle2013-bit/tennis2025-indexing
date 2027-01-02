@@ -27745,7 +27745,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T04:06:07.009919+00:00",
+          "checked_at": "2027-01-02T09:43:39.210275+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -27753,8 +27753,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/usa_kazakhstan_mixed_2027_0201",
@@ -27772,9 +27772,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798863635
+          "next_check": 1798884793
         },
         {
           "engine": "yandex",
@@ -27800,9 +27800,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T04:06:08Z",
+      "checked_at": "2027-01-02T09:43:40Z",
       "queue_status": "scheduled",
-      "next_check": 1798863635
+      "next_check": 1798884793
     }
   },
   {
@@ -30854,7 +30854,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T04:05:49.709754+00:00",
+          "checked_at": "2027-01-02T09:43:26.208160+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -30881,9 +30881,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798863635
+          "next_check": 1798884793
         },
         {
           "engine": "yandex",
@@ -30909,9 +30909,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T04:05:52Z",
+      "checked_at": "2027-01-02T09:43:27Z",
       "queue_status": "scheduled",
-      "next_check": 1798863635
+      "next_check": 1798884793
     }
   },
   {
@@ -33921,7 +33921,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T09:10:04.091286+00:00",
+          "checked_at": "2027-01-02T09:43:53.013118+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -33929,8 +33929,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/gauff_putintseva_2027_0201",
@@ -33948,9 +33948,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798881872
+          "next_check": 1798884793
         },
         {
           "engine": "yandex",
@@ -33976,9 +33976,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T09:10:04Z",
+      "checked_at": "2027-01-02T09:43:55Z",
       "queue_status": "scheduled",
-      "next_check": 1798881872
+      "next_check": 1798884793
     }
   },
   {
