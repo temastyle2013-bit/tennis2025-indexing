@@ -1,108 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/alcaraz_zverev_3012",
-    "recorded_at": "2026-12-29T16:07:44Z",
-    "revision": {
-      "google": null,
-      "yandex": "440076fb92b8d0b69d345491892d0d29163e6a5a7c45949fe2bf031a5b3e9935"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "google",
-          "search_index": "not_checked"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "yandex",
-          "search_index": "not_checked"
-        }
-      }
-    ],
-    "discovery": "announcement_v1",
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-29T16:09:53.823407+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "coverage_state": "Submitted and indexed",
-          "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
-          "referrer_count": 1,
-          "from_home": false,
-          "google_canonical": "https://tennis2025.ru/alcaraz_zverev_3012",
-          "user_canonical": "https://tennis2025.ru/alcaraz_zverev_3012",
-          "last_crawl": "2026-12-29T16:08:26Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "revision_unavailable"
-          ],
-          "attempts": 1,
-          "followup_status": "scheduled",
-          "next_check": 1798561481
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-29T16:09:58.622117+00:00",
-          "http": 200,
-          "samples_checked": 2844,
-          "sample_total": 2844,
-          "search_index": "not_confirmed",
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_unavailable"
-          ],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "scheduled",
-          "next_check": 1798564181
-        }
-      ],
-      "checked_at": "2026-12-29T16:09:59Z",
-      "queue_status": "scheduled",
-      "next_check": 1798561481
-    }
-  },
-  {
     "url": "https://tennis2025.ru/musetti_djokovic_3012",
     "recorded_at": "2026-12-29T16:08:08Z",
     "revision": {
@@ -32301,6 +32198,43 @@
     "revision": {
       "google": null,
       "yandex": "cfbdb9367c10210fe10c8eae74650712c897345f4f33cbd7b8c8de07c4fab772"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ],
+    "discovery": "announcement_v1"
+  },
+  {
+    "url": "https://tennis2025.ru/andreeva_shnaider_errani_paolini_2027_0301",
+    "recorded_at": "2027-01-02T14:28:27Z",
+    "revision": {
+      "google": null,
+      "yandex": "7ef96531ef0dc00c7492b6d896a0847fb66a4282d2356dba16b122af01c7fd0e"
     },
     "engines": [
       {
