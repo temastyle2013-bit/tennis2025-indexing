@@ -1,122 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/rublev_bu_2712",
-    "recorded_at": "2026-12-26T21:13:51Z",
-    "revision": {
-      "google": "upcoming:261f5eb3bc98e8f0f9d75cd3afe82cfaddab228a6c36a1b97116003930f9e712",
-      "yandex": "upcoming:e4d8053ed67fb20d26fdd2899824200839fb6a834c918acc8d23809f6bc45bd6"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-26T21:13:49.294480+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T21:13:41.899893+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-26T22:56:52.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T03:33:04.882281+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/rublev_bu_2712",
-          "user_canonical": "https://tennis2025.ru/rublev_bu_2712",
-          "last_crawl": "2026-12-27T00:05:34Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch"
-          ],
-          "attempts": 6,
-          "followup_status": "scheduled",
-          "next_check": 1798345924
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T21:20:01.923948+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-27T00:13:51.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T03:33:05Z",
-      "queue_status": "scheduled",
-      "next_check": 1798345924
-    }
-  },
-  {
     "url": "https://tennis2025.ru/milovanova_yamalapalli_2712",
     "recorded_at": "2026-12-26T21:14:46Z",
     "revision": {
@@ -34107,5 +33990,47 @@
       "queue_status": "scheduled",
       "next_check": 1798881162
     }
+  },
+  {
+    "url": "https://tennis2025.ru/gauff_putintseva_2027_0201",
+    "recorded_at": "2027-01-02T09:04:55Z",
+    "revision": {
+      "google": "330a6d831ec8376c1d1d56970d8b4eac11e608e44d79bdcb3feda49cd2830d79",
+      "yandex": "e8793560b2b25c61aa6f89f8e313fd2f43be53b2c6dc08174345d69fd7d4af1b"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
