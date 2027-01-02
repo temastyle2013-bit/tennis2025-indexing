@@ -1,122 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/chwalinska_wang_2712",
-    "recorded_at": "2026-12-26T21:16:37Z",
-    "revision": {
-      "google": "upcoming:da6a16ed67172fcfb15e3104bac8f74673fe926ff0c31fdd02f680c9e77f548a",
-      "yandex": "upcoming:be2ccc9c640e9f170e0845f65c81f24e02704406e1b69939fb8460c6d576e404"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-26T21:16:36.917292+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T21:16:28.896709+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-26T22:58:09.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T04:05:47.024463+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/chwalinska_wang_2712",
-          "user_canonical": "https://tennis2025.ru/chwalinska_wang_2712",
-          "last_crawl": "2026-12-27T00:05:33Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch"
-          ],
-          "attempts": 7,
-          "followup_status": "scheduled",
-          "next_check": 1798347891
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T21:37:11.698964+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-27T00:16:45.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T04:05:47Z",
-      "queue_status": "scheduled",
-      "next_check": 1798347891
-    }
-  },
-  {
     "url": "https://tennis2025.ru/bu_zhang_rublev_bublik_2712",
     "recorded_at": "2026-12-26T21:17:30Z",
     "revision": {
@@ -34001,6 +33884,41 @@
         "exit_code": 0,
         "api_acceptance": "confirmed",
         "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/czechia_greece_mixed_2027_0201",
+    "recorded_at": "2027-01-02T09:52:59Z",
+    "revision": {
+      "google": "upcoming:3d0ac30e080eb00057851b2e06a4f562e370a44a435668babbe08d2fcda16f26",
+      "yandex": "upcoming:1da8f3e4a97926a6c4683a49ec60b1bbe849d976076b62fe40bf91a493d22d63"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "check_edition": true,
         "inspection": {
           "engine": "yandex",
           "search_index": "not_checked"
