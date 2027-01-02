@@ -293,7 +293,7 @@
   "https://tennis2025.ru/bronzetti_sramkova_2027_0201": "a6cbe5b567f1471baca7641dfbce2675baa5a1e5e959f67dd8f43634858281a2",
   "https://tennis2025.ru/selekhmeteva_barry_2027_0201": "ended:844270e7906059cfb91c5503428dc41a73a5a79f3be74803c3826fc21977d85b",
   "https://tennis2025.ru/montgomery_podoroska_2027_0201": "ended:1d0e0a4503a65f7ac8711a3aad06aeb0e3fe442ed5961793ab6971630dc0aec2",
-  "https://tennis2025.ru/france_greatbritain_mixed_2027_0201": "862573135fe2073d1945a2d3de032b9492ea38d462403962414fd11e7383dd80",
+  "https://tennis2025.ru/france_greatbritain_mixed_2027_0201": "ended:83fdf8f629c58344a753f33d58578fc6efc7135637fcd3e963a24d6aaa99b108",
   "https://tennis2025.ru/cobolli_rune_2027_0201": "6662449d0ecc8218b4401e971d72f82118451f2e839d4f62ac402bbed3d6543c",
   "https://tennis2025.ru/timofeeva_teichmann_2027_0201": "e3fc7d1d9d4490b7cb8480a5d163ccbd484b876c26f6f213442cfda35a49ed8c",
   "https://tennis2025.ru/italy_denmark_mixed_2027_0201": "upcoming:9ef5b4571b186eb276a694e9b08579f7189d1cf5236fab5b942e730c4451311a",
@@ -329,5 +329,6 @@
   "accepted-ended:yandex:https://tennis2025.ru/day_begucrivoi_2027_0201:ended:996eb5b38c9852df7b6569950a09511ef961836889722c4ed95374c47b239d40": "ended:996eb5b38c9852df7b6569950a09511ef961836889722c4ed95374c47b239d40",
   "accepted-ended:yandex:https://tennis2025.ru/montgomery_podoroska_2027_0201:ended:1d0e0a4503a65f7ac8711a3aad06aeb0e3fe442ed5961793ab6971630dc0aec2": "ended:1d0e0a4503a65f7ac8711a3aad06aeb0e3fe442ed5961793ab6971630dc0aec2",
   "accepted-ended:yandex:https://tennis2025.ru/cocciaretto_tauson_2027_0201:ended:968bdb832b5a67a30aacc17b86c8dd9913513ca82bf2ab6c00321a4a60d2c14b": "ended:968bdb832b5a67a30aacc17b86c8dd9913513ca82bf2ab6c00321a4a60d2c14b",
-  "accepted-ended:yandex:https://tennis2025.ru/fils_fery_2027_0201:ended:c5cbf1c68cc3f4e998b14fbe0a109f67ff7bf0eec50c33b9bc2be39ec6551974": "ended:c5cbf1c68cc3f4e998b14fbe0a109f67ff7bf0eec50c33b9bc2be39ec6551974"
+  "accepted-ended:yandex:https://tennis2025.ru/fils_fery_2027_0201:ended:c5cbf1c68cc3f4e998b14fbe0a109f67ff7bf0eec50c33b9bc2be39ec6551974": "ended:c5cbf1c68cc3f4e998b14fbe0a109f67ff7bf0eec50c33b9bc2be39ec6551974",
+  "accepted-ended:yandex:https://tennis2025.ru/france_greatbritain_mixed_2027_0201:ended:83fdf8f629c58344a753f33d58578fc6efc7135637fcd3e963a24d6aaa99b108": "ended:83fdf8f629c58344a753f33d58578fc6efc7135637fcd3e963a24d6aaa99b108"
 }
