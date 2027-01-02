@@ -1,123 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/milovanova_uchijima_2412",
-    "recorded_at": "2026-12-23T15:20:06Z",
-    "revision": {
-      "google": "upcoming:b238dd275b5ac8ff603fb90bd2d6decf4896d2f83c4046e71ee2ebdb3920986a",
-      "yandex": "upcoming:30c065f4165039a574beef92590a2979cf03154c5ee3522abba704307c3d38a8"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-23T15:20:05.376876+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-23T15:19:55.979460+00:00",
-          "http": 200,
-          "samples_checked": 2173,
-          "sample_total": 2173,
-          "sample_cache_age_seconds": 28,
-          "search_index": "not_confirmed",
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-24T04:14:36.845836+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/milovanova_uchijima_2412",
-          "user_canonical": "https://tennis2025.ru/milovanova_uchijima_2412",
-          "last_crawl": "2026-12-23T16:10:59Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch"
-          ],
-          "attempts": 11,
-          "followup_status": "scheduled",
-          "next_check": 1798089245
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-23T15:23:37.888566+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-23T18:20:12.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-24T04:14:37Z",
-      "queue_status": "scheduled",
-      "next_check": 1798089245
-    }
-  },
-  {
     "url": "https://tennis2025.ru/arifullina_matsumoto_2412",
     "recorded_at": "2026-12-23T15:20:49Z",
     "revision": {
@@ -34620,6 +34502,48 @@
     "revision": {
       "google": "ef9521e2024da9297954bfc185daf2a8f3c09492062aa2251cfffce9a7779fad",
       "yandex": "3f0ee389a94066e536eb4fff4cc2fdea3ab5ee8465e91cfd100dbe838ab3ea47"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/rocha_kwon_2027_0201",
+    "recorded_at": "2027-01-02T02:22:58Z",
+    "revision": {
+      "google": "ended:5f7ea66c48c6bd54418210b0d6a98a6b58a6b39e4f37fb1895e024b743c45c3d",
+      "yandex": "ended:793949c90aa776a7188397fa7b2ff639ab32de1de264eed933e36c743ad5704d"
     },
     "engines": [
       {

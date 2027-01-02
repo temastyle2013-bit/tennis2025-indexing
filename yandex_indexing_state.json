@@ -304,7 +304,7 @@
   "https://tennis2025.ru/shelton_shevchenko_2027_0201": "upcoming:647aed893f37f09f41d6a46beeca77e9b5b052af8c846aae6792b92cbc60a264",
   "https://tennis2025.ru/usa_kazakhstan_mixed_2027_0201": "upcoming:67f9acb05f2d914e96947a279e6a62ef40fd221455b2a316a1d48baf28c9090c",
   "https://tennis2025.ru/trungelliti_purcell_2027_0201": "0c00eb0bc8715fda168d72289184d17a4c15919a458ff7ebc7171f73ab39f23d",
-  "https://tennis2025.ru/rocha_kwon_2027_0201": "844033cbe9b9c434d42949c8970039308e5c9f36e7cf0137309273a62922769e",
+  "https://tennis2025.ru/rocha_kwon_2027_0201": "ended:793949c90aa776a7188397fa7b2ff639ab32de1de264eed933e36c743ad5704d",
   "https://tennis2025.ru/bu_hewitt_2027_0201": "b9fefd25a6f1e9006fa21ef25e072a7f98c94a9bb380d320f0b5eab00616ac5e",
   "https://tennis2025.ru/svajda_dimitrov_2027_0201": "upcoming:978d28f4e9a0808e88593fc6da95819514edd6797c3cc7e9cf2d21c5292f6ab8",
   "https://tennis2025.ru/fearnley_muller_2027_0201": "3f0ee389a94066e536eb4fff4cc2fdea3ab5ee8465e91cfd100dbe838ab3ea47",
@@ -319,5 +319,6 @@
   "accepted-ended:yandex:https://tennis2025.ru/stoiana_gorgodze_2027_0201:ended:4584d57b3cc246a87bf6c14bc6d134f4d9f8e8c4c4d610481ab906a43d332ef7": "ended:4584d57b3cc246a87bf6c14bc6d134f4d9f8e8c4c4d610481ab906a43d332ef7",
   "accepted-ended:yandex:https://tennis2025.ru/sasnovich_cabrera_2027_0201:ended:5ae3d13adcac191b3355c6733caadcccb882ae115b06c9ac0d1e01b30d6351b3": "ended:5ae3d13adcac191b3355c6733caadcccb882ae115b06c9ac0d1e01b30d6351b3",
   "accepted-ended:yandex:https://tennis2025.ru/parry_raducanu_2027_0201:ended:1866a97c9209405aef0d1fa5fc0602558ce826fe59d0fe91acc0704141ca92e5": "ended:1866a97c9209405aef0d1fa5fc0602558ce826fe59d0fe91acc0704141ca92e5",
-  "accepted-ended:yandex:https://tennis2025.ru/nohaakugue_gadecki_2027_0201:ended:5e4ff790766bd907476434529f75ebb6649c1ca6894496e02f06cef5cc550a8b": "ended:5e4ff790766bd907476434529f75ebb6649c1ca6894496e02f06cef5cc550a8b"
+  "accepted-ended:yandex:https://tennis2025.ru/nohaakugue_gadecki_2027_0201:ended:5e4ff790766bd907476434529f75ebb6649c1ca6894496e02f06cef5cc550a8b": "ended:5e4ff790766bd907476434529f75ebb6649c1ca6894496e02f06cef5cc550a8b",
+  "accepted-ended:yandex:https://tennis2025.ru/rocha_kwon_2027_0201:ended:793949c90aa776a7188397fa7b2ff639ab32de1de264eed933e36c743ad5704d": "ended:793949c90aa776a7188397fa7b2ff639ab32de1de264eed933e36c743ad5704d"
 }
