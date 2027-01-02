@@ -1,109 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/zverev_djokovic_2812",
-    "recorded_at": "2026-12-28T20:37:03Z",
-    "revision": {
-      "google": "ended:f3c1d6c39b51ae285dd85702d0b3629e0c3c5a1f59a2dd2d2705c846604703be",
-      "yandex": "ended:2519642943e3ef6a6dd886a36fde439151e7fa575d2e064ff64f2934cf43be8f"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "google",
-          "search_index": "not_checked"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "yandex",
-          "search_index": "not_checked"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-30T13:10:58.021440+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "coverage_state": "Submitted and indexed",
-          "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
-          "referrer_count": 1,
-          "from_home": false,
-          "google_canonical": "https://tennis2025.ru/zverev_djokovic_2812",
-          "user_canonical": "https://tennis2025.ru/zverev_djokovic_2812",
-          "last_crawl": "2026-12-30T05:26:10Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "confirmed",
-          "pending_reasons": [],
-          "attempts": 10,
-          "followup_status": "revision_confirmed",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-30T04:04:29.415250+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-29T20:04:07.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 6,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-30T13:10:58Z",
-      "queue_status": "closed"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/alcaraz_zverev_3012",
     "recorded_at": "2026-12-29T16:07:44Z",
     "revision": {
@@ -32368,6 +32264,43 @@
     "revision": {
       "google": null,
       "yandex": "81b1f7ed19082b9e3c7efc88c35a7818697d66cdd91ba43ddf9370261bb6f445"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ],
+    "discovery": "announcement_v1"
+  },
+  {
+    "url": "https://tennis2025.ru/alexandrova_potapova_kalinskaya_muchova_2027_0301",
+    "recorded_at": "2027-01-02T14:27:26Z",
+    "revision": {
+      "google": null,
+      "yandex": "cfbdb9367c10210fe10c8eae74650712c897345f4f33cbd7b8c8de07c4fab772"
     },
     "engines": [
       {
