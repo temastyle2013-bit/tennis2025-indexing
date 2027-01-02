@@ -55,5 +55,17 @@
     "previous": "inflight",
     "quarantined": 1798353715,
     "reason": "missing_receipt"
+  },
+  "https://tennis2025.ru/trungelliti_purcell_2027_0201": {
+    "claimed": 1798903725,
+    "last_known": {
+      "google": "ended:089cee52c2662eba99f5f0971ac890029ed23eaebd6b54b352723ad513ef7972",
+      "yandex": "ended:9dfc6ac4637ac0ea2b8478580ca57d895b7ef865be81636918090bb4fb628400"
+    },
+    "phase": "ended",
+    "phase_source": "public",
+    "previous": "inflight",
+    "quarantined": 1798905340,
+    "reason": "missing_receipt"
   }
 }
