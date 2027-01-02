@@ -27638,7 +27638,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T03:50:13.008497+00:00",
+          "checked_at": "2027-01-02T09:32:28.608898+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -27646,8 +27646,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/shelton_shevchenko_2027_0201",
@@ -27665,9 +27665,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798862676
+          "next_check": 1798884119
         },
         {
           "engine": "yandex",
@@ -27693,9 +27693,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T03:50:14Z",
+      "checked_at": "2027-01-02T09:32:30Z",
       "queue_status": "scheduled",
-      "next_check": 1798862676
+      "next_check": 1798884119
     }
   },
   {
@@ -28127,7 +28127,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T03:49:52.609612+00:00",
+          "checked_at": "2027-01-02T09:32:14.109762+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -28135,8 +28135,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/czechia_greece_mixed_2027_0201",
@@ -28154,9 +28154,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798862676
+          "next_check": 1798884119
         },
         {
           "engine": "yandex",
@@ -28182,9 +28182,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T03:49:54Z",
+      "checked_at": "2027-01-02T09:32:14Z",
       "queue_status": "scheduled",
-      "next_check": 1798862676
+      "next_check": 1798884119
     }
   },
   {
@@ -34028,7 +34028,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T09:09:46.510057+00:00",
+          "checked_at": "2027-01-02T09:32:43.009790+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -34036,8 +34036,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/italy_denmark_mixed_2027_0201",
@@ -34055,9 +34055,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798881872
+          "next_check": 1798884119
         },
         {
           "engine": "yandex",
@@ -34083,9 +34083,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T09:09:48Z",
+      "checked_at": "2027-01-02T09:32:45Z",
       "queue_status": "scheduled",
-      "next_check": 1798881872
+      "next_check": 1798884119
     }
   }
 ]
