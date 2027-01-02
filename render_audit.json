@@ -1,123 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/arifullina_matsumoto_2412",
-    "recorded_at": "2026-12-23T15:20:49Z",
-    "revision": {
-      "google": "upcoming:212a7d3ed83cfe1cde10c10137644b96b815c0498f344fab2517f564501fdf0f",
-      "yandex": "upcoming:2ed2bcd3654e094519f00f2c79fef5d9799e80eee8a7f9259a2c8fc4cb857781"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-23T15:20:48.077080+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-23T15:20:38.378187+00:00",
-          "http": 200,
-          "samples_checked": 2173,
-          "sample_total": 2173,
-          "sample_cache_age_seconds": 70,
-          "search_index": "not_confirmed",
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-24T06:05:56.005117+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/arifullina_matsumoto_2412",
-          "user_canonical": "https://tennis2025.ru/arifullina_matsumoto_2412",
-          "last_crawl": "2026-12-23T16:11:00Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch"
-          ],
-          "attempts": 14,
-          "followup_status": "scheduled",
-          "next_check": 1798095912
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-23T15:24:03.310615+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-23T18:21:13.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-24T06:05:56Z",
-      "queue_status": "scheduled",
-      "next_check": 1798095912
-    }
-  },
-  {
     "url": "https://tennis2025.ru/nepliy_goto_2412",
     "recorded_at": "2026-12-23T15:21:33Z",
     "revision": {
@@ -34544,6 +34426,48 @@
     "revision": {
       "google": "ended:5f7ea66c48c6bd54418210b0d6a98a6b58a6b39e4f37fb1895e024b743c45c3d",
       "yandex": "ended:793949c90aa776a7188397fa7b2ff639ab32de1de264eed933e36c743ad5704d"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/fils_fery_2027_0201",
+    "recorded_at": "2027-01-02T02:23:57Z",
+    "revision": {
+      "google": "082af6021b88eb43defc81f5815dc238024f0b55c23f35262203ec3cd6655bc8",
+      "yandex": "7c7102563f7a4ca1206608dbfd50666d545d3a49a6ade13ce2f1781686b892c4"
     },
     "engines": [
       {
