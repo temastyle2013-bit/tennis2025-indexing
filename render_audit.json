@@ -1,110 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/alcaraz_zverev_3012",
-    "recorded_at": "2026-12-30T18:40:43Z",
-    "revision": {
-      "google": "ended:bd993ab1e0d7c7c1c020ccfa427bd68c90b1a61edf471c373a796f3e643acb1e",
-      "yandex": "ended:90ad55bb4c210a9b817678a7003821e0b8a79e2b2ea1a7261afd176246468e77"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "google",
-          "search_index": "not_checked"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "yandex",
-          "search_index": "not_checked"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-30T18:41:30.965281+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "coverage_state": "Submitted and indexed",
-          "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
-          "referrer_count": 1,
-          "from_home": false,
-          "google_canonical": "https://tennis2025.ru/alcaraz_zverev_3012",
-          "user_canonical": "https://tennis2025.ru/alcaraz_zverev_3012",
-          "last_crawl": "2026-12-30T16:52:28Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ],
-          "attempts": 1,
-          "followup_status": "scheduled",
-          "next_check": 1798656975
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-30T18:41:22.356150+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-30T21:38:39.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event",
-            "canonical_unavailable"
-          ],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "scheduled",
-          "next_check": 1798659675
-        }
-      ],
-      "checked_at": "2026-12-30T18:41:31Z",
-      "queue_status": "scheduled",
-      "next_check": 1798656975
-    }
-  },
-  {
     "url": "https://tennis2025.ru/musetti_djokovic_3012",
     "recorded_at": "2026-12-30T18:41:08Z",
     "revision": {
@@ -31988,6 +31883,43 @@
     "revision": {
       "google": null,
       "yandex": "2ba21891b32f7181cc9ca8ac1cae543d70928877458c962fe7e2f7f3e0a052d0"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ],
+    "discovery": "announcement_v1"
+  },
+  {
+    "url": "https://tennis2025.ru/augeraliassime_cobolli_2027_0301",
+    "recorded_at": "2027-01-02T14:34:16Z",
+    "revision": {
+      "google": null,
+      "yandex": "3273e2030e2f13f94f7c33f9437ecb302e0fc01edf9750898add49aa260c2cd8"
     },
     "engines": [
       {
