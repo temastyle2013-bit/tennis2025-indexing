@@ -1,120 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/rublev_bu_2712",
-    "recorded_at": "2026-12-26T19:56:47Z",
-    "revision": {
-      "google": null,
-      "yandex": "ee9dae7edf3d2c81eb457b1c55ee850cafd21992737df34890819119dc12e4e4"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-26T19:56:47.036002+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T19:56:39.405245+00:00",
-          "http": 200,
-          "samples_checked": 2834,
-          "sample_total": 2834,
-          "sample_cache_age_seconds": 26,
-          "search_index": "not_confirmed",
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-26T20:09:45.067045+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "different",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch",
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_different"
-          ],
-          "attempts": 1,
-          "followup_status": "scheduled",
-          "next_check": 1798319364
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T20:09:39.069761+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-26T22:56:52.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-26T20:09:45Z",
-      "queue_status": "scheduled",
-      "next_check": 1798319364
-    }
-  },
-  {
     "url": "https://tennis2025.ru/andreeva_sabalenka_2712",
     "recorded_at": "2026-12-26T19:57:13Z",
     "revision": {
@@ -34150,6 +34035,48 @@
     "revision": {
       "google": "ended:c4cc0de52452eb6ab4b88546c47ea878868f3b98502b1ffbe91852e10ac8e832",
       "yandex": "ended:ed67b9146d03d3c270167bd3d0863914b9b7d2701dabdd24ce88792a02beb485"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/basavareddy_shimabukuro_2027_0201",
+    "recorded_at": "2027-01-02T07:09:55Z",
+    "revision": {
+      "google": "daec78f73d02623f379da7f5050f355e9ae4f31ccabe59e1b0af97e86eb99c44",
+      "yandex": "022c901f8df4f5ef6b59b2ac975ec0bb05ebb99b9232ce2bf4ac437986f94e3a"
     },
     "engines": [
       {
