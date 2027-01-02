@@ -1,120 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/chwalinska_wang_2712",
-    "recorded_at": "2026-12-26T19:58:08Z",
-    "revision": {
-      "google": null,
-      "yandex": "eb770958ac805c11973cf5933d819cf1eacbdd1e85a0ab2e706731e18304dfcd"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-26T19:58:07.820825+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T19:58:00.303090+00:00",
-          "http": 200,
-          "samples_checked": 2834,
-          "sample_total": 2834,
-          "sample_cache_age_seconds": 107,
-          "search_index": "not_confirmed",
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-26T20:25:55.297499+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "different",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch",
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_different"
-          ],
-          "attempts": 1,
-          "followup_status": "scheduled",
-          "next_check": 1798320314
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T20:25:49.254555+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-26T22:58:09.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-26T20:25:56Z",
-      "queue_status": "scheduled",
-      "next_check": 1798320314
-    }
-  },
-  {
     "url": "https://tennis2025.ru/bu_zhang_rublev_bublik_2712",
     "recorded_at": "2026-12-26T19:58:38Z",
     "revision": {
@@ -34155,5 +34040,47 @@
       "queue_status": "scheduled",
       "next_check": 1798878544
     }
+  },
+  {
+    "url": "https://tennis2025.ru/samson_sakkari_2027_0201",
+    "recorded_at": "2027-01-02T08:02:32Z",
+    "revision": {
+      "google": "ended:0a25a6f8de473d958b7ff4b8b891d2d608459d9f8999111b11e48643d5d537a0",
+      "yandex": "ended:9c5fe400c738b45850e36be40b1537fb1b5dc61d998b8ee7d869f2dd8abb1b5d"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]
