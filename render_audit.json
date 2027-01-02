@@ -1,106 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/medvedev_musetti_2712",
-    "recorded_at": "2026-12-27T16:27:54Z",
-    "revision": {
-      "google": "1fd4a6ca50463b3fa2982499c7f91ebcf4da4702c8db888684cceeec807278b2",
-      "yandex": "f89e2d7df8b028c98e97a4f3427288a385facf2e2c444f0cf8148d48c8ba62f7"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "google",
-          "search_index": "not_checked"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "yandex",
-          "search_index": "not_checked"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T18:23:18.391102+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/medvedev_musetti_2712",
-          "user_canonical": "https://tennis2025.ru/medvedev_musetti_2712",
-          "last_crawl": "2026-12-27T08:31:35Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ],
-          "attempts": 4,
-          "followup_status": "scheduled",
-          "next_check": 1798402988
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-27T16:31:01.394390+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-27T19:28:34.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T18:23:18Z",
-      "queue_status": "scheduled",
-      "next_check": 1798402988
-    }
-  },
-  {
     "url": "https://tennis2025.ru/zverev_ruud_2712",
     "recorded_at": "2026-12-27T19:03:25Z",
     "revision": {
@@ -33462,6 +33361,43 @@
     "revision": {
       "google": null,
       "yandex": "cbbbe5256864b711ca384d15d34c495c1a739f122f9a20d89c9747d2c36dc0c5"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ],
+    "discovery": "announcement_v1"
+  },
+  {
+    "url": "https://tennis2025.ru/pigato_das_2027_0301",
+    "recorded_at": "2027-01-02T14:03:50Z",
+    "revision": {
+      "google": null,
+      "yandex": "da42f5eaa5b16c6f452f8f8ae79aad31d70f80a9c67183909b50c3ae12898498"
     },
     "engines": [
       {
