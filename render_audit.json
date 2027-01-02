@@ -15932,7 +15932,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T07:25:24.308564+00:00",
+          "checked_at": "2027-01-02T12:26:59.508947+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -15940,8 +15940,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/kazakhstan_croatia_mixed_2027_0101",
@@ -15959,9 +15959,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "followup_status": "scheduled",
-          "next_check": 1798881909
+          "next_check": 1798907185
         },
         {
           "engine": "yandex",
@@ -15987,9 +15987,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T07:25:24Z",
+      "checked_at": "2027-01-02T12:27:01Z",
       "queue_status": "scheduled",
-      "next_check": 1798881909
+      "next_check": 1798907185
     }
   },
   {
@@ -32535,7 +32535,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T08:46:59.008785+00:00",
+          "checked_at": "2027-01-02T12:26:39.808690+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -32562,9 +32562,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798881377
+          "next_check": 1798896385
         },
         {
           "engine": "yandex",
@@ -32590,9 +32590,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T08:47:00Z",
+      "checked_at": "2027-01-02T12:26:42Z",
       "queue_status": "scheduled",
-      "next_check": 1798881377
+      "next_check": 1798896385
     }
   },
   {
