@@ -1,122 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/lys_wang_xiyu_2612",
-    "recorded_at": "2026-12-25T21:12:44Z",
-    "revision": {
-      "google": "upcoming:653273180f72a77ffe33ec151043f7c8d86f11d32ba67abb7f7ef2cb780b8329",
-      "yandex": "upcoming:313bf115e2951a350aeba44eac48e331966617fd589fdd92ca69d96882d23955"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-25T21:12:39.439978+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-25T21:12:43.642253+00:00",
-          "http": 200,
-          "samples_checked": 2827,
-          "sample_total": 2827,
-          "search_index": "not_confirmed",
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-26T02:26:48.618896+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/lys_wang_xiyu_2612",
-          "user_canonical": "https://tennis2025.ru/lys_wang_xiyu_2612",
-          "last_crawl": "2026-12-26T00:06:01Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch"
-          ],
-          "attempts": 5,
-          "followup_status": "scheduled",
-          "next_check": 1798255557
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-25T21:26:14.742311+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-26T00:13:07.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-26T02:26:48Z",
-      "queue_status": "scheduled",
-      "next_check": 1798255557
-    }
-  },
-  {
     "url": "https://tennis2025.ru/milovanova_seidel_2612",
     "recorded_at": "2026-12-25T21:13:31Z",
     "revision": {
@@ -34327,6 +34210,48 @@
     "revision": {
       "google": "ended:c4f730d2f0aca4c1256782a3e0b99d781ad900f6ac873534253fe42698f8ce51",
       "yandex": "ended:968bdb832b5a67a30aacc17b86c8dd9913513ca82bf2ab6c00321a4a60d2c14b"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/fils_fery_2027_0201",
+    "recorded_at": "2027-01-02T04:40:43Z",
+    "revision": {
+      "google": "ended:9fb5e2d7a7e843434f57fbde296ffc9c1a029840ee6d9bbf9cc09653f5d4df59",
+      "yandex": "ended:c5cbf1c68cc3f4e998b14fbe0a109f67ff7bf0eec50c33b9bc2be39ec6551974"
     },
     "engines": [
       {
