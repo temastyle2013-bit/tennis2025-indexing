@@ -1,102 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/efremova_johnson_2012",
-    "recorded_at": "2026-12-20T04:48:20Z",
-    "revision": {
-      "google": "upcoming:05df8bdd7420a9c0c9238f56a1a42eea1476eac0190c148bfbd71585c91a1286",
-      "yandex": "upcoming:a020186275512f2ca72800913d2be722bd1ed2a3025d08245bccd230dad8e5f8"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-20T04:48:19.921863+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/efremova_johnson_2012",
-          "user_canonical": "https://tennis2025.ru/efremova_johnson_2012",
-          "last_crawl": "2026-12-20T00:22:17Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-20T04:48:13.459956+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T02:42:24.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "checked_at": "2026-12-20T12:36:24Z",
-      "next_check": 1797773750,
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-20T12:36:24.337041+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/efremova_johnson_2012",
-          "user_canonical": "https://tennis2025.ru/efremova_johnson_2012",
-          "last_crawl": "2026-12-20T07:03:16Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "confirmed",
-          "pending_reasons": []
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-20T12:36:18.149998+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T02:42:24.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event",
-            "canonical_unavailable"
-          ]
-        }
-      ]
-    }
-  },
-  {
     "url": "https://tennis2025.ru/gulin_tabacco_2012",
     "recorded_at": "2026-12-20T09:55:08Z",
     "revision": {
@@ -36336,6 +36239,48 @@
     "revision": {
       "google": "upcoming:bb361845a92d646a7856ea5be4730df8ed6b222cd6c44b9c80a5cbdb5f5bca84",
       "yandex": "upcoming:b14b179b17b4c67213f4e13ffd33d4e47965fa9bde582609032cfa36000de7ad"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/france_greatbritain_mixed_2027_0201",
+    "recorded_at": "2027-01-02T01:07:19Z",
+    "revision": {
+      "google": "upcoming:92c6e5c4eb7999d0e0973fcaf9b5cf0c9bbc84b0ed3177645ff69dc3e598d58e",
+      "yandex": "upcoming:a0e7aec5f502ab1840b6983b3f0e483dd8bb7962450d9bf0328597cd9ab90794"
     },
     "engines": [
       {
