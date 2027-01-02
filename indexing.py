@@ -471,6 +471,14 @@ def main():
             if re.fullmatch(r"hour:\d{2}:\d{2}-\d{8}", key):
                 fingerprint = hashlib.sha256((fingerprint + "\n" + key).encode()).hexdigest()
 
+        # A visible dated watch-page update can leave the video ID unchanged.
+        # Limit the extra notification to the scheduled version, before T-60.
+        if (status == "upcoming" and not checkpoint and
+                re.fullmatch(r"https://tennis2025\.ru/[a-z0-9_-]+_2027_0201",url) and
+                page.select_one('nav[data-ts-programme="20270102"] a[href]') and
+                len(page.select("h1"))==1 and "2 января 2027" in page.h1.get_text(" ",strip=True)):
+            fingerprint = hashlib.sha256((fingerprint + "\nprogramme:20270102").encode()).hexdigest()
+
         # Use the shared main-branch digest when the sync wrapper is a no-op.
         # Keep the legacy signature for an actual runtime player URL rewrite.
         sync = page.find("script", id="ts-video-url-sync-v1")
