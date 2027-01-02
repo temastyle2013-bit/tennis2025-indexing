@@ -23850,7 +23850,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T19:01:54.002062+00:00",
+          "checked_at": "2027-01-02T06:51:28.408723+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -23858,8 +23858,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/poland_switzerland_mixed_2027_0101",
@@ -23877,9 +23877,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798831879
+          "next_check": 1798876258
         },
         {
           "engine": "yandex",
@@ -23905,9 +23905,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T19:01:56Z",
+      "checked_at": "2027-01-02T06:51:29Z",
       "queue_status": "scheduled",
-      "next_check": 1798831879
+      "next_check": 1798876258
     }
   },
   {
@@ -23957,7 +23957,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-01T19:01:37.059606+00:00",
+          "checked_at": "2027-01-02T06:51:14.909577+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -23965,8 +23965,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/hurkacz_kym_2027_0101",
@@ -23984,9 +23984,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798831879
+          "next_check": 1798876258
         },
         {
           "engine": "yandex",
@@ -24012,9 +24012,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-01T19:01:37Z",
+      "checked_at": "2027-01-02T06:51:16Z",
       "queue_status": "scheduled",
-      "next_check": 1798831879
+      "next_check": 1798876258
     }
   },
   {
@@ -33896,7 +33896,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T05:30:48.408998+00:00",
+          "checked_at": "2027-01-02T06:51:45.208602+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -33904,8 +33904,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/bronzetti_sramkova_2027_0201",
@@ -33923,9 +33923,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798868732
+          "next_check": 1798874458
         },
         {
           "engine": "yandex",
@@ -33951,9 +33951,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T05:30:49Z",
+      "checked_at": "2027-01-02T06:51:46Z",
       "queue_status": "scheduled",
-      "next_check": 1798868732
+      "next_check": 1798874458
     }
   },
   {
