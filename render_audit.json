@@ -24065,7 +24065,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T12:49:47.908100+00:00",
+          "checked_at": "2027-01-02T21:26:18.353573+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -24092,13 +24092,13 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798897754
+          "next_check": 1798932360
         },
         {
           "engine": "yandex",
-          "checked_at": "2027-01-02T12:49:40.610331+00:00",
+          "checked_at": "2027-01-02T21:26:08.453136+00:00",
           "http": 200,
           "search_index": "confirmed",
           "last_crawl": "2027-01-02T05:25:01.000+03:00",
@@ -24114,15 +24114,15 @@
             "crawl_before_event",
             "canonical_unavailable"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "canonical_conflict_open": false,
           "followup_status": "scheduled",
-          "next_check": 1798908554
+          "next_check": 1798953960
         }
       ],
-      "checked_at": "2027-01-02T12:49:49Z",
+      "checked_at": "2027-01-02T21:26:20Z",
       "queue_status": "scheduled",
-      "next_check": 1798897754
+      "next_check": 1798932360
     }
   },
   {
@@ -29419,7 +29419,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T13:34:57.900015+00:00",
+          "checked_at": "2027-01-02T21:26:37.563942+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -29427,8 +29427,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/lehecka_tsitsipas_2027_0201",
@@ -29446,9 +29446,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798898661
+          "next_check": 1798928760
         },
         {
           "engine": "yandex",
@@ -29474,9 +29474,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T13:34:58Z",
+      "checked_at": "2027-01-02T21:26:37Z",
       "queue_status": "scheduled",
-      "next_check": 1798898661
+      "next_check": 1798928760
     }
   },
   {
