@@ -1,106 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/zverev_djokovic_2812",
-    "recorded_at": "2026-12-27T21:26:29Z",
-    "revision": {
-      "google": null,
-      "yandex": "4c918112cb162cb1e0b2286094e5fce29d95426c71da97e8c744aa2af3b369f8"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "google",
-          "search_index": "not_checked"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "yandex",
-          "search_index": "not_checked"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-28T05:35:16.567551+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "coverage_state": "Submitted and indexed",
-          "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
-          "referrer_count": 1,
-          "from_home": false,
-          "google_canonical": "https://tennis2025.ru/zverev_djokovic_2812",
-          "user_canonical": "https://tennis2025.ru/zverev_djokovic_2812",
-          "last_crawl": "2026-12-27T23:12:41Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "revision_unavailable"
-          ],
-          "attempts": 6,
-          "followup_status": "scheduled",
-          "next_check": 1798464898
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-27T21:53:10.445174+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-28T00:27:26.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 2,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-28T05:35:16Z",
-      "queue_status": "scheduled",
-      "next_check": 1798464898
-    }
-  },
-  {
     "url": "https://tennis2025.ru/alcaraz_musetti_2812",
     "recorded_at": "2026-12-27T21:26:52Z",
     "revision": {
@@ -32774,6 +32673,43 @@
     "revision": {
       "google": null,
       "yandex": "b47267f12959370185bbc2808b32f34919cd0901a632f918a9078a158ec2bc3c"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ],
+    "discovery": "announcement_v1"
+  },
+  {
+    "url": "https://tennis2025.ru/parks_ruse_2027_0301",
+    "recorded_at": "2027-01-02T14:17:21Z",
+    "revision": {
+      "google": null,
+      "yandex": "3011a48c08a75534c0e342a4dfb203e079fe8eff0d882514c9f111d20112069d"
     },
     "engines": [
       {
