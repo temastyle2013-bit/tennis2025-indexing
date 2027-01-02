@@ -1,92 +1,6 @@
 [
   {
     "url": "https://tennis2025.ru/musetti_djokovic_3012",
-    "recorded_at": "2026-12-29T16:08:08Z",
-    "revision": {
-      "google": null,
-      "yandex": "c453bb2f4ce3e3e88b5cfec351da48a477a920ec7b122f128c25eea5be65f045"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "google",
-          "search_index": "not_checked"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "yandex",
-          "search_index": "not_checked"
-        }
-      }
-    ],
-    "discovery": "announcement_v1",
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "search_index": "unavailable",
-          "checked_at": "2026-12-29T16:10:22Z",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "revision_unavailable",
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_unavailable"
-          ],
-          "attempts": 1,
-          "followup_status": "scheduled",
-          "next_check": 1798561481
-        },
-        {
-          "engine": "yandex",
-          "search_index": "unavailable",
-          "checked_at": "2026-12-29T16:10:22Z",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_unavailable"
-          ],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "scheduled",
-          "next_check": 1798561481
-        }
-      ],
-      "checked_at": "2026-12-29T16:10:22Z",
-      "queue_status": "scheduled",
-      "next_check": 1798561481
-    }
-  },
-  {
-    "url": "https://tennis2025.ru/musetti_djokovic_3012",
     "recorded_at": "2026-12-29T16:16:17Z",
     "revision": {
       "google": "upcoming:98c71229f53d9379f4692df6639f80ec764d043d8d175597df9ff0e5f1bd4f98",
@@ -32235,6 +32149,43 @@
     "revision": {
       "google": null,
       "yandex": "7ef96531ef0dc00c7492b6d896a0847fb66a4282d2356dba16b122af01c7fd0e"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ],
+    "discovery": "announcement_v1"
+  },
+  {
+    "url": "https://tennis2025.ru/sonego_sakamoto_2027_0301",
+    "recorded_at": "2027-01-02T14:29:31Z",
+    "revision": {
+      "google": null,
+      "yandex": "1320f1d88c37098fd770ebf014211880601dce25f7f9d52f8da3d2ebd5df1e1f"
     },
     "engines": [
       {
