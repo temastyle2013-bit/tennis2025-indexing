@@ -11075,7 +11075,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T06:28:27.084254+00:00",
+          "checked_at": "2027-01-02T13:45:29.413237+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -11083,8 +11083,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/sobolieva_nohaakugue_2027_0101",
@@ -11102,9 +11102,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 5,
+          "attempts": 6,
           "followup_status": "scheduled",
-          "next_check": 1798885693
+          "next_check": 1798926319
         },
         {
           "engine": "yandex",
@@ -11130,9 +11130,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T06:28:27Z",
+      "checked_at": "2027-01-02T13:45:30Z",
       "queue_status": "scheduled",
-      "next_check": 1798885693
+      "next_check": 1798926319
     }
   },
   {
@@ -11176,7 +11176,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T06:28:40.409828+00:00",
+          "checked_at": "2027-01-02T13:45:39.613153+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -11203,9 +11203,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 5,
+          "attempts": 6,
           "followup_status": "scheduled",
-          "next_check": 1798885693
+          "next_check": 1798926319
         },
         {
           "engine": "yandex",
@@ -11231,9 +11231,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T06:28:42Z",
+      "checked_at": "2027-01-02T13:45:41Z",
       "queue_status": "scheduled",
-      "next_check": 1798885693
+      "next_check": 1798926319
     }
   },
   {
@@ -33578,7 +33578,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T13:13:06.413050+00:00",
+          "checked_at": "2027-01-02T13:45:52.763778+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -33586,8 +33586,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/czechia_greece_mixed_2027_0201",
@@ -33605,9 +33605,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798896449
+          "next_check": 1798899319
         },
         {
           "engine": "yandex",
@@ -33633,9 +33633,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T13:13:08Z",
+      "checked_at": "2027-01-02T13:45:52Z",
       "queue_status": "scheduled",
-      "next_check": 1798896449
+      "next_check": 1798899319
     }
   },
   {
