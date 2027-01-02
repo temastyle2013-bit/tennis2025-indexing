@@ -1,42 +1,6 @@
 [
   {
     "url": "https://tennis2025.ru/alcaraz_zverev_3012",
-    "recorded_at": "2026-12-30T18:38:21Z",
-    "revision": {
-      "google": "10e3bc76a020f3183fd5c2f45bad30158a10b7847242cbfd7f47eb360f6c21db",
-      "yandex": "ended:90ad55bb4c210a9b817678a7003821e0b8a79e2b2ea1a7261afd176246468e77"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "google",
-          "search_index": "not_checked"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "yandex",
-          "search_index": "not_checked"
-        }
-      }
-    ]
-  },
-  {
-    "url": "https://tennis2025.ru/alcaraz_zverev_3012",
     "recorded_at": "2026-12-30T18:40:43Z",
     "revision": {
       "google": "ended:bd993ab1e0d7c7c1c020ccfa427bd68c90b1a61edf471c373a796f3e643acb1e",
@@ -31987,6 +31951,43 @@
     "revision": {
       "google": null,
       "yandex": "abc8bf1fbd465d3c64b5e7e3cb6f24958e5a1b50c7d294707631dae19525b3d4"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ],
+    "discovery": "announcement_v1"
+  },
+  {
+    "url": "https://tennis2025.ru/australia_greatbritain_mixed_2027_0301",
+    "recorded_at": "2027-01-02T14:33:25Z",
+    "revision": {
+      "google": null,
+      "yandex": "2ba21891b32f7181cc9ca8ac1cae543d70928877458c962fe7e2f7f3e0a052d0"
     },
     "engines": [
       {
