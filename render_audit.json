@@ -1,109 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/kazakhstan_croatia_mixed_2027_0101",
-    "recorded_at": "2026-12-30T22:06:28Z",
-    "revision": {
-      "google": "upcoming:febd94e0a41c672c5638b73399d04b97d187a2c666f76fb2ef2145f6b6ed5f7a",
-      "yandex": "upcoming:723df3b613e9e05b2b7f07b38cb1dc869b255fb587b2ede2aff2d7d08edd2f99"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "google",
-          "search_index": "not_checked"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "yandex",
-          "search_index": "not_checked"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-30T22:57:37.228909+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "coverage_state": "Submitted and indexed",
-          "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
-          "referrer_count": 1,
-          "from_home": false,
-          "google_canonical": "https://tennis2025.ru/kazakhstan_croatia_mixed_2027_0101",
-          "user_canonical": "https://tennis2025.ru/kazakhstan_croatia_mixed_2027_0101",
-          "last_crawl": "2026-12-30T22:26:52Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "confirmed",
-          "pending_reasons": [],
-          "attempts": 2,
-          "followup_status": "revision_confirmed",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-30T22:23:16.232863+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-31T01:07:08.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-30T22:57:37Z",
-      "queue_status": "closed"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/chwalinska_bencic_2027_0101",
     "recorded_at": "2026-12-30T22:06:49Z",
     "revision": {
@@ -31647,6 +31543,43 @@
     "revision": {
       "google": null,
       "yandex": "6ead19fc6d9555c06ae5a3376c2f929949734b69aa829a848731b19780593916"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ],
+    "discovery": "announcement_v1"
+  },
+  {
+    "url": "https://tennis2025.ru/mertens_sierra_2027_0301",
+    "recorded_at": "2027-01-02T14:39:43Z",
+    "revision": {
+      "google": null,
+      "yandex": "2f56b4e35561c10801923c72645484ec1944687fff148efcbf12c0d80642e6e3"
     },
     "engines": [
       {
