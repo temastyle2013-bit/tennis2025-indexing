@@ -1,108 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/gakhov_nagel_1912",
-    "recorded_at": "2026-12-19T16:35:37Z",
-    "revision": {
-      "google": "ended:ed7913fa9fd849e715a6c6cf99a572932dccd6c9b2021964606ca3830dc32b42",
-      "yandex": "ended:912cccf04347a6722b64bf3caa1e5fd70b0bb44cae0271e81cda407c1bfbb950"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "unavailable",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-19T16:35:36.708183+00:00",
-          "search_index": "unavailable",
-          "reason": "oauth_config_invalid_grant"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T16:35:37.443291+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T02:29:57.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T06:14:54.681668+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/gakhov_nagel_1912",
-          "user_canonical": "https://tennis2025.ru/gakhov_nagel_1912",
-          "last_crawl": "2026-12-19T00:25:47Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ],
-          "attempts": 51,
-          "followup_status": "review_required",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-22T19:08:20.713222+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T19:36:22.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T06:14:55Z",
-      "queue_status": "closed"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/wawrinka_geneva_1912",
     "recorded_at": "2026-12-19T19:05:03Z",
     "revision": {
@@ -37116,6 +37013,48 @@
     "revision": {
       "google": "d40523830183f5f609205aa939f2c910f9ccfaa93813cedd99ce2da6c3b14dbf",
       "yandex": "fad9ea7153208b7138f3469c792d1f802cafe70a01c11347fa4d85598cf375ad"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/rocha_kwon_2027_0201",
+    "recorded_at": "2027-01-02T00:04:45Z",
+    "revision": {
+      "google": "0167c36bfb29b7840890111cc2d01e5793f582ba71574dbe1f6e98dd65101d4b",
+      "yandex": "955da5cc16f65e9c65a1594fb831d3cb3cfea7575dba0a5f99480b4ebea94e65"
     },
     "engines": [
       {
