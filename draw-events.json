@@ -1,0 +1,187 @@
+{
+  "TEST-1735": {
+    "test": true,
+    "checked": "2026-12-29T22:41:42.039387+00:00",
+    "sources": 18
+  },
+  "WTA-999999-op-134357ac217ba9c4e8f5": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/999999/OP.pdf",
+    "checked": "2026-12-30T05:50:19.357075+00:00",
+    "city": "TEST Brisbane"
+  },
+  "WTA-800-qs": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/QS.pdf",
+    "checked": "2026-12-31T06:15:04.434907+00:00",
+    "city": "BRISBANE"
+  },
+  "WTA-800-op-94ea1057a46f26738f88": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/OP.pdf",
+    "checked": "2026-12-31T06:45:06.519556+00:00",
+    "city": "BRISBANE"
+  },
+  "WTA-800-op-852d0a3aac024df740b1": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/OP.pdf",
+    "checked": "2026-12-31T11:15:06.721800+00:00",
+    "city": "BRISBANE"
+  },
+  "ATP-339-op-0cb7edb2d8a409709ab1": {
+    "url": "https://www.protennislive.com/posting/2027/339/op.pdf",
+    "checked": "2027-01-01T00:45:00.496260+00:00",
+    "city": "BRISBANE"
+  },
+  "WTA-800-mds": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/MDS.pdf",
+    "checked": "2027-01-01T01:30:07.405148+00:00",
+    "city": "BRISBANE"
+  },
+  "ATP-339-mds": {
+    "url": "https://www.protennislive.com/posting/2027/339/mds.pdf",
+    "checked": "2027-01-01T02:15:00.001255+00:00",
+    "city": "BRISBANE"
+  },
+  "WTA-1049-qs": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/1049/QS.pdf",
+    "checked": "2027-01-01T03:30:08.725224+00:00",
+    "city": "AUCKLAND"
+  },
+  "WTA-1049-op-e2ccb9bc34f527ccab81": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/1049/OP.pdf",
+    "checked": "2027-01-01T03:45:10.426753+00:00",
+    "city": "AUCKLAND"
+  },
+  "WTA-800-op-3371789a1dbb2270e988": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/OP.pdf",
+    "checked": "2027-01-01T04:00:08.027531+00:00",
+    "city": "BRISBANE"
+  },
+  "WTA-800-op-3cec8b641e11ee3ee2fb": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/OP.pdf",
+    "checked": "2027-01-01T06:00:08.218096+00:00",
+    "city": "BRISBANE"
+  },
+  "WTA-800-op-ef64cad427e722f3a041": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/OP.pdf",
+    "checked": "2027-01-01T07:15:08.232776+00:00",
+    "city": "BRISBANE"
+  },
+  "ATP-339-qs": {
+    "url": "https://www.protennislive.com/posting/2027/339/qs.pdf",
+    "checked": "2027-01-01T09:00:00.000547+00:00",
+    "city": "BRISBANE"
+  },
+  "ATP-339-op-241627cfe85dee4ff3ef": {
+    "url": "https://www.protennislive.com/posting/2027/339/op.pdf",
+    "checked": "2027-01-01T09:15:00.928338+00:00",
+    "city": "BRISBANE"
+  },
+  "WTA-800-op-47b22b4ce659c30818db": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/OP.pdf",
+    "checked": "2027-01-01T23:15:08.525346+00:00",
+    "city": "BRISBANE"
+  },
+  "WTA-800-op-cf938fbb5f8e9b3437a8": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/OP.pdf",
+    "checked": "2027-01-01T23:30:07.521944+00:00",
+    "city": "BRISBANE"
+  },
+  "WTA-800-op-b47fec8cf3f9a881b02a": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/OP.pdf",
+    "checked": "2027-01-01T23:45:07.925001+00:00",
+    "city": "BRISBANE"
+  },
+  "ATP-339-op-9b1959e853cce62809bf": {
+    "url": "https://www.protennislive.com/posting/2027/339/op.pdf",
+    "checked": "2027-01-02T00:00:01.020624+00:00",
+    "city": "BRISBANE"
+  },
+  "WTA-1049-mds": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/1049/MDS.pdf",
+    "checked": "2027-01-02T01:30:10.524467+00:00",
+    "city": "AUCKLAND"
+  },
+  "WTA-800-op-289c3192a908d123693d": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/OP.pdf",
+    "checked": "2027-01-02T01:45:07.819516+00:00",
+    "city": "BRISBANE"
+  },
+  "ATP-339-op-6b2ee27ebce8e70530c2": {
+    "url": "https://www.protennislive.com/posting/2027/339/op.pdf",
+    "checked": "2027-01-02T02:30:01.121566+00:00",
+    "city": "BRISBANE"
+  },
+  "WTA-1049-op-3877d5b726c0be2a5016": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/1049/OP.pdf",
+    "checked": "2027-01-02T02:30:11.833655+00:00",
+    "city": "AUCKLAND"
+  },
+  "WTA-800-op-d147a8d7c9fc947a007f": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/OP.pdf",
+    "checked": "2027-01-02T03:00:08.426527+00:00",
+    "city": "BRISBANE"
+  },
+  "WTA-1049-op-efebd7dbe662c86adf11": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/1049/OP.pdf",
+    "checked": "2027-01-02T04:45:11.129787+00:00",
+    "city": "AUCKLAND"
+  },
+  "WTA-1049-op-dbac515ee0be70020529": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/1049/OP.pdf",
+    "checked": "2027-01-02T05:15:10.527141+00:00",
+    "city": "AUCKLAND"
+  },
+  "WTA-800-op-3b7285a0bac517dfd5ee": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/OP.pdf",
+    "checked": "2027-01-02T07:00:08.823734+00:00",
+    "city": "BRISBANE"
+  },
+  "ATP-339-op-5f5a93f405918b45383c": {
+    "url": "https://www.protennislive.com/posting/2027/339/op.pdf",
+    "checked": "2027-01-02T07:30:00.817643+00:00",
+    "city": "BRISBANE"
+  },
+  "WTA-800-op-073c8b9467a47bd070bf": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/OP.pdf",
+    "checked": "2027-01-02T07:30:08.826547+00:00",
+    "city": "BRISBANE"
+  },
+  "WTA-800-op-c399d19d17979938c094": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/OP.pdf",
+    "checked": "2027-01-02T07:45:09.021830+00:00",
+    "city": "BRISBANE"
+  },
+  "ATP-339-op-2d98effc048917ed3b5d": {
+    "url": "https://www.protennislive.com/posting/2027/339/op.pdf",
+    "checked": "2027-01-02T08:00:00.725517+00:00",
+    "city": "BRISBANE"
+  },
+  "WTA-800-op-1b820aa0ff866ede52f6": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/800/OP.pdf",
+    "checked": "2027-01-02T08:00:09.928223+00:00",
+    "city": "BRISBANE"
+  },
+  "WTA-1049-op-b01aed57e50a9eaa3ced": {
+    "url": "https://wtafiles.wtatennis.com/pdf/draws/2027/1049/OP.pdf",
+    "checked": "2027-01-02T08:15:12.021495+00:00",
+    "city": "AUCKLAND"
+  },
+  "ATP-336-mds": {
+    "url": "https://www.protennislive.com/posting/2027/336/mds.pdf",
+    "checked": "2027-01-02T08:30:02.329620+00:00",
+    "city": "HONG KONG"
+  },
+  "ATP-336-qs": {
+    "url": "https://www.protennislive.com/posting/2027/336/qs.pdf",
+    "checked": "2027-01-02T10:30:01.218269+00:00",
+    "city": "HONG KONG"
+  },
+  "ATP-336-op-423a4fb97e8e19874bad": {
+    "url": "https://www.protennislive.com/posting/2027/336/op.pdf",
+    "checked": "2027-01-02T11:00:03.823888+00:00",
+    "city": "HONG KONG"
+  },
+  "ATP-336-op-a8477dc7075d8f4881a8": {
+    "url": "https://www.protennislive.com/posting/2027/336/op.pdf",
+    "checked": "2027-01-02T11:30:03.420779+00:00",
+    "city": "HONG KONG"
+  }
+}
