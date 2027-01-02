@@ -1,105 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/medvedev_musetti_2712",
-    "recorded_at": "2026-12-27T21:04:02Z",
-    "revision": {
-      "google": "ended:a3f33a7d0d5a4422895ce924e53544918b17bf136525c4bdfa723eab6b6d8426",
-      "yandex": "ended:61b4c9dc7d49265adb5161542c9920d3a310a260f2c0963f7be0b74c74bc9119"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "google",
-          "search_index": "not_checked"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "yandex",
-          "search_index": "not_checked"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-30T05:45:17.872748+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "coverage_state": "Submitted and indexed",
-          "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
-          "referrer_count": 0,
-          "from_home": false,
-          "google_canonical": "https://tennis2025.ru/medvedev_musetti_2712",
-          "user_canonical": "https://tennis2025.ru/medvedev_musetti_2712",
-          "last_crawl": "2026-12-27T20:04:54Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ],
-          "attempts": 12,
-          "followup_status": "review_required",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-27T21:12:28.170072+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-28T00:04:14.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-30T05:45:18Z",
-      "queue_status": "closed"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/bublik_zhang_2712",
     "recorded_at": "2026-12-27T21:04:28Z",
     "revision": {
@@ -33273,6 +33173,43 @@
     "revision": {
       "google": null,
       "yandex": "dfe45881b35e267f4c2cd96febded3128858b1801a468e24ccd05043ef09effb"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ],
+    "discovery": "announcement_v1"
+  },
+  {
+    "url": "https://tennis2025.ru/hanfmann_kym_2027_0301",
+    "recorded_at": "2027-01-02T14:06:57Z",
+    "revision": {
+      "google": null,
+      "yandex": "315a73c92474737866aeca4ccc783ec36d124c67e8fdbb10fe2f3e361fd1be42"
     },
     "engines": [
       {
