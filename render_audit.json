@@ -16663,7 +16663,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T11:38:42.253923+00:00",
+          "checked_at": "2027-01-02T21:14:57.251820+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -16671,8 +16671,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/poland_switzerland_mixed_2027_0101",
@@ -16690,9 +16690,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "followup_status": "scheduled",
-          "next_check": 1798897074
+          "next_check": 1798938863
         },
         {
           "engine": "yandex",
@@ -16718,9 +16718,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T11:38:42Z",
+      "checked_at": "2027-01-02T21:14:59Z",
       "queue_status": "scheduled",
-      "next_check": 1798897074
+      "next_check": 1798938863
     }
   },
   {
@@ -16770,7 +16770,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T11:38:21.719384+00:00",
+          "checked_at": "2027-01-02T21:14:37.250465+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -16778,8 +16778,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/hurkacz_kym_2027_0101",
@@ -16797,9 +16797,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 4,
+          "attempts": 5,
           "followup_status": "scheduled",
-          "next_check": 1798897074
+          "next_check": 1798938863
         },
         {
           "engine": "yandex",
@@ -16825,9 +16825,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T11:38:22Z",
+      "checked_at": "2027-01-02T21:14:39Z",
       "queue_status": "scheduled",
-      "next_check": 1798897074
+      "next_check": 1798938863
     }
   },
   {
