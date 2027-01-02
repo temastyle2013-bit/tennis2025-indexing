@@ -26663,7 +26663,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T01:38:26.522140+00:00",
+          "checked_at": "2027-01-02T08:35:25.208179+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -26671,8 +26671,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/stoiana_gorgodze_2027_0201",
@@ -26690,9 +26690,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798854787
+          "next_check": 1798880697
         },
         {
           "engine": "yandex",
@@ -26718,9 +26718,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T01:38:28Z",
+      "checked_at": "2027-01-02T08:35:26Z",
       "queue_status": "scheduled",
-      "next_check": 1798854787
+      "next_check": 1798880697
     }
   },
   {
@@ -33844,7 +33844,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T08:12:38.208940+00:00",
+          "checked_at": "2027-01-02T08:35:40.573122+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -33852,8 +33852,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/gauff_putintseva_2027_0201",
@@ -33871,9 +33871,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 1,
+          "attempts": 2,
           "followup_status": "scheduled",
-          "next_check": 1798878424
+          "next_check": 1798880697
         },
         {
           "engine": "yandex",
@@ -33899,9 +33899,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T08:12:39Z",
+      "checked_at": "2027-01-02T08:35:40Z",
       "queue_status": "scheduled",
-      "next_check": 1798878424
+      "next_check": 1798880697
     }
   },
   {
@@ -34051,6 +34051,71 @@
           "search_index": "not_checked"
         }
       }
-    ]
+    ],
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2027-01-02T08:35:12.110453+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
+          "sitemap_count": 0,
+          "main_sitemap": false,
+          "referrer_count": 1,
+          "from_home": false,
+          "google_canonical": "https://tennis2025.ru/lehecka_tsitsipas_2027_0201",
+          "user_canonical": "https://tennis2025.ru/lehecka_tsitsipas_2027_0201",
+          "last_crawl": "2027-01-01T15:55:55Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "confirmed",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_before_event"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798879797
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2027-01-02T08:35:05.010454+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2027-01-02T10:32:05.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "crawl_before_event",
+            "canonical_unavailable"
+          ],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "scheduled",
+          "next_check": 1798882497
+        }
+      ],
+      "checked_at": "2027-01-02T08:35:13Z",
+      "queue_status": "scheduled",
+      "next_check": 1798879797
+    }
   }
 ]
