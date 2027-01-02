@@ -1,104 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/musetti_djokovic_3012",
-    "recorded_at": "2026-12-30T22:11:52Z",
-    "revision": {
-      "google": "ended:8bb9265ecba0cb82661a22d08d2ae6238824582c9f280c10b2de7f9020da49f6",
-      "yandex": "ended:f35b54fbc906b4c756fb81e568e2bfcc88e7f6151be82abc7705b10883a41d84"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "google",
-          "search_index": "not_checked"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "yandex",
-          "search_index": "not_checked"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2027-01-02T09:21:13.708614+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "coverage_state": "Submitted and indexed",
-          "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
-          "referrer_count": 1,
-          "from_home": false,
-          "google_canonical": "https://tennis2025.ru/musetti_djokovic_3012",
-          "user_canonical": "https://tennis2025.ru/musetti_djokovic_3012",
-          "last_crawl": "2026-12-30T21:36:40Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ],
-          "attempts": 11,
-          "followup_status": "scheduled",
-          "next_check": 1798910457
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2027-01-02T09:21:05.609889+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-31T00:46:38.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event",
-            "canonical_unavailable"
-          ],
-          "attempts": 7,
-          "canonical_conflict_open": false,
-          "followup_status": "scheduled",
-          "next_check": 1798968057
-        }
-      ],
-      "checked_at": "2027-01-02T09:21:14Z",
-      "queue_status": "scheduled",
-      "next_check": 1798910457
-    }
-  },
-  {
     "url": "https://tennis2025.ru/alcaraz_zverev_3012",
     "recorded_at": "2026-12-30T22:12:12Z",
     "revision": {
@@ -31805,5 +31706,47 @@
       }
     ],
     "discovery": "announcement_v1"
+  },
+  {
+    "url": "https://tennis2025.ru/usa_kazakhstan_mixed_2027_0201",
+    "recorded_at": "2027-01-02T15:26:29Z",
+    "revision": {
+      "google": "ended:517696efb2a433236dabef1c28403de1273754e900e933b4f7fca9501b19e500",
+      "yandex": "ended:0b2d1a1ece358620fe6eae04391fa9adc31609f1e1acb1f962a26152343f586a"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
   }
 ]

@@ -302,7 +302,7 @@
   "https://tennis2025.ru/gauff_putintseva_2027_0201": "ended:663ec47f631410bb4fdb067e1ef0c74e3150431635854af526e0cbb1c5619e54",
   "https://tennis2025.ru/czechia_greece_mixed_2027_0201": "ended:10e71e68bd5e1328e6fdad6581a87fb9c2931a955444b6191f32e1e492035d88",
   "https://tennis2025.ru/shelton_shevchenko_2027_0201": "ended:31b4ed3d55d476706a05475672977e66df06ab43f274bc41aee7163d6054963a",
-  "https://tennis2025.ru/usa_kazakhstan_mixed_2027_0201": "65bb0f1f7f06f3728470dcabccc808518e8576ab6d3f10c195285412f86bd64e",
+  "https://tennis2025.ru/usa_kazakhstan_mixed_2027_0201": "ended:0b2d1a1ece358620fe6eae04391fa9adc31609f1e1acb1f962a26152343f586a",
   "https://tennis2025.ru/trungelliti_purcell_2027_0201": "ended:9dfc6ac4637ac0ea2b8478580ca57d895b7ef865be81636918090bb4fb628400",
   "https://tennis2025.ru/rocha_kwon_2027_0201": "ended:793949c90aa776a7188397fa7b2ff639ab32de1de264eed933e36c743ad5704d",
   "https://tennis2025.ru/bu_hewitt_2027_0201": "ended:bbffa686db1144a76bed888f5f6a9d1491ea4cd5df9cbdd2694285a8c45ce55f",
@@ -383,5 +383,6 @@
   "https://tennis2025.ru/mertens_sierra_2027_0301": "2f56b4e35561c10801923c72645484ec1944687fff148efcbf12c0d80642e6e3",
   "https://tennis2025.ru/arango_or_mikulskyte_podoroska_2027_0301": "597b930411b4cadba77b289b87a148209beb9c2f4ea31fb7a16f9ee57f895c98",
   "https://tennis2025.ru/nakashima_arnaldi_reynolds_watt_2027_0301": "cf5c9045e99bc0519273ab4f6e5d363d21c13aa4a4ac0dcc8f9e6fd49ca1dfb8",
-  "https://tennis2025.ru/sasnovich_joint_2027_0301": "92cb80e16f6b7af7d6d776bc3b7db503223174eaa1646bb7a7f964fde00b0d23"
+  "https://tennis2025.ru/sasnovich_joint_2027_0301": "92cb80e16f6b7af7d6d776bc3b7db503223174eaa1646bb7a7f964fde00b0d23",
+  "accepted-ended:yandex:https://tennis2025.ru/usa_kazakhstan_mixed_2027_0201:ended:0b2d1a1ece358620fe6eae04391fa9adc31609f1e1acb1f962a26152343f586a": "ended:0b2d1a1ece358620fe6eae04391fa9adc31609f1e1acb1f962a26152343f586a"
 }
