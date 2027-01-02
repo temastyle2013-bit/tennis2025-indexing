@@ -1,106 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/gakhov_weis_2012",
-    "recorded_at": "2026-12-19T23:41:44Z",
-    "revision": {
-      "google": "upcoming:a790fc88040962904ab21f9f27e020cc368935ab46c76164650335fa46c53d99",
-      "yandex": "upcoming:8a0761024056f2bb4255fb85a98cd63d6c81ce75a4d9430cf6ddf18c52e6ac4b"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-19T23:41:42.679821+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T23:41:36.321894+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T01:48:30.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "checked_at": "2026-12-19T23:53:56Z",
-      "next_check": 1797727998,
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-19T23:53:55.881007+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/gakhov_weis_2012",
-          "user_canonical": "https://tennis2025.ru/gakhov_weis_2012",
-          "last_crawl": "2026-12-19T23:46:56Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "confirmed",
-          "pending_reasons": []
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T23:53:49.472586+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T01:48:30.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event",
-            "canonical_unavailable"
-          ]
-        }
-      ]
-    }
-  },
-  {
     "url": "https://tennis2025.ru/efremova_johnson_2012",
     "recorded_at": "2026-12-19T23:42:18Z",
     "revision": {
@@ -36955,6 +36854,42 @@
     "revision": {
       "google": "0167c36bfb29b7840890111cc2d01e5793f582ba71574dbe1f6e98dd65101d4b",
       "yandex": "844033cbe9b9c434d42949c8970039308e5c9f36e7cf0137309273a62922769e"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/nohaakugue_gadecki_2027_0201",
+    "recorded_at": "2027-01-02T00:52:34Z",
+    "revision": {
+      "google": "25e945278734d702fc2f09fac20daafe01e7c16c813f4d22bfad4da4b8b28aaf",
+      "yandex": "20c6524248c97b05f5e67bc5fc623a8e29d895999b137862cd56448bc5a9d98d"
     },
     "engines": [
       {
