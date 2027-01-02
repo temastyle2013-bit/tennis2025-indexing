@@ -1431,18 +1431,6 @@ def run(url, accepted=None, retry=False, read_only=False, scan=False, recover=No
         for name in FILES[:2]:
             if not isinstance(json.loads((work/name).read_text()),dict):
                 raise ValueError()
-        if isinstance(scan,dict):
-            pending=work/'render_pending.json'
-            queue=json.loads(pending.read_text()) if pending.exists() else {}
-            audit=work/'render_audit.json'
-            last={r['url']:r for r in json.loads(audit.read_text()) if r.get('url') in scan} if audit.exists() else {}
-            todo=[]
-            for u,ts in scan.items():
-                q=last.get(u,{})
-                reason='pending' if u in queue else 'protected' if u in holds(work) else 'watch' if q.get("public_watch") else 'eligible' if coverage_needed(work,u,'upcoming',ts) else 'existing'
-                if reason=='eligible':todo.append(u)
-                print('V03 status',u.split('/')[-1],reason,str(q.get('recorded_at',''))[:19], [str(x.get('api_acceptance')) for x in q.get('engines',[]) if isinstance(x,dict)],flush=True)
-            return todo
         if scan:return recovery_rows(work),cover_due(work)
         if read_only:
             reconcile(work,git)
@@ -2494,38 +2482,6 @@ def check_jan1_publications():
         except Exception as exc:
             print('EDITION_YA_PENDING',type(exc).__name__,getattr(getattr(exc,'response',None),'status_code',None),flush=True)
 
-def january3_players():
-    import requests
-    from bs4 import BeautifulSoup
-    from email.utils import parsedate_to_datetime
-    if not enabled() or time.time()>=RankTime.fromisoformat('2027-01-03T00:00:00+03:00').timestamp():return
-    matches={"stoiana_siskova_2027_0301":"17703354179277","mandlik_ku_2027_0301":"17703385374413","maristany_hontama_2027_0301":"17703413096141","blockx_etcheverry_2027_0301":"17702835199693","pigato_das_2027_0301":"17703371022029","selekhmeteva_dolehide_2027_0301":"17703399530189","arango_mikulskyte_2027_0301":"17703425744589","rakhimova_kasatkina_2027_0301":"17703205805773","potapova_nohaakugue_2027_0301":"17703264657101","rocha_purcell_2027_0301":"17703524245197","bu_travaglia_2027_0301":"17703585128141","mertens_sierra_2027_0301":"17702865280717","hanfmann_kym_2027_0301":"17703001071309","krueger_birrell_2027_0301":"17703108615885","jones_bucsa_2027_0301":"17703228546765","dimitrov_harris_2027_0301":"17703513104077","nakashima_arnaldi_reynolds_watt_2027_0301":"17703532371661","fearnley_bonzi_2027_0301":"17703596007117","belgium_argentina_mixed_2027_0301":"17702915219149","korpatsch_bencic_2027_0301":"17703014440653","dedura_faria_2027_0301":"17703490035405","sasnovich_joint_2027_0301":"17703239622349","parks_ruse_2027_0301":"17703277895373","quinn_virtanen_2027_0301":"17703574380237","droguet_basavareddy_2027_0301":"17703604199117","germany_switzerland_mixed_2027_0301":"17703027613389","deminaur_hewitt_borges_rinderknech_2027_0301":"17703505043149","jacquet_passaro_2027_0301":"17703610818253","gibson_raducanu_2027_0301":"17702943334093","bartunkova_frech_2027_0301":"17703249387213","alexandrova_potapova_kalinskaya_muchova_2027_0301":"17703289626317","andreeva_shnaider_errani_paolini_2027_0301":"17703158619853","sonego_sakamoto_2027_0301":"17703625694925","hijikata_fery_2027_0301":"17702960832205","mboko_cocciaretto_2027_0301":"17703047339725","teichmann_snigur_2027_0301":"17703319838413","australia_greatbritain_mixed_2027_0301":"17702975971021","augeraliassime_cobolli_2027_0301":"17703056187085","canada_italy_mixed_2027_0301":"17703092297421"}
-    candidates={}
-    for slug,vid in matches.items():
-        url='https://tennis2025.ru/'+slug
-        try:
-            if not enabled() or time.time()>=RankTime.fromisoformat('2027-01-03T00:00:00+03:00').timestamp():break
-            r=requests.get(url,timeout=(4,9),allow_redirects=False,headers={'Cache-Control':'no-cache'})
-            if r.status_code!=200:
-                print('V03 http',slug,r.status_code,flush=True)
-                if r.status_code in (401,403,429):break
-                continue
-            doc=BeautifulSoup(r.content.decode('utf-8'),'html.parser')
-            src='https://ok.ru/videoembed/'+vid+'?nochat=1&autoplay=1'
-            if not doc.find('iframe',src=[src,src[:-1]+'0']) or not doc.select_one('[data-ts-prelive="ok"]') or not doc.find('link',rel='canonical',href=url):
-                print('V03 pending',slug,flush=True);continue
-            if public_phase(url)!='upcoming':print('V03 phase',slug,flush=True);continue
-            modified=parsedate_to_datetime(r.headers['Last-Modified']).timestamp()
-            candidates[url]=modified
-        except Exception as exc:print('V03 check',slug,type(exc).__name__,flush=True)
-        time.sleep(.2)
-    print('V03 audit',len(candidates),flush=True)
-    pending=run(None,scan=candidates) if candidates else []
-    for url in pending:
-        try:print('V03 checked',url,run(url,coverage=('upcoming',candidates[url])),flush=True)
-        except Exception as exc:print('V03 error',url,type(exc).__name__,flush=True)
-    print('V03 complete',len(pending),flush=True)
-
 if __name__=="__main__":
     scripts()
     if "--test" in sys.argv:
@@ -2585,7 +2541,6 @@ if __name__=="__main__":
             threading.Thread(target=T60.worker,args=(sys.modules[__name__],),daemon=True).start()
         threading.Thread(target=watch_positions,daemon=True).start()
         threading.Thread(target=watch_inspection,daemon=True).start()
-        threading.Thread(target=january3_players,daemon=True).start()
         threading.Thread(target=draws_relay_2027,daemon=True).start()
         threading.Thread(target=economy_entry_watch,daemon=True).start()
         ThreadingHTTPServer(("0.0.0.0",int(ENV.get("PORT","10000"))),Handler).serve_forever()
