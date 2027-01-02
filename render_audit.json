@@ -10911,7 +10911,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T06:06:14.308822+00:00",
+          "checked_at": "2027-01-02T13:01:04.709872+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -10938,9 +10938,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 5,
+          "attempts": 6,
           "followup_status": "scheduled",
-          "next_check": 1798884356
+          "next_check": 1798923644
         },
         {
           "engine": "yandex",
@@ -10966,9 +10966,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T06:06:16Z",
+      "checked_at": "2027-01-02T13:01:05Z",
       "queue_status": "scheduled",
-      "next_check": 1798884356
+      "next_check": 1798923644
     }
   },
   {
@@ -11012,7 +11012,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T06:06:34.509466+00:00",
+          "checked_at": "2027-01-02T13:01:24.808044+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -11020,8 +11020,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 1,
-          "main_sitemap": true,
+          "sitemap_count": 0,
+          "main_sitemap": false,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/zakharova_begucrivoi_2027_0101",
@@ -11039,9 +11039,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 5,
+          "attempts": 6,
           "followup_status": "scheduled",
-          "next_check": 1798884356
+          "next_check": 1798923644
         },
         {
           "engine": "yandex",
@@ -11067,9 +11067,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T06:06:35Z",
+      "checked_at": "2027-01-02T13:01:25Z",
       "queue_status": "scheduled",
-      "next_check": 1798884356
+      "next_check": 1798923644
     }
   },
   {
