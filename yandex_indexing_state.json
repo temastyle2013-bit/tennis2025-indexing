@@ -298,7 +298,7 @@
   "https://tennis2025.ru/timofeeva_teichmann_2027_0201": "ended:ea525a49b2e4ec644c4a1159766fab98753a7a18f6d5106396a7a4d1e3e79b5a",
   "https://tennis2025.ru/italy_denmark_mixed_2027_0201": "ended:e768ee130912e2c9b86e37e0012fff38ff005953dcffd9b014ff155f08a6accb",
   "https://tennis2025.ru/noskova_sakkari_2027_0201": "38e9e483f0a84b76366204ffa7bcf6dcfa74639531abd57aeaf065e310a56ad6",
-  "https://tennis2025.ru/lehecka_tsitsipas_2027_0201": "2e2cc4862b020c9647d25af889c225785700867d9797fdfa6bdeb8f948afb8f6",
+  "https://tennis2025.ru/lehecka_tsitsipas_2027_0201": "ended:48450bacfc02b89248b2204e9e0b6e6a492f05464d2da09edab07d495b51fa6d",
   "https://tennis2025.ru/gauff_putintseva_2027_0201": "ended:663ec47f631410bb4fdb067e1ef0c74e3150431635854af526e0cbb1c5619e54",
   "https://tennis2025.ru/czechia_greece_mixed_2027_0201": "ended:10e71e68bd5e1328e6fdad6581a87fb9c2931a955444b6191f32e1e492035d88",
   "https://tennis2025.ru/shelton_shevchenko_2027_0201": "e5d30ddffbccba1356681b3d708d8b2275270110dbc87644be602478ca420148",
@@ -341,5 +341,6 @@
   "accepted-ended:yandex:https://tennis2025.ru/basavareddy_shimabukuro_2027_0201:ended:08a42a1732df021db90f368693f571b7db2d056d0776d99c0072e60a92bfe88f": "ended:08a42a1732df021db90f368693f571b7db2d056d0776d99c0072e60a92bfe88f",
   "accepted-ended:yandex:https://tennis2025.ru/italy_denmark_mixed_2027_0201:ended:e768ee130912e2c9b86e37e0012fff38ff005953dcffd9b014ff155f08a6accb": "ended:e768ee130912e2c9b86e37e0012fff38ff005953dcffd9b014ff155f08a6accb",
   "accepted-ended:yandex:https://tennis2025.ru/gauff_putintseva_2027_0201:ended:663ec47f631410bb4fdb067e1ef0c74e3150431635854af526e0cbb1c5619e54": "ended:663ec47f631410bb4fdb067e1ef0c74e3150431635854af526e0cbb1c5619e54",
-  "accepted-ended:yandex:https://tennis2025.ru/czechia_greece_mixed_2027_0201:ended:10e71e68bd5e1328e6fdad6581a87fb9c2931a955444b6191f32e1e492035d88": "ended:10e71e68bd5e1328e6fdad6581a87fb9c2931a955444b6191f32e1e492035d88"
+  "accepted-ended:yandex:https://tennis2025.ru/czechia_greece_mixed_2027_0201:ended:10e71e68bd5e1328e6fdad6581a87fb9c2931a955444b6191f32e1e492035d88": "ended:10e71e68bd5e1328e6fdad6581a87fb9c2931a955444b6191f32e1e492035d88",
+  "accepted-ended:yandex:https://tennis2025.ru/lehecka_tsitsipas_2027_0201:ended:48450bacfc02b89248b2204e9e0b6e6a492f05464d2da09edab07d495b51fa6d": "ended:48450bacfc02b89248b2204e9e0b6e6a492f05464d2da09edab07d495b51fa6d"
 }
