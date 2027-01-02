@@ -1,123 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/medvedev_musetti_2712",
-    "recorded_at": "2026-12-26T21:18:21Z",
-    "revision": {
-      "google": "upcoming:c4a8d23d1b955b120d1bbc93b720d2ac1887a1bdc6d813a7b00ab8b71d646405",
-      "yandex": "upcoming:f5cac4e712f6cc8ac2af800e9c77c4488116d8605473f12350b87928116b841c"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-26T21:18:20.734117+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T21:18:13.904758+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-26T22:59:09.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T06:15:36.081427+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/medvedev_musetti_2712",
-          "user_canonical": "https://tennis2025.ru/medvedev_musetti_2712",
-          "last_crawl": "2026-12-27T00:05:33Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "confirmed",
-          "pending_reasons": [],
-          "attempts": 9,
-          "followup_status": "revision_confirmed",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T21:20:35.397906+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-27T00:18:28.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T06:15:36Z",
-      "queue_status": "closed"
-    },
-    "legacy_equivalence": {
-      "google": "upcoming:57b877a4894a4c07a9c8cbcaeb71b4fb4d1167a702b4a96da40ded801ccb01df",
-      "verified_at": 1798353715
-    }
-  },
-  {
     "url": "https://tennis2025.ru/zverev_ruud_2712",
     "recorded_at": "2026-12-26T21:19:13Z",
     "revision": {
@@ -33893,6 +33775,42 @@
         "indexnow_http": [],
         "exit_code": 0,
         "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/shelton_shevchenko_2027_0201",
+    "recorded_at": "2027-01-02T10:09:35Z",
+    "revision": {
+      "google": "upcoming:1e15bff2bcc219b2f2d9fe4be12e4534dcaf9ebded50bbc172f12523d708321e",
+      "yandex": "upcoming:ffa3dd1fbc574520de3b5d32247fc1d3d738ebca137a166af0c54b885318a703"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
         "search_index": "not_checked",
         "inspection": {
           "engine": "google",
