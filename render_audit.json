@@ -1,107 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/chwalinska_wang_xiyu_2512",
-    "recorded_at": "2026-12-24T15:14:51Z",
-    "revision": {
-      "google": "upcoming:9c5b5317eaac3b5cf2f5674672030f7e16cf6e47f6f09809f0420dbc45ae5e14",
-      "yandex": "upcoming:704b0d23540086c6dcf902ac2e6c7d18e56aace8e241855132995cd99e1c7a47"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "unavailable",
-        "inspection": {
-          "engine": "google",
-          "search_index": "unavailable",
-          "checked_at": "2026-12-24T15:14:51Z"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "unavailable",
-        "inspection": {
-          "engine": "yandex",
-          "search_index": "unavailable",
-          "checked_at": "2026-12-24T15:14:51Z"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T06:15:08.782933+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/chwalinska_wang_xiyu_2512",
-          "user_canonical": "https://tennis2025.ru/chwalinska_wang_xiyu_2512",
-          "last_crawl": "2026-12-25T08:49:42Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch"
-          ],
-          "attempts": 38,
-          "followup_status": "review_required",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-24T16:21:36.772061+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-24T18:15:04.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 2,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T06:15:10Z",
-      "queue_status": "closed"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/lys_wang_xinyu_2512",
     "recorded_at": "2026-12-24T15:15:40Z",
     "revision": {
@@ -34164,6 +34062,48 @@
         "api_acceptance": "not_confirmed",
         "search_index": "not_checked",
         "check_edition": true,
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/trungelliti_purcell_2027_0201",
+    "recorded_at": "2027-01-02T03:17:51Z",
+    "revision": {
+      "google": "ended:089cee52c2662eba99f5f0971ac890029ed23eaebd6b54b352723ad513ef7972",
+      "yandex": "ended:9dfc6ac4637ac0ea2b8478580ca57d895b7ef865be81636918090bb4fb628400"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
         "inspection": {
           "engine": "yandex",
           "search_index": "not_checked"
