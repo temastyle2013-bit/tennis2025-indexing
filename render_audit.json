@@ -1,109 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/efremova_johnson_2012",
-    "recorded_at": "2026-12-20T14:26:01Z",
-    "revision": {
-      "google": "f0639e3edeff8ed38ecfaddcd66f1d2af50694875e9e94f27a932b591322ad37",
-      "yandex": "3e62acda6655ac47b850843eac049f937af35b267ee854ec37ee7246f7ad7395"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-20T14:25:59.219303+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/efremova_johnson_2012",
-          "user_canonical": "https://tennis2025.ru/efremova_johnson_2012",
-          "last_crawl": "2026-12-20T07:03:16Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-20T14:25:53.020109+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T16:38:47.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "checked_at": "2026-12-20T15:58:53Z",
-      "next_check": 1797785903,
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-20T15:58:53.108479+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/efremova_johnson_2012",
-          "user_canonical": "https://tennis2025.ru/efremova_johnson_2012",
-          "last_crawl": "2026-12-20T07:03:16Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch",
-            "crawl_before_event"
-          ]
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-20T15:58:47.093905+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T16:38:47.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event",
-            "canonical_unavailable"
-          ]
-        }
-      ]
-    }
-  },
-  {
     "url": "https://tennis2025.ru/gakhov_weis_2012",
     "recorded_at": "2026-12-20T14:26:29Z",
     "revision": {
@@ -35791,6 +35687,48 @@
     "revision": {
       "google": "upcoming:e4f87dd79b8fb3369c0a1c021f6060c5fe53f0a5544c369f3c86c2563860e89d",
       "yandex": "upcoming:dbe1c2e6d8e41725e20ffef54ef7c849f692a3df257084e4504c3032d38e5f59"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/basavareddy_shimabukuro_2027_0201",
+    "recorded_at": "2027-01-02T01:17:54Z",
+    "revision": {
+      "google": "upcoming:4ddbc38d7a4ef115708dafaeedcd86c5aaec16cb2389bab201d24cbe0a097de8",
+      "yandex": "upcoming:96d003b5df4287eccda173cfd0468ba139a1d7c9bb9361970cf6c37cf8977f69"
     },
     "engines": [
       {
