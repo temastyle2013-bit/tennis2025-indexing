@@ -25818,7 +25818,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T10:06:11.709287+00:00",
+          "checked_at": "2027-01-02T18:54:19.153493+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -25845,9 +25845,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 2,
+          "attempts": 3,
           "followup_status": "scheduled",
-          "next_check": 1798886144
+          "next_check": 1798919623
         },
         {
           "engine": "yandex",
@@ -25873,9 +25873,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T10:06:12Z",
+      "checked_at": "2027-01-02T18:54:20Z",
       "queue_status": "scheduled",
-      "next_check": 1798886144
+      "next_check": 1798919623
     }
   },
   {
@@ -33747,7 +33747,73 @@
         }
       }
     ],
-    "discovery": "announcement_v1"
+    "discovery": "announcement_v1",
+    "inspection_followup": {
+      "mode": "read_only",
+      "complete": false,
+      "engines": [
+        {
+          "engine": "google",
+          "checked_at": "2027-01-02T18:54:01.654261+00:00",
+          "http": 200,
+          "property": "https://tennis2025.ru/",
+          "search_index": "confirmed",
+          "verdict": "PASS",
+          "canonical_matches": true,
+          "coverage_state": "Submitted and indexed",
+          "robots_state": "ALLOWED",
+          "sitemap_count": 0,
+          "main_sitemap": false,
+          "referrer_count": 1,
+          "from_home": false,
+          "google_canonical": "https://tennis2025.ru/sasnovich_joint_2027_0301",
+          "user_canonical": "https://tennis2025.ru/sasnovich_joint_2027_0301",
+          "last_crawl": "2027-01-02T13:56:59Z",
+          "indexing_state": "INDEXING_ALLOWED",
+          "fetch_state": "SUCCESSFUL",
+          "auth_source": "service_readonly",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "before_event",
+          "crawl_is_fresh": false,
+          "revision_history_matches": false,
+          "canonical_status": "confirmed",
+          "current_revision_status": "pending",
+          "pending_reasons": [
+            "history_mismatch",
+            "crawl_before_event"
+          ],
+          "attempts": 1,
+          "followup_status": "scheduled",
+          "next_check": 1798916923
+        },
+        {
+          "engine": "yandex",
+          "checked_at": "2027-01-02T18:53:54.752803+00:00",
+          "http": 200,
+          "search_index": "confirmed",
+          "last_crawl": "2027-01-02T17:42:40.000+03:00",
+          "exact_url_in_search": true,
+          "source": "in_search_samples",
+          "video_index": "unverified_by_url_inspection",
+          "crawl_comparison": "at_or_after_event",
+          "crawl_is_fresh": true,
+          "revision_history_matches": true,
+          "canonical_status": "unavailable",
+          "current_revision_status": "pending",
+          "pending_reasons": [],
+          "attempts": 1,
+          "canonical_conflict_open": false,
+          "followup_status": "search_confirmed_only",
+          "next_check": null,
+          "verification_gaps": [
+            "canonical_unavailable"
+          ]
+        }
+      ],
+      "checked_at": "2027-01-02T18:54:03Z",
+      "queue_status": "scheduled",
+      "next_check": 1798916923
+    }
   },
   {
     "url": "https://tennis2025.ru/usa_kazakhstan_mixed_2027_0201",
