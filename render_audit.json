@@ -1,111 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/bartone_nulkar_2212",
-    "recorded_at": "2026-12-21T13:12:23Z",
-    "revision": {
-      "google": "upcoming:c185de57dedfc0df1ca67ec1ec93f64399ce54c5fbd236b839a58969970bc5c6",
-      "yandex": "upcoming:b7bf49c81619a47741f2898ac35fc7a90f03aaf896ba45cf1dbbbce637281100"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-21T13:12:22.921569+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-21T13:12:14.171168+00:00",
-          "http": 200,
-          "samples_checked": 2166,
-          "sample_total": 2166,
-          "sample_cache_age_seconds": 19,
-          "search_index": "not_confirmed"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "checked_at": "2026-12-22T02:50:22Z",
-      "next_check": 1797911405,
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-22T02:50:22.199515+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/bartone_nulkar_2212",
-          "user_canonical": "https://tennis2025.ru/bartone_nulkar_2212",
-          "last_crawl": "2026-12-21T16:17:43Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "confirmed",
-          "pending_reasons": []
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-22T02:50:15.501891+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-21T16:12:45.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "canonical_unavailable"
-          ]
-        }
-      ]
-    }
-  },
-  {
     "url": "https://tennis2025.ru/kuharenko_seidel_2212",
     "recorded_at": "2026-12-21T13:12:52Z",
     "revision": {
@@ -35336,6 +35230,48 @@
         "api_acceptance": "not_confirmed",
         "search_index": "not_checked",
         "check_edition": true,
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/svajda_dimitrov_2027_0201",
+    "recorded_at": "2027-01-02T01:27:15Z",
+    "revision": {
+      "google": "upcoming:03ae24fbb12d208d6e8ab432be611ac036d97f6dfd586d2958cf484628cf3d5f",
+      "yandex": "upcoming:978d28f4e9a0808e88593fc6da95819514edd6797c3cc7e9cf2d21c5292f6ab8"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
         "inspection": {
           "engine": "yandex",
           "search_index": "not_checked"
