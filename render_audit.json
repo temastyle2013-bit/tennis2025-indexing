@@ -1,107 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/musetti_djokovic_3012",
-    "recorded_at": "2026-12-30T17:34:35Z",
-    "revision": {
-      "google": "upcoming:98c71229f53d9379f4692df6639f80ec764d043d8d175597df9ff0e5f1bd4f98",
-      "yandex": "upcoming:ba81b5fa7bec2ee8209fe94fe9b894b9d00a6713088d9b6f2a2fd8f39a82252e"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "google",
-          "search_index": "not_checked"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "yandex",
-          "search_index": "not_checked"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-30T18:26:07.531780+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "coverage_state": "Submitted and indexed",
-          "robots_state": "ALLOWED",
-          "sitemap_count": 2,
-          "main_sitemap": true,
-          "referrer_count": 1,
-          "from_home": false,
-          "google_canonical": "https://tennis2025.ru/musetti_djokovic_3012",
-          "user_canonical": "https://tennis2025.ru/musetti_djokovic_3012",
-          "last_crawl": "2026-12-29T23:59:52Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch",
-            "crawl_before_event"
-          ],
-          "attempts": 3,
-          "followup_status": "scheduled",
-          "next_check": 1798658758
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-30T18:36:18.699656+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-30T20:35:18.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 2,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-30T18:36:18Z",
-      "queue_status": "scheduled",
-      "next_check": 1798658758
-    }
-  },
-  {
     "url": "https://tennis2025.ru/alcaraz_zverev_3012",
     "recorded_at": "2026-12-30T18:38:21Z",
     "revision": {
@@ -32052,6 +31950,43 @@
     "revision": {
       "google": null,
       "yandex": "bc36f32374525ae238a59443b587fd60d658323ad4c2b415aea47f4da12ad45a"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ],
+    "discovery": "announcement_v1"
+  },
+  {
+    "url": "https://tennis2025.ru/teichmann_snigur_2027_0301",
+    "recorded_at": "2027-01-02T14:32:28Z",
+    "revision": {
+      "google": null,
+      "yandex": "abc8bf1fbd465d3c64b5e7e3cb6f24958e5a1b50c7d294707631dae19525b3d4"
     },
     "engines": [
       {
