@@ -23190,7 +23190,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T12:38:18.209092+00:00",
+          "checked_at": "2027-01-02T21:03:11.851700+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -23198,8 +23198,8 @@
           "canonical_matches": true,
           "coverage_state": "Submitted and indexed",
           "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
+          "sitemap_count": 1,
+          "main_sitemap": true,
           "referrer_count": 1,
           "from_home": false,
           "google_canonical": "https://tennis2025.ru/sasnovich_cabrera_2027_0201",
@@ -23217,9 +23217,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798897060
+          "next_check": 1798930957
         },
         {
           "engine": "yandex",
@@ -23245,9 +23245,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T12:38:21Z",
+      "checked_at": "2027-01-02T21:03:13Z",
       "queue_status": "scheduled",
-      "next_check": 1798897060
+      "next_check": 1798930957
     }
   },
   {
@@ -28029,7 +28029,7 @@
       "engines": [
         {
           "engine": "google",
-          "checked_at": "2027-01-02T12:26:39.808690+00:00",
+          "checked_at": "2027-01-02T21:02:54.250455+00:00",
           "http": 200,
           "property": "https://tennis2025.ru/",
           "search_index": "confirmed",
@@ -28056,9 +28056,9 @@
           "pending_reasons": [
             "crawl_before_event"
           ],
-          "attempts": 3,
+          "attempts": 4,
           "followup_status": "scheduled",
-          "next_check": 1798896385
+          "next_check": 1798930957
         },
         {
           "engine": "yandex",
@@ -28084,9 +28084,9 @@
           ]
         }
       ],
-      "checked_at": "2027-01-02T12:26:42Z",
+      "checked_at": "2027-01-02T21:02:56Z",
       "queue_status": "scheduled",
-      "next_check": 1798896385
+      "next_check": 1798930957
     }
   },
   {
