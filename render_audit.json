@@ -1,106 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/andreeva_sabalenka_2712",
-    "recorded_at": "2026-12-27T07:08:47Z",
-    "revision": {
-      "google": "ended:68a185ed2458051688daf044969890aee2ba8f2b34284c61e5874c3cec839603",
-      "yandex": "ended:74ffccdf8e794f0fefa8327d843da4488d017c414a2ce8a567de0a81a5bfbf76"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "google",
-          "search_index": "not_checked"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "yandex",
-          "search_index": "not_checked"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T15:19:51.656494+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/andreeva_sabalenka_2712",
-          "user_canonical": "https://tennis2025.ru/andreeva_sabalenka_2712",
-          "last_crawl": "2026-12-27T05:37:18Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ],
-          "attempts": 6,
-          "followup_status": "scheduled",
-          "next_check": 1798413580
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-27T07:15:56.013213+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-27T10:10:22.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T15:19:51Z",
-      "queue_status": "scheduled",
-      "next_check": 1798413580
-    }
-  },
-  {
     "url": "https://tennis2025.ru/milovanova_yamalapalli_2712",
     "recorded_at": "2026-12-27T07:50:44Z",
     "revision": {
@@ -33633,6 +33532,48 @@
     "revision": {
       "google": "62105a4c10ed36eb590c18404d81359f80c3d8301fe92d88a1c9a32fbef0d554",
       "yandex": "65bb0f1f7f06f3728470dcabccc808518e8576ab6d3f10c195285412f86bd64e"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/shelton_shevchenko_2027_0201",
+    "recorded_at": "2027-01-02T13:54:49Z",
+    "revision": {
+      "google": "ended:abf3f16f953baef56e306eb2af1cdf93ce4f2e232acd58b404e711cfb15c9688",
+      "yandex": "ended:31b4ed3d55d476706a05475672977e66df06ab43f274bc41aee7163d6054963a"
     },
     "engines": [
       {
