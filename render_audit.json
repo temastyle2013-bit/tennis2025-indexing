@@ -1,117 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/wawrinka_geneva_1912",
-    "recorded_at": "2026-12-20T04:19:16Z",
-    "revision": {
-      "google": "ended:55a1d4eb4b62f380e95de2ff6c8f7a7ad838dd50dd40cef6d24a8260110105a6",
-      "yandex": "ended:f866f69bb11ee45c2e238801def285ddab63e8d325a577047415acc4aa689fce"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-20T04:19:16.092557+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/wawrinka_geneva_1912",
-          "user_canonical": "https://tennis2025.ru/wawrinka_geneva_1912",
-          "last_crawl": "2026-12-19T00:25:45Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-20T04:19:09.999729+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-19T22:05:27.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T05:26:37.811954+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/wawrinka_geneva_1912",
-          "user_canonical": "https://tennis2025.ru/wawrinka_geneva_1912",
-          "last_crawl": "2026-12-19T00:25:45Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ],
-          "attempts": 50,
-          "followup_status": "review_required",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-22T18:10:25.458897+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T07:19:28.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T05:26:37Z",
-      "queue_status": "closed"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/sharipov_moriya_2012",
     "recorded_at": "2026-12-20T04:45:56Z",
     "revision": {
@@ -36630,6 +36518,48 @@
     "revision": {
       "google": "upcoming:82f65b968a3411a4f7aee56709ec53ced810b4603f7b90da1e5e24e349b65463",
       "yandex": "upcoming:f168388f42645b429df259917f0586956b77f467481d34a9f8485d0f08da7dbf"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/cocciaretto_tauson_2027_0201",
+    "recorded_at": "2027-01-02T01:01:15Z",
+    "revision": {
+      "google": "upcoming:8b346dfa67dd5266c41e84d3b1e7bed7e902f04260fdf6f924a87bbe1ce2b57c",
+      "yandex": "upcoming:3068e00eba9f91db9a2815e08b6b825a98d3e5c60bef8919a1a31759b240b2c3"
     },
     "engines": [
       {
