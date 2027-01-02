@@ -1,117 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/gulin_tabacco_2012",
-    "recorded_at": "2026-12-20T14:27:27Z",
-    "revision": {
-      "google": "ended:6f470f22d70c8990215bd49084a06b3ab56368e4ed10a1821ac8ea0ec8b730bd",
-      "yandex": "ended:c293612216132d63a1cc136005ae355899800bde90aa82eac5e23542440bf77e"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-20T14:27:26.837404+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/gulin_tabacco_2012",
-          "user_canonical": "https://tennis2025.ru/gulin_tabacco_2012",
-          "last_crawl": "2026-12-20T06:56:41Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-20T14:27:20.221012+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T16:09:14.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-27T05:42:44.886986+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/gulin_tabacco_2012",
-          "user_canonical": "https://tennis2025.ru/gulin_tabacco_2012",
-          "last_crawl": "2026-12-20T17:35:30Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": false,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch"
-          ],
-          "attempts": 51,
-          "followup_status": "review_required",
-          "next_check": null
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-22T18:10:15.342759+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-21T12:54:04.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-27T05:42:45Z",
-      "queue_status": "closed"
-    }
-  },
-  {
     "url": "https://tennis2025.ru/alexandrova_garland_2012",
     "recorded_at": "2026-12-20T14:37:23Z",
     "revision": {
@@ -35657,6 +35545,48 @@
     "revision": {
       "google": "upcoming:7c091ae8a7b32d0a8db0579a8d3f03b5f60f330ab8c9d5c030170dfcc477e8fb",
       "yandex": "upcoming:79f01604db5ccb0e382be56d015cff4d86a4ef0ffac4878d296834faf30da48c"
+    },
+    "engines": [
+      {
+        "notification_metadata": {
+          "source": "publish",
+          "status": "unavailable"
+        },
+        "engine": "google",
+        "http": [
+          200
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/selekhmeteva_barry_2027_0201",
+    "recorded_at": "2027-01-02T01:21:24Z",
+    "revision": {
+      "google": "bfe53fd2cb22af8dc7f5f224704bfa0a07d93713ac039450bb593e13ab6a0f4c",
+      "yandex": "dfc1ceb3537e14e940286059d31c3da82f1bea8840541178b29978ac735764f0"
     },
     "engines": [
       {
