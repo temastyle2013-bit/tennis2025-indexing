@@ -1,120 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/milovanova_yamalapalli_2712",
-    "recorded_at": "2026-12-26T19:57:43Z",
-    "revision": {
-      "google": null,
-      "yandex": "4525a8add502d8f340957b36526cd7e971ab11a82b4c63a709341f58d8bb8995"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "not_confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-26T19:57:43.007475+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T19:57:32.397915+00:00",
-          "http": 200,
-          "samples_checked": 2834,
-          "sample_total": 2834,
-          "sample_cache_age_seconds": 79,
-          "search_index": "not_confirmed",
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-26T20:25:36.302694+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "unavailable",
-          "crawl_is_fresh": false,
-          "revision_history_matches": false,
-          "canonical_status": "different",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "history_mismatch",
-            "crawl_unavailable",
-            "index_not_confirmed",
-            "canonical_different"
-          ],
-          "attempts": 1,
-          "followup_status": "scheduled",
-          "next_check": 1798320314
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-26T20:25:29.359013+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-26T22:57:56.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 1,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-26T20:25:36Z",
-      "queue_status": "scheduled",
-      "next_check": 1798320314
-    }
-  },
-  {
     "url": "https://tennis2025.ru/chwalinska_wang_2712",
     "recorded_at": "2026-12-26T19:58:08Z",
     "revision": {
@@ -34148,6 +34033,42 @@
         "indexnow_http": [],
         "exit_code": 0,
         "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/lehecka_tsitsipas_2027_0201",
+    "recorded_at": "2027-01-02T07:32:38Z",
+    "revision": {
+      "google": "upcoming:c4580ba28aee74b35f4cb36897376108e69376585c0b092ae305312f87015414",
+      "yandex": "upcoming:d0e6a4ba24ceb618c1ab530f3de14cb4b3ac9cc73e2ad5e73df2fbe4041b65e8"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
         "search_index": "not_checked",
         "inspection": {
           "engine": "google",
