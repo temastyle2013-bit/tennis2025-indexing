@@ -1,112 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/zverev_djokovic_2812",
-    "recorded_at": "2026-12-28T11:50:17Z",
-    "revision": {
-      "google": "upcoming:2b0dd84c67f0a6160d6a2cc382a4851f36922055bde57471e9cedd0758fc5367",
-      "yandex": "upcoming:7a1bf4dd0c9852e132c358cd169f42dda4cb8821dc8bf49e620bdf00f2649a71"
-    },
-    "engines": [
-      {
-        "notification_metadata": {
-          "source": "publish",
-          "status": "unavailable"
-        },
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "google",
-          "search_index": "not_checked"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_checked",
-        "inspection": {
-          "engine": "yandex",
-          "search_index": "not_checked"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-28T15:48:49.770639+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "coverage_state": "Submitted and indexed",
-          "robots_state": "ALLOWED",
-          "sitemap_count": 0,
-          "main_sitemap": false,
-          "referrer_count": 1,
-          "from_home": false,
-          "google_canonical": "https://tennis2025.ru/zverev_djokovic_2812",
-          "user_canonical": "https://tennis2025.ru/zverev_djokovic_2812",
-          "last_crawl": "2026-12-27T23:12:41Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "before_event",
-          "crawl_is_fresh": false,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "crawl_before_event"
-          ],
-          "attempts": 5,
-          "followup_status": "scheduled",
-          "next_check": 1798487319
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-28T12:54:31.319784+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-28T14:50:35.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "video_index": "unverified_by_url_inspection",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [],
-          "attempts": 2,
-          "canonical_conflict_open": false,
-          "followup_status": "search_confirmed_only",
-          "next_check": null,
-          "verification_gaps": [
-            "canonical_unavailable"
-          ]
-        }
-      ],
-      "checked_at": "2026-12-28T15:48:49Z",
-      "queue_status": "scheduled",
-      "next_check": 1798487319
-    }
-  },
-  {
     "url": "https://tennis2025.ru/alcaraz_musetti_2812",
     "recorded_at": "2026-12-28T16:27:16Z",
     "revision": {
@@ -32639,6 +32532,43 @@
     "revision": {
       "google": null,
       "yandex": "12f4e6573218b9e82f14013ebea794233ffbc9f2ff0aea8add277eaa3ba7c5bf"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ],
+    "discovery": "announcement_v1"
+  },
+  {
+    "url": "https://tennis2025.ru/deminaur_hewitt_borges_rinderknech_2027_0301",
+    "recorded_at": "2027-01-02T14:23:18Z",
+    "revision": {
+      "google": null,
+      "yandex": "bb5345a8b6960b8ec6e78a07c6c66789499386ec16ce91224b50d0813e673b5b"
     },
     "engines": [
       {
