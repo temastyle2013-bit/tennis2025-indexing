@@ -1,105 +1,5 @@
 [
   {
-    "url": "https://tennis2025.ru/sharipov_moriya_2012",
-    "recorded_at": "2026-12-19T23:40:25Z",
-    "revision": {
-      "google": "upcoming:93c033005d1b41647ed1dfa75cae8e2eba2a04e88b8a2170aaf77e59112e5d49",
-      "yandex": "upcoming:171c5166491f8ae62df975ce93e1eaf5b7a206a620db306bd792127b8b983eb1"
-    },
-    "engines": [
-      {
-        "engine": "google",
-        "http": [
-          200
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "not_confirmed",
-        "inspection": {
-          "engine": "google",
-          "checked_at": "2026-12-19T23:40:25.161660+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "not_confirmed",
-          "verdict": "NEUTRAL",
-          "canonical_matches": false,
-          "google_canonical": null,
-          "user_canonical": null,
-          "last_crawl": null,
-          "indexing_state": "INDEXING_STATE_UNSPECIFIED",
-          "fetch_state": "PAGE_FETCH_STATE_UNSPECIFIED",
-          "auth_source": "service_readonly"
-        }
-      },
-      {
-        "engine": "yandex",
-        "http": [
-          202
-        ],
-        "indexnow_http": [],
-        "exit_code": 0,
-        "api_acceptance": "confirmed",
-        "search_index": "confirmed",
-        "inspection": {
-          "engine": "yandex",
-          "checked_at": "2026-12-19T23:40:18.860996+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T01:12:00.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples"
-        }
-      }
-    ],
-    "inspection_followup": {
-      "mode": "read_only",
-      "checked_at": "2026-12-20T03:53:30Z",
-      "next_check": 1797742400,
-      "complete": false,
-      "engines": [
-        {
-          "engine": "google",
-          "checked_at": "2026-12-20T03:53:29.150411+00:00",
-          "http": 200,
-          "property": "https://tennis2025.ru/",
-          "search_index": "confirmed",
-          "verdict": "PASS",
-          "canonical_matches": true,
-          "google_canonical": "https://tennis2025.ru/sharipov_moriya_2012",
-          "user_canonical": "https://tennis2025.ru/sharipov_moriya_2012",
-          "last_crawl": "2026-12-20T00:22:17Z",
-          "indexing_state": "INDEXING_ALLOWED",
-          "fetch_state": "SUCCESSFUL",
-          "auth_source": "service_readonly",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "confirmed",
-          "current_revision_status": "confirmed",
-          "pending_reasons": []
-        },
-        {
-          "engine": "yandex",
-          "checked_at": "2026-12-20T03:53:24.950897+00:00",
-          "http": 200,
-          "search_index": "confirmed",
-          "last_crawl": "2026-12-20T02:40:40.000+03:00",
-          "exact_url_in_search": true,
-          "source": "in_search_samples",
-          "crawl_comparison": "at_or_after_event",
-          "crawl_is_fresh": true,
-          "revision_history_matches": true,
-          "canonical_status": "unavailable",
-          "current_revision_status": "pending",
-          "pending_reasons": [
-            "canonical_unavailable"
-          ]
-        }
-      ]
-    }
-  },
-  {
     "url": "https://tennis2025.ru/gulin_tabacco_2012",
     "recorded_at": "2026-12-19T23:41:01Z",
     "revision": {
@@ -37093,6 +36993,42 @@
         "indexnow_http": [],
         "exit_code": 0,
         "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "google",
+          "search_index": "not_checked"
+        }
+      },
+      {
+        "engine": "yandex",
+        "http": [
+          202
+        ],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "confirmed",
+        "search_index": "not_checked",
+        "inspection": {
+          "engine": "yandex",
+          "search_index": "not_checked"
+        }
+      }
+    ]
+  },
+  {
+    "url": "https://tennis2025.ru/trungelliti_purcell_2027_0201",
+    "recorded_at": "2027-01-02T00:50:10Z",
+    "revision": {
+      "google": "45ccef4d610a4faab2c78b36a15cafb2ea229296340fb5508dd4840e76016d9c",
+      "yandex": "0c00eb0bc8715fda168d72289184d17a4c15919a458ff7ebc7171f73ab39f23d"
+    },
+    "engines": [
+      {
+        "engine": "google",
+        "http": [],
+        "indexnow_http": [],
+        "exit_code": 0,
+        "api_acceptance": "not_confirmed",
         "search_index": "not_checked",
         "inspection": {
           "engine": "google",
